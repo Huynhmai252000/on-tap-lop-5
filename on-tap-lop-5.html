@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vở ôn tập lớp 5, cuối học kì I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playwrite+VN:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#35217a; --text:#2a2447; --soft:#645d85; --paper:#fff; --line:#dcdcf5; --line2:#b9b8e6;
+  --red:#cf1f35; --redbg:#fdecee; --ok:#14703f; --okbg:#e4f5ea;
+  --c:#35217a; --cd:#35217a; --cl:#efedfb;
+  --hand:"Playwrite VN","Segoe UI",sans-serif;
+}
+[data-s=su]{--c:#f3b32c;--cd:#875600;--cl:#fff4d9}
+[data-s=khoa]{--c:#4cb37a;--cd:#1b6b41;--cl:#e5f6ec}
+[data-s=cong]{--c:#f0809f;--cd:#a62a52;--cl:#fdeaf0}
+[data-s=tin]{--c:#4a97e8;--cd:#1a5a9e;--cl:#e6f1fd}
+*{box-sizing:border-box}
+body{margin:0;font:400 18px/1.6 Lexend,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;
+  background-color:#fafaff;
+  background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+
+/* Trang đầu: nhãn vở và bốn quyển vở */
+.label{background:var(--paper);border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-10px;border-radius:6px;padding:32px 40px 30px;max-width:720px;margin:0 auto 44px;text-align:center}
+.label h1{font-size:clamp(28px,5vw,44px);line-height:1.2;font-weight:700;color:var(--ink);text-wrap:balance}
+.label .row{display:flex;align-items:baseline;gap:12px;margin-top:18px;text-align:left}
+.label label{white-space:nowrap}
+.label input{flex:1;min-width:0;border:0;border-bottom:2px dotted var(--ink);background:none;font-family:var(--hand);font-size:20px;line-height:2;color:var(--ink);padding:0 6px;border-radius:0}
+.label input::placeholder{color:#8d87ab}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.book{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--c);border-radius:4px 14px 14px 4px;border-left:16px solid var(--cd);box-shadow:5px 5px 0 #fff,6px 6px 0 1px var(--cd);padding:16px 14px 18px;min-height:340px;transition:transform .18s}
+.book:hover{transform:translateY(-6px) rotate(-1deg)}
+.book svg{width:100%;height:140px;display:block;margin:4px 0 16px}
+.tag{background:#fff;border-radius:3px;padding:14px 10px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.tag b{font-size:20px;line-height:1.3;font-weight:600}
+.tag span{font-size:15px;line-height:1.45;color:var(--soft)}
+.foot{margin-top:44px;text-align:center;font-size:15px}
+.foot span{background:#fafaff;padding:4px 8px}
+.link{background:none;border:0;text-decoration:underline;padding:8px;color:var(--ink)}
+
+/* Trong vở */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:clamp(24px,4vw,34px);line-height:1.2;color:var(--cd);font-weight:700;background:#fafaff}
+.back{background:#fff;border:2px solid var(--cd);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--cd);font-weight:500}
+.tabs{display:flex;gap:6px;padding-left:28px}
+.tabs a{padding:10px 20px;border-radius:12px 12px 0 0;background:var(--cl);color:var(--cd);text-decoration:none;font-weight:500;border:2px solid var(--cd);border-bottom:0}
+.tabs a[aria-current]{background:var(--cd);color:#fff}
+.sheet{background:var(--paper);border:2px solid var(--cd);border-left-width:14px;border-radius:4px 12px 12px 4px;padding:32px clamp(18px,4vw,48px) 40px}
+.sheet h2{font-size:24px;line-height:1.3;color:var(--cd);margin:36px 0 12px}
+.sheet h2:first-child,.tools+h2{margin-top:0}
+.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.btn{background:var(--cd);color:#fff;border:2px solid var(--cd);border-radius:10px;padding:11px 22px;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn.alt{background:#fff;color:var(--cd)}
+.btn:disabled{background:#e9e8f2;border-color:#e9e8f2;color:#6d6886;cursor:default;filter:none}
+.item{border-top:1px solid var(--line2);padding:18px 0}
+.item h3{font-size:18px;line-height:1.5;font-weight:600;max-width:44em}
+.item ul{padding-left:22px;margin:10px 0 0;max-width:42em}
+.item li{margin:6px 0}
+.item mark{background:var(--cl);color:var(--cd);font-weight:600;padding:1px 4px;border-radius:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sm{font-size:15px;padding:7px 14px;border-radius:8px;border:2px solid var(--cd);background:#fff;color:var(--cd);font-weight:500}
+.sm[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.time{list-style:none;padding:4px 0 8px;margin:0 0 20px;display:flex;overflow-x:auto}
+.time li{flex:0 0 148px;border-top:4px solid var(--c);padding:16px 12px 4px 0;position:relative;font-size:15px;line-height:1.45}
+.time li::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--cd)}
+.time b{display:block;font-size:18px;color:var(--cd)}
+
+/* Câu hỏi */
+.bar{height:10px;background:var(--cl);border-radius:5px;overflow:hidden;margin:8px 0 28px}
+.bar i{display:block;height:100%;background:var(--cd);transition:width .3s}
+.q{max-width:760px;margin:0 auto}
+.q+.q{border-top:1px solid var(--line2);margin-top:30px;padding-top:28px}
+.q h3{font-size:21px;line-height:1.45;font-weight:600;margin-bottom:6px}
+.hint{color:var(--soft);font-size:16px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:#fff;border:2px solid var(--line2);border-radius:10px;padding:11px 14px;line-height:1.45}
+.opt:not(:disabled):hover{border-color:var(--cd)}
+.opt:disabled{cursor:default;color:inherit}
+.opt em{flex:0 0 32px;height:32px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:16px}
+.opt small{margin-left:auto;font-size:15px;font-weight:600;white-space:nowrap}
+.opt.sel{border-color:var(--cd);background:var(--cl)}
+.opt.sel em{background:var(--cd);color:#fff;border-color:var(--cd)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.good small{color:var(--ok)}
+.opt.bad{border-color:var(--red);background:var(--redbg)}
+.opt.bad small{color:var(--red)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+.srow>span{flex:1 1 150px}
+.srow .opt{width:auto;padding:7px 14px}
+.fb{margin-top:16px;padding:14px 18px;border-radius:10px;max-width:760px}
+.fb.y{background:var(--okbg)}.fb.n{background:var(--redbg)}
+.fb b{display:block}.fb.y b{color:var(--ok)}.fb.n b{color:var(--red)}
+.next{max-width:760px;margin:22px auto 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.score{display:flex;gap:28px;align-items:center;margin-bottom:32px;border:2px solid var(--line2);padding:20px 28px;border-radius:6px;flex-wrap:wrap}
+.score strong{font:400 60px/1.9 var(--hand);color:var(--red);animation:stamp .4s ease-out}
+.score div{flex:1 1 260px}
+.score h2{margin:0 0 4px}
+@keyframes stamp{from{transform:scale(1.8);opacity:0}}
+.warn{color:var(--red);font-weight:500}
+/* Ba cách học câu tự luận */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.modes button{border:2px solid var(--cd);background:#fff;color:var(--cd);font-weight:600;border-radius:10px;padding:12px 8px;line-height:1.3}
+.modes button[aria-pressed=true]{background:var(--cd);color:#fff}
+#huong{font-weight:500}#dem{color:var(--soft);margin-bottom:28px}
+.hinh{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.hinh li{background:var(--cl);border-radius:12px;margin:0;display:flex}
+.the{flex:1;min-width:0;background:none;border:2px solid transparent;border-radius:inherit;padding:16px 14px;text-align:center}
+.the:hover,.the[aria-expanded=true]{border-color:var(--cd)}
+.ra{display:block;margin-top:10px;line-height:1.5}.ra[hidden],.dau[hidden]{display:none}
+.ra mark{background:#fff}
+.tranh{display:block;font-size:42px;line-height:1.35;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.dau{display:block;margin-top:8px;font-weight:600;font-size:16px;color:var(--cd);overflow-wrap:anywhere}
+.dau i{font-style:normal;font-weight:400;letter-spacing:1px}
+.than .ghi{margin-top:14px}.ghi.dang{background:var(--red);border-color:var(--red);animation:nhip 1.2s infinite alternate}
+@keyframes nhip{to{box-shadow:0 0 0 8px var(--redbg)}}
+.loi{display:block;margin-top:14px;font-size:16px;color:var(--soft)}
+.loi textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;color:var(--text);border:2px solid var(--line2);border-radius:10px;padding:12px;resize:vertical;background:#fff}
+.than .acts{align-items:center}.bao{margin-top:10px;font-weight:500}
+.ketqua .score{margin:18px 0 14px}
+.item ul.y{list-style:none;padding:0;max-width:none}
+.y li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:8px;margin:8px 0}
+.y li>span{flex:1 1 240px}.y li>b{flex:0 0 88px}.y em{display:block;font-style:normal;font-size:16px;font-weight:500}
+.y .du{background:var(--okbg)}.y .du b{color:var(--ok)}.y .nua{background:#fff3d6}.y .nua b{color:#7d5200}.y .thieu{background:var(--redbg)}.y .thieu b{color:var(--red)}
+
+/* Mỗi môn một giao diện */
+.top svg{width:150px;height:130px;flex:none}
+.top .back{display:inline-block;margin-bottom:10px;font-size:16px;padding:5px 12px}
+.top h1,.foot span{background:none}
+body[data-s]{background-size:auto}
+/* Sử Địa: tấm bản đồ cổ, đường đồng mức, mép giấy kép */
+body[data-s=su]{background:#f6dfa4 repeating-radial-gradient(circle at 88% 6%,transparent 0 34px,#e2bd68 35px 36px)}
+[data-s=su] .sheet{border:3px double #875600;border-width:8px;border-radius:0;background:#fffdf6}
+[data-s=su] .tabs{padding-left:0;gap:0}[data-s=su] .tabs a{border-radius:0;border-right-width:0;flex:1;text-align:center;background:#fffdf6}
+[data-s=su] .tabs a:last-child{border-right-width:2px}[data-s=su] .tabs a[aria-current]{background:#875600}
+/* Khoa học: khu vườn, tab là chiếc lá, trang nằm trên nền đất */
+body[data-s=khoa]{background:linear-gradient(#cdeffb 0 210px,#a9dc8c 210px 100%)}
+[data-s=khoa] .sheet{border:0;border-radius:36px;border-bottom:26px solid #7a4d2c}
+[data-s=khoa] .tabs{justify-content:center;padding:0 0 14px;gap:12px}
+[data-s=khoa] .tabs a{border:2px solid var(--cd);border-radius:26px 4px;padding:11px 26px;background:#fff}
+[data-s=khoa] .tabs a[aria-current]{background:var(--cd)}
+[data-s=khoa] .hinh li{border-radius:32px 6px}[data-s=khoa] .modes button{border-radius:24px 6px}
+/* Công nghệ: tấm lót cắt thủ công, tab là các bước nối nhau */
+body[data-s=cong]{background-color:#b93a63;background-image:linear-gradient(#ffffff38 1px,transparent 1px),linear-gradient(90deg,#ffffff38 1px,transparent 1px);background-size:32px 32px}
+[data-s=cong] .top h1{color:#fff}
+[data-s=cong] .top svg{background:#fdeaf0;border-radius:50%;width:130px;padding:10px}
+[data-s=cong] .sheet{border:0;border-radius:6px;outline:3px dashed #b93a63;outline-offset:-14px;padding-top:44px}
+[data-s=cong] .tabs{padding:0 0 14px;gap:0}
+[data-s=cong] .tabs a{flex:1;text-align:center;border:0;border-radius:0;padding:13px 26px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+[data-s=cong] .tabs a[aria-current]{background:#5e1230}
+/* Tin học: cửa sổ File Explorer, tab là cây thư mục bên trái */
+body[data-s=tin]{background:#1a5a9e}
+[data-s=tin] .top{background:#e6f1fd;margin:0;padding:12px 20px;border-radius:12px 12px 0 0}
+[data-s=tin] .top svg{width:84px;height:74px}[data-s=tin] .top>div{display:flex;flex:1;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px}[data-s=tin] .top .back{margin:0}
+[data-s=tin] .than-vo{display:grid;grid-template-columns:210px minmax(0,1fr);background:#fff;border-radius:0 0 12px 12px}
+[data-s=tin] .tabs{flex-direction:column;padding:22px 10px;border-right:2px solid var(--line2)}
+[data-s=tin] .tabs a{border:0;border-radius:6px;background:none;display:flex;gap:10px;align-items:center;padding:10px 12px}
+[data-s=tin] .tabs a::before{content:"";width:24px;height:18px;background:#f3b32c;border-radius:2px;clip-path:polygon(0 0,40% 0,52% 20%,100% 20%,100% 100%,0 100%);flex:none}
+[data-s=tin] .tabs a[aria-current]{background:#cfe5fc;color:#123f70}
+[data-s=tin] .sheet{border:0;padding-top:26px}
+[data-s=tin] .modes button,[data-s=tin] .hinh li,[data-s=tin] .btn{border-radius:4px}
+@media(max-width:900px){.books{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  .wrap{padding:18px 14px 48px}.label{padding:26px 22px}
+  .books{gap:18px}.book{border-left-width:10px;padding:12px 10px;min-height:0}.book svg{height:96px}.tag b{font-size:17px}
+  .tabs{padding-left:8px;gap:4px}.tabs a{padding:9px 11px;font-size:16px}.sheet{border-left-width:8px;padding-top:24px}
+  .label .row{flex-wrap:wrap}.top svg{width:84px;height:74px}[data-s=cong] .top svg{width:84px}[data-s=khoa] .tabs{gap:6px}[data-s=khoa] .tabs a{padding:10px 13px}[data-s=cong] .tabs a{padding:12px 16px}
+  [data-s=tin] .than-vo{display:block}[data-s=tin] .tabs{flex-direction:row;border:0;border-bottom:2px solid var(--line2);padding:8px}[data-s=tin] .tabs a{padding:8px;gap:6px;font-size:15px}[data-s=tin] .tabs a::before{display:none}
+  .modes{grid-template-columns:1fr}.hinh{grid-template-columns:1fr 1fr}.the{padding:12px 8px}.ra{font-size:16px}.tranh{font-size:32px}.score{padding:12px 18px;gap:16px}
+  .cols{gap:8px}.cols .opt{padding:9px;gap:8px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<script>
+/* ===== NỘI DUNG =====
+ hoc: [câu hỏi, [các ý trả lời]]; chữ trong *...* được tô nổi.
+ hoi: m = chọn 1 (đáp án đầu tiên là đúng, trang tự trộn); n = chọn nhiều (c = số đáp án đúng ở đầu);
+      o = xếp thứ tự (viết sẵn theo thứ tự đúng); p = nối cặp; s = phân loại */
+const m=(q,a,e)=>({t:'m',q,a,e}), n=(q,c,a,e)=>({t:'n',q,c,a,e}), o=(q,a,e)=>({t:'o',q,a,e}),
+      p=(q,a,e)=>({t:'p',q,a,e}), s=(q,k,a,e)=>({t:'s',q,k,a,e});
+const D={
+su:{ten:'Lịch sử và Địa lí',hoc:[
+ ['Địa lí',[
+ ['Nêu vị trí địa lí, hình dạng phần đất liền và đơn vị hành chính của nước ta.',['Việt Nam nằm ở khu vực *Đông Nam Á*, thuộc châu Á.','Phần đất liền có hình *chữ S*, tiếp giáp với *Trung Quốc, Lào và Cam-pu-chia*.','Vùng biển nước ta gồm một phần Biển Đông, vịnh Bắc Bộ, vịnh Thái Lan, tiếp giáp với vùng biển của nhiều quốc gia.','Nước ta có *34 đơn vị hành chính* cấp tỉnh, gồm *28 tỉnh* và *6 thành phố* trực thuộc Trung ương.','Thủ đô là *Hà Nội*.']],
+ ['Nêu đặc điểm chính của địa hình nước ta.',['*Đồi núi chiếm 3/4* diện tích phần đất liền, chủ yếu là đồi núi thấp.','*Đồng bằng chiếm 1/4* diện tích, địa hình thấp và tương đối bằng phẳng.']],
+ ['Nêu đặc điểm chung của khí hậu nước ta và sự khác biệt giữa hai miền Bắc, Nam.',['Khí hậu *nhiệt đới ẩm gió mùa*: nhiệt độ nhìn chung cao, độ ẩm lớn, mưa nhiều.','*Miền Bắc*: mùa hạ nóng, mưa nhiều; mùa đông lạnh, ít mưa.','*Miền Nam*: nóng quanh năm, có hai mùa rõ rệt là mùa mưa và mùa khô.']],
+ ['Khí hậu nhiệt đới ẩm gió mùa mang lại những thuận lợi và khó khăn gì?',['*Thuận lợi*: nguồn nhiệt, ẩm dồi dào nên cây trồng phát triển quanh năm và cho năng suất cao.','*Khó khăn*: gây ra nhiều thiên tai như bão, lũ lụt, sạt lở đất, hạn hán.']],
+ ['Trình bày đặc điểm của các loại đất ở nước ta.',['Có hai nhóm đất chính: *đất phe-ra-lit* và *đất phù sa*.','*Đất phe-ra-lit* ở vùng đồi núi, chua và nghèo mùn.','*Đất phù sa* chủ yếu ở vùng đồng bằng, nhìn chung tơi xốp, màu mỡ.']],
+ ['Nêu đặc điểm dân số và các dân tộc ở Việt Nam.',['Việt Nam là nước đông dân. Năm 2024, dân số hơn *101,3 triệu người*, đứng *thứ ba* khu vực Đông Nam Á.','Có *54 dân tộc* cùng sinh sống, trong đó dân tộc *Kinh* có số dân đông nhất.']],
+ ['Vì sao dân cư tập trung đông đúc ở vùng đồng bằng, ven biển nhưng thưa thớt ở vùng đồi núi?',['*Đồng bằng, ven biển*: địa hình bằng phẳng, đất đai màu mỡ, thuận lợi cho sản xuất và sinh sống.','*Vùng đồi núi*: địa hình hiểm trở, đi lại khó khăn, điều kiện sinh sống và sản xuất có nhiều hạn chế.']],
+ ['Học sinh cần làm gì để bảo vệ môi trường biển, đảo và góp phần xây dựng tình đoàn kết giữa các dân tộc?',['*Bảo vệ biển, đảo*: không xả rác, nhất là rác thải nhựa, xuống biển; tham gia nhặt rác, giữ vệ sinh và tuyên truyền bảo vệ môi trường.','*Đoàn kết dân tộc*: tôn trọng sự khác biệt về tiếng nói, trang phục và phong tục; đoàn kết, giúp đỡ bạn bè thuộc các dân tộc khác nhau.']]]],
+ ['Lịch sử',[
+ ['Trình bày sự ra đời của nhà nước Văn Lang.',['Ra đời khoảng *thế kỉ VII trước Công nguyên*, ở lưu vực các dòng sông thuộc Bắc Bộ và Bắc Trung Bộ ngày nay.','Đứng đầu là *Hùng Vương*.','Kinh đô đặt ở *Phong Châu* (tỉnh Phú Thọ).','Truyền thuyết: *Con Rồng cháu Tiên*.']],
+ ['Trình bày sự ra đời của nhà nước Âu Lạc.',['Năm *208 trước Công nguyên*, sau khi lãnh đạo nhân dân kháng chiến chống quân Tần thắng lợi, *Thục Phán* lên làm vua, xưng là *An Dương Vương*, lập ra nhà nước Âu Lạc.','Kinh đô được dời xuống *Cổ Loa* (nay thuộc xã Đông Anh, thành phố Hà Nội).','Truyền thuyết: *Sự tích nỏ thần*.']],
+ ['Nêu sự thành lập của Vương quốc Phù Nam.',['Ra đời vào khoảng *thế kỉ I*.','Cư dân Phù Nam sống chủ yếu ở khu vực *Nam Bộ* Việt Nam hiện nay.','Được biết đến qua truyền thuyết *Hỗn Điền - Liễu Diệp* cùng một số bằng chứng khảo cổ học.']],
+ ['Trình bày ý nghĩa chiến thắng Bạch Đằng năm 938.',['Chiến thắng của *Ngô Quyền* đã *kết thúc thời kì Bắc thuộc*, mở ra thời kì *độc lập, tự chủ lâu dài* của dân tộc.']],
+ ['Trình bày những nét tiêu biểu về Triều Lý.',['Năm *1009*, *Lý Công Uẩn* lên làm vua (vua Lý Thái Tổ), lập ra Triều Lý.','Năm *1010*, vua dời đô từ *Hoa Lư* (tỉnh Ninh Bình) ra thành *Đại La* (Hà Nội) và đổi tên là *Thăng Long*.','Trải qua hơn 200 năm, Triều Lý đạt nhiều thành tựu trong xây dựng và bảo vệ đất nước.','*Phật giáo* phát triển thịnh đạt.','Nhân vật tiêu biểu: *Nguyên phi Ỷ Lan, Lý Thường Kiệt*.']],
+ ['Trình bày những nét tiêu biểu về Triều Trần.',['Được thành lập năm *1226*.','Thực hiện chính sách *“ngụ binh ư nông”*.','Giáo dục khoa cử được chú trọng.','Lãnh đạo nhân dân Đại Việt *ba lần* kháng chiến chống quân *Mông - Nguyên*.']],
+ ['Trình bày ý nghĩa của chiến thắng Bạch Đằng năm 1288.',['*Kết thúc hoàn toàn* cuộc kháng chiến chống quân xâm lược Mông - Nguyên của quân dân Đại Việt.','Chứng tỏ tài năng quân sự xuất sắc của *Trần Quốc Tuấn*.']],
+ ['Trình bày nét chính về khởi nghĩa Lam Sơn.',['Năm *1418*, khởi nghĩa do *Lê Lợi* lãnh đạo nổ ra tại vùng rừng núi *Lam Sơn* (tỉnh Thanh Hóa).','Trải qua *10 năm* (1418 - 1427) chiến đấu gian khổ, khởi nghĩa giành thắng lợi hoàn toàn.','Nhân vật tiêu biểu: *Nguyễn Trãi, Lê Lai, Trần Nguyên Hãn, Nguyễn Chích*.']],
+ ['Nêu những nét chính về Triều Hậu Lê.',['Năm *1428*, *Lê Lợi* lên ngôi vua, lập ra Triều Hậu Lê, đóng đô ở *Đông Kinh* (Thăng Long).','Bộ máy nhà nước được tổ chức quy củ, chặt chẽ.','Coi trọng, khuyến khích phát triển nông nghiệp. Đời sống nhân dân ổn định.','Thịnh đạt nhất dưới thời vua *Lê Thánh Tông* (1460 - 1497).','Tác gia tiêu biểu: *Nguyễn Trãi, Ngô Sỹ Liên, Lương Thế Vinh*.']],
+ ['Nêu những nét chính về Triều Nguyễn.',['Năm *1802*, *Nguyễn Ánh* lên ngôi vua, lấy niên hiệu *Gia Long*, lập ra Triều Nguyễn, đóng đô ở *Phú Xuân (Huế)*.','Vua Gia Long ban hành bộ *Hoàng Việt luật lệ*.','Vua *Minh Mạng* cải cách hành chính, chia cả nước thành *30 tỉnh và 1 phủ*.','Triều Nguyễn tổ chức khai hoang, mở rộng đất canh tác và tiếp tục thực thi chủ quyền đối với quần đảo *Hoàng Sa, Trường Sa*.']]]]
+ ],moc:[['Thế kỉ VII TCN','Nhà nước Văn Lang ra đời'],['208 TCN','An Dương Vương lập nước Âu Lạc'],['Thế kỉ I','Vương quốc Phù Nam ra đời'],['938','Ngô Quyền thắng trận Bạch Đằng'],['1009','Lý Công Uẩn lập Triều Lý'],['1010','Dời đô ra Thăng Long'],['1226','Triều Trần thành lập'],['1288','Chiến thắng Bạch Đằng chống quân Mông - Nguyên'],['1418 - 1427','Khởi nghĩa Lam Sơn'],['1428','Lê Lợi lập Triều Hậu Lê'],['1802','Nguyễn Ánh lập Triều Nguyễn']],
+ hoi:[
+ m('Việt Nam nằm ở khu vực nào của châu Á?',['Đông Nam Á','Đông Bắc Á','Nam Á','Tây Á'],'Việt Nam thuộc khu vực Đông Nam Á, châu Á.'),
+ n('Phần đất liền nước ta tiếp giáp với những nước nào?',3,['Trung Quốc','Lào','Cam-pu-chia','Thái Lan','Mi-an-ma'],'Phần đất liền giáp Trung Quốc, Lào và Cam-pu-chia.'),
+ m('Nước ta hiện có bao nhiêu đơn vị hành chính cấp tỉnh?',['34','28','54','63'],'34 đơn vị, gồm 28 tỉnh và 6 thành phố trực thuộc Trung ương.'),
+ m('Đồi núi chiếm bao nhiêu phần diện tích đất liền nước ta?',['3/4','1/4','1/2','2/3'],'Đồi núi chiếm 3/4, đồng bằng chiếm 1/4 diện tích.'),
+ m('Nước ta có khí hậu gì?',['Nhiệt đới ẩm gió mùa','Ôn đới','Hàn đới','Nhiệt đới khô'],'Khí hậu nhiệt đới ẩm gió mùa: nhiệt độ cao, độ ẩm lớn, mưa nhiều.'),
+ s('Đặc điểm khí hậu này là của miền nào?',['Miền Bắc','Miền Nam'],[['Có mùa đông lạnh, ít mưa',0],['Nóng quanh năm',1],['Có mùa mưa và mùa khô rõ rệt',1],['Mùa hạ nóng, mưa nhiều',0]],'Miền Bắc có mùa hạ và mùa đông. Miền Nam nóng quanh năm, có mùa mưa và mùa khô.'),
+ m('Thuận lợi mà khí hậu nước ta mang lại là gì?',['Cây trồng phát triển quanh năm','Không bao giờ có hạn hán','Ít khi có bão','Mùa đông có nhiều tuyết'],'Nhiệt, ẩm dồi dào giúp cây trồng phát triển quanh năm, cho năng suất cao.'),
+ s('Đặc điểm này là của nhóm đất nào?',['Đất phe-ra-lit','Đất phù sa'],[['Ở vùng đồi núi',0],['Ở vùng đồng bằng',1],['Chua và nghèo mùn',0],['Tơi xốp, màu mỡ',1]],'Đất phe-ra-lit ở đồi núi, chua, nghèo mùn. Đất phù sa ở đồng bằng, tơi xốp, màu mỡ.'),
+ m('Việt Nam có bao nhiêu dân tộc cùng sinh sống?',['54','34','45','64'],'Nước ta có 54 dân tộc, dân tộc Kinh đông nhất.'),
+ m('Năm 2024, dân số nước ta đứng thứ mấy khu vực Đông Nam Á?',['Thứ ba','Thứ nhất','Thứ hai','Thứ năm'],'Dân số hơn 101,3 triệu người, đứng thứ ba Đông Nam Á.'),
+ m('Vì sao dân cư tập trung đông ở đồng bằng, ven biển?',['Vì địa hình bằng phẳng, đất đai màu mỡ, thuận lợi sản xuất','Vì địa hình hiểm trở','Vì ở đó không có thiên tai','Vì ở đó có nhiều rừng'],'Địa hình bằng phẳng, đất màu mỡ nên thuận lợi cho sản xuất và sinh sống.'),
+ n('Những việc nào giúp bảo vệ biển, đảo và xây dựng tình đoàn kết dân tộc?',3,['Nhặt rác, giữ vệ sinh bãi biển','Tôn trọng trang phục, phong tục của các dân tộc','Giúp đỡ bạn bè thuộc các dân tộc khác nhau','Vứt túi ni lông xuống biển','Trêu chọc tiếng nói của bạn'],'Em giữ biển sạch, tôn trọng sự khác biệt và giúp đỡ bạn bè.'),
+ p('Nối mỗi nhà nước với truyền thuyết của nhà nước đó.',[['Văn Lang','Con Rồng cháu Tiên'],['Âu Lạc','Sự tích nỏ thần'],['Phù Nam','Hỗn Điền - Liễu Diệp']],'Văn Lang: Con Rồng cháu Tiên. Âu Lạc: Sự tích nỏ thần. Phù Nam: Hỗn Điền - Liễu Diệp.'),
+ m('Đứng đầu nhà nước Văn Lang là ai?',['Hùng Vương','An Dương Vương','Ngô Quyền','Lý Thái Tổ'],'Đứng đầu nhà nước Văn Lang là Hùng Vương, kinh đô ở Phong Châu.'),
+ m('Kinh đô của nhà nước Âu Lạc đặt ở đâu?',['Cổ Loa','Phong Châu','Hoa Lư','Phú Xuân'],'An Dương Vương dời đô xuống Cổ Loa, nay thuộc xã Đông Anh, Hà Nội.'),
+ m('Cư dân Phù Nam sống chủ yếu ở khu vực nào ngày nay?',['Nam Bộ','Bắc Bộ','Tây Bắc','Bắc Trung Bộ'],'Vương quốc Phù Nam ra đời khoảng thế kỉ I, chủ yếu ở khu vực Nam Bộ.'),
+ m('Chiến thắng Bạch Đằng năm 938 có ý nghĩa gì?',['Kết thúc thời kì Bắc thuộc, mở ra thời kì độc lập, tự chủ lâu dài','Kết thúc cuộc kháng chiến chống quân Mông - Nguyên','Lập ra nhà nước Âu Lạc','Đánh dấu việc dời đô ra Thăng Long'],'Chiến thắng của Ngô Quyền năm 938 chấm dứt thời kì Bắc thuộc.'),
+ m('Vua Lý Thái Tổ dời đô ra thành Đại La vào năm nào?',['1010','1009','1226','1428'],'Năm 1010, vua dời đô từ Hoa Lư ra Đại La và đổi tên là Thăng Long.'),
+ n('Những nhân vật nào tiêu biểu cho Triều Lý?',2,['Nguyên phi Ỷ Lan','Lý Thường Kiệt','Lương Thế Vinh','Nguyễn Chích'],'Nguyên phi Ỷ Lan và Lý Thường Kiệt là nhân vật tiêu biểu của Triều Lý.'),
+ m('Triều Trần thực hiện chính sách nào?',['Ngụ binh ư nông','Chia cả nước thành 30 tỉnh và 1 phủ','Ban hành Hoàng Việt luật lệ','Dời đô về Phú Xuân'],'Triều Trần thực hiện “ngụ binh ư nông” và chú trọng giáo dục khoa cử.'),
+ m('Triều Trần lãnh đạo nhân dân mấy lần kháng chiến chống quân Mông - Nguyên?',['Ba lần','Một lần','Hai lần','Bốn lần'],'Quân dân nhà Trần ba lần kháng chiến chống quân Mông - Nguyên.'),
+ m('Chiến thắng Bạch Đằng năm 1288 chứng tỏ tài năng quân sự của ai?',['Trần Quốc Tuấn','Ngô Quyền','Lê Lợi','Lý Thường Kiệt'],'Năm 938 là Ngô Quyền, còn năm 1288 là Trần Quốc Tuấn.'),
+ m('Khởi nghĩa Lam Sơn do ai lãnh đạo?',['Lê Lợi','Nguyễn Ánh','Trần Quốc Tuấn','Thục Phán'],'Lê Lợi lãnh đạo khởi nghĩa Lam Sơn từ năm 1418 đến năm 1427.'),
+ m('Triều Hậu Lê thịnh đạt nhất dưới thời vua nào?',['Lê Thánh Tông','Lê Lợi','Minh Mạng','Lý Thái Tổ'],'Vua Lê Thánh Tông trị vì từ năm 1460 đến năm 1497.'),
+ m('Vị vua nào chia cả nước thành 30 tỉnh và 1 phủ?',['Minh Mạng','Gia Long','Lê Thánh Tông','Lý Thái Tổ'],'Vua Minh Mạng cải cách hành chính, chia cả nước thành 30 tỉnh và 1 phủ.'),
+ m('Triều Nguyễn đóng đô ở đâu?',['Phú Xuân (Huế)','Thăng Long','Hoa Lư','Cổ Loa'],'Năm 1802, Nguyễn Ánh lập Triều Nguyễn, đóng đô ở Phú Xuân (Huế).'),
+ o('Xếp các triều đại theo thứ tự từ sớm đến muộn.',['Triều Lý','Triều Trần','Triều Hậu Lê','Triều Nguyễn'],'Lý (1009), Trần (1226), Hậu Lê (1428), Nguyễn (1802).'),
+ o('Xếp các sự kiện theo thứ tự từ sớm đến muộn.',['Nhà nước Văn Lang ra đời','Nhà nước Âu Lạc ra đời','Ngô Quyền thắng trận Bạch Đằng','Khởi nghĩa Lam Sơn'],'Thế kỉ VII TCN, năm 208 TCN, năm 938, rồi đến năm 1418.'),
+ p('Nối mỗi năm với sự kiện.',[['938','Ngô Quyền thắng trận Bạch Đằng'],['1009','Lý Công Uẩn lên làm vua'],['1428','Lê Lợi lên ngôi vua'],['1802','Nguyễn Ánh lên ngôi vua']],'938: Ngô Quyền. 1009: Lý Công Uẩn. 1428: Lê Lợi. 1802: Nguyễn Ánh.')
+ ]},
+khoa:{ten:'Khoa học',hoc:[
+ ['Đất và môi trường',[
+ ['Thành phần chủ yếu của đất gồm những gì?',['*Nước, không khí, chất khoáng và chất hữu cơ*.']],
+ ['Việc làm nào gây ô nhiễm đất?',['Bón phân hóa học, phun thuốc trừ sâu, đổ chất thải ra sông.']],
+ ['Để bảo vệ môi trường đất ta cần phải làm gì?',['Sử dụng *hợp lí* phân bón hóa học; tăng cường phân bón hữu cơ.','*Trồng rừng* và khai thác rừng hợp lí.','Làm *ruộng bậc thang*.','Trồng nhiều cây xanh quanh nơi em ở.','Bỏ rác đúng nơi quy định, tái chế rác thải nhựa và hạn chế dùng túi ni lông.']]]],
+ ['Điện và năng lượng',[
+ ['Để an toàn khi sử dụng điện, em cần làm gì?',['*Không chơi hoặc đến gần* đường dây dẫn điện, trạm biến áp.','Tuân thủ các *biển báo* an toàn điện.','*Tuyệt đối không chạm tay* vào chỗ hở của đường dây điện, lỗ ở ổ cắm điện.']],
+ ['Nêu một số quy tắc cơ bản về an toàn điện.',['Không chạm vào dây điện bị hở.','Không lắp đặt thiết bị điện ở nơi *ẩm ướt*.','Không đến gần khu vực có cột điện cao thế.','*Báo ngay với người lớn* khi có sự cố về điện.']],
+ ['Kể tên những loại năng lượng ở địa phương em và cách tiết kiệm năng lượng.',['Kể tên: *điện, gas, chất đốt, mặt trời, gió*.','Tận dụng ánh sáng và gió tự nhiên.','Sử dụng thiết bị điện tiết kiệm năng lượng.','Hạn chế dùng điện khi không cần thiết, *tắt khi không sử dụng*.']],
+ ['Kể tên nguồn năng lượng dùng hằng ngày và nêu một hoạt động tương ứng.',['*Mặt trời*: phơi khô quần áo.','*Lương thực, thực phẩm*: cầu thủ đá bóng.','*Nhiên liệu*: tàu hỏa đang chạy.','*Điện*: đèn điện đang sáng.','*Gió*: chạy thuyền buồm.','*Nước chảy*: làm quay tua-bin của nhà máy phát điện, quay bánh xe nước.']],
+ ['Dung dịch là gì?',['Dung dịch là hỗn hợp được tạo thành khi chất *hòa tan hoàn toàn* trong chất lỏng.','Ví dụ: *nước muối* (muối tan trong nước), *nước đường* (đường tan trong nước).']]]],
+ ['Thực vật và động vật',[
+ ['Nêu các bộ phận chính của hạt và các giai đoạn phát triển của cây mọc lên từ hạt.',['Hạt gồm: *vỏ hạt, chất dinh dưỡng dự trữ và phôi* (mầm cây).','Các giai đoạn: *nảy mầm, cây con, cây trưởng thành*.']],
+ ['Kể tên các loài hoa thụ phấn nhờ gió và nhờ côn trùng.',['*Nhờ gió*: hoa cỏ, hoa lúa, hoa ngô.','*Nhờ côn trùng*: hoa mận, hoa bầu, hoa bí.']],
+ ['Nêu đặc điểm của hoa thụ phấn nhờ côn trùng.',['*Cánh hoa to, màu sắc sặc sỡ*.','Có *mùi hương, mật hoa* thu hút côn trùng.','Có *chất dính* để dễ bám vào côn trùng khi chúng đến hút mật.']],
+ ['Kể tên các con vật đẻ trứng, đẻ con.',['*Đẻ trứng*: thằn lằn, muỗi, rùa, gà.','*Đẻ con*: chuột, mèo, khỉ.']],
+ ['Trình bày vòng đời của bướm theo đúng thứ tự.',['*Bướm → Trứng → Ấu trùng (sâu bướm) → Nhộng*, rồi nhộng lại nở thành bướm.']],
+ ['Trình bày vòng đời của muỗi theo đúng thứ tự.',['*Muỗi trưởng thành → Trứng → Ấu trùng → Nhộng*, rồi nhộng lại nở thành muỗi.']],
+ ['Trình bày quá trình sinh sản và phát triển của động vật đẻ con.',['Tinh trùng kết hợp với trứng qua quá trình *thụ tinh* tạo thành *hợp tử*.','Hợp tử phát triển thành *phôi*, phôi phát triển thành *thai* trong cơ quan sinh dục con cái.','Sau một thời gian, *con non* được sinh ra.']]]]
+ ],hoi:[
+ n('Thành phần chủ yếu của đất gồm những gì?',4,['Nước','Không khí','Chất khoáng','Chất hữu cơ','Nhựa'],'Đất gồm nước, không khí, chất khoáng và chất hữu cơ.'),
+ m('Việc làm nào gây ô nhiễm đất?',['Phun thuốc trừ sâu','Trồng cây xanh','Bón phân hữu cơ','Tái chế rác thải nhựa'],'Thuốc trừ sâu, phân bón hóa học và chất thải làm ô nhiễm đất.'),
+ s('Việc làm này bảo vệ đất hay gây hại cho đất?',['Bảo vệ','Gây hại'],[['Làm ruộng bậc thang',0],['Trồng rừng',0],['Đổ chất thải bừa bãi',1],['Hạn chế dùng túi ni lông',0]],'Đổ chất thải bừa bãi gây ô nhiễm. Các việc còn lại giúp bảo vệ đất.'),
+ m('Khi thấy dây điện bị hở, em cần làm gì?',['Tránh xa và báo ngay với người lớn','Lấy tay sờ thử','Dùng khăn ướt bọc lại','Rủ bạn đến xem'],'Không chạm vào dây điện hở và báo ngay với người lớn.'),
+ m('Không nên lắp đặt thiết bị điện ở nơi nào?',['Nơi ẩm ướt','Nơi khô ráo','Nơi thoáng mát','Nơi có đủ ánh sáng'],'Nước dẫn điện nên lắp thiết bị điện ở nơi ẩm ướt rất nguy hiểm.'),
+ n('Những việc nào đảm bảo an toàn điện?',2,['Tuân thủ biển báo an toàn điện','Không đến gần trạm biến áp','Thả diều cạnh đường dây điện','Chọc que vào lỗ ổ cắm điện'],'Tuân thủ biển báo và không đến gần đường dây, trạm biến áp.'),
+ n('Những việc nào giúp tiết kiệm năng lượng?',3,['Tận dụng ánh sáng tự nhiên','Tắt đèn khi ra khỏi phòng','Dùng thiết bị tiết kiệm điện','Bật quạt khi không có ai','Mở cửa tủ lạnh thật lâu'],'Tận dụng ánh sáng, gió tự nhiên, tắt thiết bị khi không dùng.'),
+ p('Nối nguồn năng lượng với hoạt động tương ứng.',[['Mặt trời','Phơi khô quần áo'],['Gió','Chạy thuyền buồm'],['Nước chảy','Quay bánh xe nước'],['Thực phẩm','Cầu thủ đá bóng']],'Mặt trời phơi khô quần áo, gió đẩy thuyền buồm, nước quay bánh xe nước, thực phẩm giúp người vận động.'),
+ m('Tàu hỏa đang chạy sử dụng năng lượng từ đâu?',['Nhiên liệu','Gió','Nước chảy','Thực phẩm'],'Theo bài học, tàu hỏa chạy nhờ năng lượng từ nhiên liệu.'),
+ m('Dung dịch là gì?',['Hỗn hợp tạo thành khi chất hòa tan hoàn toàn trong chất lỏng','Hỗn hợp của cát và nước','Một chất rắn không tan','Tên gọi khác của nước cất'],'Chất phải hòa tan hoàn toàn trong chất lỏng mới tạo thành dung dịch.'),
+ s('Hỗn hợp này có phải là dung dịch không?',['Là dung dịch','Không phải'],[['Nước muối',0],['Nước đường',0],['Nước lẫn cát',1]],'Muối và đường tan hoàn toàn trong nước, còn cát thì không tan.'),
+ n('Hạt gồm những bộ phận chính nào?',3,['Vỏ hạt','Chất dinh dưỡng dự trữ','Phôi (mầm cây)','Cánh hoa','Nhị hoa'],'Hạt gồm vỏ hạt, chất dinh dưỡng dự trữ và phôi.'),
+ o('Xếp các giai đoạn phát triển của cây mọc lên từ hạt.',['Hạt nảy mầm','Cây con','Cây trưởng thành'],'Hạt nảy mầm, thành cây con, rồi thành cây trưởng thành.'),
+ s('Hoa này thụ phấn nhờ gió hay nhờ côn trùng?',['Gió','Côn trùng'],[['Hoa lúa',0],['Hoa bầu',1],['Hoa ngô',0],['Hoa mận',1],['Hoa cỏ',0],['Hoa bí',1]],'Nhờ gió: hoa cỏ, lúa, ngô. Nhờ côn trùng: hoa mận, bầu, bí.'),
+ n('Hoa thụ phấn nhờ côn trùng có những đặc điểm nào?',3,['Cánh hoa to, màu sặc sỡ','Có mùi hương và mật hoa','Có chất dính','Không có màu sắc nổi bật'],'Màu sặc sỡ, mùi hương và mật hoa thu hút côn trùng, chất dính giúp phấn bám vào chúng.'),
+ s('Con vật này đẻ trứng hay đẻ con?',['Đẻ trứng','Đẻ con'],[['Rùa',0],['Mèo',1],['Thằn lằn',0],['Khỉ',1],['Muỗi',0],['Chuột',1]],'Đẻ trứng: thằn lằn, muỗi, rùa, gà. Đẻ con: chuột, mèo, khỉ.'),
+ o('Xếp vòng đời của bướm, bắt đầu từ bướm trưởng thành.',['Bướm','Trứng','Ấu trùng (sâu bướm)','Nhộng'],'Bướm → Trứng → Ấu trùng (sâu bướm) → Nhộng.'),
+ o('Xếp vòng đời của muỗi, bắt đầu từ muỗi trưởng thành.',['Muỗi trưởng thành','Trứng','Ấu trùng','Nhộng'],'Muỗi trưởng thành → Trứng → Ấu trùng → Nhộng.'),
+ m('Sâu bướm là giai đoạn nào trong vòng đời của bướm?',['Ấu trùng','Trứng','Nhộng','Bướm trưởng thành'],'Trứng nở ra ấu trùng, chính là sâu bướm.'),
+ m('Tinh trùng kết hợp với trứng tạo thành gì?',['Hợp tử','Phôi','Thai','Con non'],'Tinh trùng kết hợp với trứng qua quá trình thụ tinh tạo thành hợp tử.'),
+ o('Xếp quá trình phát triển của động vật đẻ con.',['Hợp tử','Phôi','Thai','Con non'],'Hợp tử → Phôi → Thai → Con non.')
+ ]},
+cong:{ten:'Công nghệ',hoc:[
+ ['Kiến thức trọng tâm',[
+ ['Bài 1. Sản phẩm công nghệ có tác động tích cực nào?',['Mang lại *sự tiện nghi*, đáp ứng các nhu cầu đa dạng của con người.','Giúp nâng cao *năng suất lao động*.','Cải thiện *chất lượng cuộc sống* và *kết nối* con người.']],
+ ['Bài 1. Mặt trái khi sử dụng sản phẩm công nghệ không đúng cách là gì?',['Gây *lệ thuộc* vào công nghệ.','Làm giảm khả năng *tư duy và sáng tạo*.','Hạn chế *giao tiếp trực tiếp*.','Ảnh hưởng xấu đến *sức khỏe* (mắt, cột sống, giấc ngủ).','Nguy cơ mất an toàn *thông tin cá nhân*.','Gây *ô nhiễm môi trường* (rác thải điện tử).']],
+ ['Bài 2. Kể tên một số sáng chế tiêu biểu và nhà sáng chế.',['Động cơ hơi nước, năm *1784*: *Giêm Oát* (James Watt).','Điện thoại, năm *1876*: *A-lếch-xan-đơ Gra-ham Beo* (Alexander Graham Bell).','Bóng đèn sợi đốt, năm *1879*: *Tô-mát Ê-đi-xơn* (Thomas Edison).','Chiếc ô tô đầu tiên, năm *1886*: *Các Ben* (Karl Benz).']],
+ ['Bài 2. Sáng chế có vai trò gì?',['*Tạo ra sản phẩm mới, cải tiến sản phẩm hiện có* và *thúc đẩy* sự phát triển của công nghệ.']],
+ ['Bài 3. Nêu thứ tự 4 công việc chính của thiết kế sản phẩm.',['Bước 1: *Hình thành ý tưởng* về sản phẩm.','Bước 2: *Vẽ phác thảo* sản phẩm và lựa chọn vật liệu, dụng cụ.','Bước 3: *Làm sản phẩm mẫu*.','Bước 4: *Đánh giá và hoàn thiện* sản phẩm.']],
+ ['Bài 4. Nêu các bước làm sản phẩm mẫu đồng hồ đồ chơi đeo tay.',['Bước 1: Làm *mặt số*.','Bước 2: Làm *quai đeo và núm vặn*.','Bước 3: Làm *kim đồng hồ*.','Bước 4: *Lắp ráp và hoàn thiện* đồng hồ.']],
+ ['Bài 5. Sử dụng điện thoại thế nào cho an toàn và lịch sự?',['*Không dùng khi đang sạc pin* và khi pin yếu (tránh cháy nổ, hại pin).','Luôn *chào hỏi, xưng danh, nêu mục đích* cuộc gọi với thái độ lịch sự.','Tuyệt đối *không gọi trêu đùa* các số khẩn cấp 111, 112, 113, 114, 115.']]]],
+ ['Câu tự luận',[
+ ['Câu 6. Nêu bốn đức tính cần có để trở thành một nhà sáng chế.',['Chọn bốn trong các ý: *ham tìm tòi học hỏi, tò mò khoa học, chịu khó quan sát, kiên trì, nhẫn nại, sáng tạo*, không ngại khó khăn hay thất bại.']],
+ ['Câu 7. Nêu ba tiêu chí đánh giá sản phẩm đồng hồ đồ chơi sau khi hoàn thiện.',['*Đúng hình dạng*.','*Chắc chắn*.','*Thẩm mĩ*.']],
+ ['Câu 8. Nêu hai mặt trái nếu sử dụng sản phẩm công nghệ không đúng cách và hợp lí.',['Chọn hai trong các ý: *lệ thuộc vào công nghệ; giảm tư duy và sáng tạo; hạn chế giao tiếp trực tiếp; ảnh hưởng sức khỏe; mất an toàn thông tin; gây ô nhiễm môi trường*.']],
+ ['Câu 9. Khi ở nhà một mình mà có người lạ gọi đến hỏi thông tin gia đình, em xử lí như thế nào?',['Giữ *bình tĩnh, lễ phép từ chối*.','*Tuyệt đối không cung cấp* thông tin cá nhân, địa chỉ hay việc đang ở nhà một mình.','*Kết thúc cuộc gọi* và *báo ngay* cho bố mẹ hoặc người thân biết.']]]]
+ ],hoi:[
+ m('Ai được cấp bằng sáng chế động cơ hơi nước năm 1784?',['Giêm Oát','Các Ben','Tô-mát Ê-đi-xơn','A-lếch-xan-đơ Gra-ham Beo'],'Giêm Oát (James Watt), động cơ hơi nước, năm 1784.'),
+ m('Tô-mát Ê-đi-xơn được cấp bằng sáng chế bóng đèn sợi đốt vào năm nào?',['Năm 1879','Năm 1784','Năm 1876','Năm 1886'],'Bóng đèn sợi đốt được cấp bằng sáng chế năm 1879.'),
+ m('Chiếc ô tô đầu tiên được cấp bằng sáng chế năm 1886 là của ai?',['Các Ben','Giêm Oát','Tô-mát Ê-đi-xơn','A-lếch-xan-đơ Gra-ham Beo'],'Các Ben (Karl Benz), ô tô, năm 1886.'),
+ m('Vai trò của sáng chế đối với sự phát triển công nghệ là gì?',['Tạo ra sản phẩm mới, cải tiến sản phẩm và thúc đẩy công nghệ','Làm cho mọi sản phẩm công nghệ không bao giờ thay đổi','Thay thế hoàn toàn vai trò sáng tạo của con người','Khiến đời sống con người gặp nhiều khó khăn hơn'],'Sáng chế tạo ra cái mới, cải tiến cái đã có và thúc đẩy công nghệ.'),
+ m('A-lếch-xan-đơ Gra-ham Beo nổi tiếng với phát minh nào năm 1876?',['Điện thoại','Động cơ hơi nước','Bóng đèn sợi đốt','Ô tô'],'Beo được cấp bằng sáng chế điện thoại năm 1876.'),
+ m('Số điện thoại khẩn cấp nào dùng để gọi cấp cứu y tế?',['115','113','114','111'],'115: cấp cứu y tế. 113: công an. 114: cứu hỏa. 111: bảo vệ trẻ em.'),
+ m('Sản phẩm công nghệ góp phần mang lại ……, đáp ứng các nhu cầu đa dạng của con người.',['sự tiện nghi','năng suất lao động','đánh giá','thông tin cá nhân'],'Sản phẩm công nghệ mang lại sự tiện nghi.'),
+ m('Nhờ sử dụng sản phẩm công nghệ, …… được nâng cao.',['năng suất lao động','sự lệ thuộc','rác thải điện tử','thông tin cá nhân'],'Công nghệ giúp nâng cao năng suất lao động.'),
+ m('Bước cuối cùng của quá trình thiết kế sản phẩm là …… và hoàn thiện sản phẩm.',['đánh giá','vẽ phác thảo','làm sản phẩm mẫu','hình thành ý tưởng'],'Bước 4: Đánh giá và hoàn thiện sản phẩm.'),
+ m('Khi nghe điện thoại từ người lạ, tuyệt đối không cung cấp …… và địa chỉ gia đình.',['thông tin cá nhân','lời chào','lời cảm ơn','sự tiện nghi'],'Không cho người lạ biết thông tin cá nhân và địa chỉ.'),
+ p('Nối công việc với bước làm đồng hồ đồ chơi.',[['Làm mặt số','Bước 1'],['Làm quai đeo và núm vặn','Bước 2'],['Làm kim đồng hồ','Bước 3'],['Lắp ráp và hoàn thiện','Bước 4']],'Mặt số, quai đeo và núm vặn, kim đồng hồ, rồi lắp ráp.'),
+ o('Xếp đúng thứ tự các công việc chính của thiết kế sản phẩm.',['Hình thành ý tưởng về sản phẩm','Vẽ phác thảo và lựa chọn vật liệu, dụng cụ','Làm sản phẩm mẫu','Đánh giá và hoàn thiện sản phẩm'],'Ý tưởng → Phác thảo → Sản phẩm mẫu → Đánh giá và hoàn thiện.'),
+ n('Những việc làm nào đúng khi sử dụng điện thoại?',2,['Không sử dụng khi đang sạc pin và khi pin yếu','Chào hỏi, xưng danh, nêu mục đích cuộc gọi lịch sự','Vừa sạc pin vừa chơi trò chơi cho khỏi hết pin','Tự ý gọi số khẩn cấp để trêu đùa'],'Không dùng khi đang sạc và luôn nói chuyện lịch sự.'),
+ n('Ba tiêu chí đánh giá đồng hồ đồ chơi là gì?',3,['Đúng hình dạng','Chắc chắn','Thẩm mĩ','Đắt tiền','Chạy đúng giờ thật'],'Đúng hình dạng, chắc chắn và thẩm mĩ.'),
+ s('Đây là tác động tích cực hay mặt trái của công nghệ?',['Tích cực','Mặt trái'],[['Kết nối con người',0],['Hại mắt, mất ngủ',1],['Nâng cao năng suất lao động',0],['Rác thải điện tử',1],['Hạn chế giao tiếp trực tiếp',1]],'Dùng đúng cách thì công nghệ có ích, dùng không hợp lí sẽ có mặt trái.'),
+ p('Nối nhà sáng chế với sáng chế.',[['Giêm Oát','Động cơ hơi nước'],['Gra-ham Beo','Điện thoại'],['Ê-đi-xơn','Bóng đèn sợi đốt'],['Các Ben','Ô tô']],'Giêm Oát: động cơ hơi nước. Beo: điện thoại. Ê-đi-xơn: bóng đèn. Các Ben: ô tô.'),
+ o('Xếp các sáng chế theo thứ tự từ sớm đến muộn.',['Động cơ hơi nước','Điện thoại','Bóng đèn sợi đốt','Ô tô'],'1784, 1876, 1879 và 1886.'),
+ n('Đức tính nào cần có ở một nhà sáng chế?',3,['Chịu khó quan sát','Kiên trì, nhẫn nại','Ham tìm tòi học hỏi','Dễ bỏ cuộc khi thất bại'],'Nhà sáng chế không ngại khó khăn hay thất bại.'),
+ m('Em ở nhà một mình, người lạ gọi điện hỏi địa chỉ nhà. Em nên làm gì?',['Lễ phép từ chối, kết thúc cuộc gọi và báo cho bố mẹ','Đọc địa chỉ để họ đến chơi','Nói rằng em đang ở nhà một mình','Trò chuyện thật lâu cho vui'],'Không cung cấp thông tin, kết thúc cuộc gọi và báo ngay cho người thân.')
+ ]},
+tin:{ten:'Tin học',hoc:[
+ ['Kiến thức trọng tâm',[
+ ['Bài 1. Em có thể làm gì với máy tính?',['*Học tập*: tra từ, dịch, làm bài tập, trình chiếu.','*Giải trí, tìm kiếm, trao đổi thông tin*: thư điện tử, nhắn tin, gọi video, mạng xã hội.','*Hợp tác nhóm*: Zoom, Google Meet, Microsoft Teams.','*Tạo sản phẩm số*: văn bản, album ảnh, chương trình Scratch.','Trong trò chơi Mê cung, em điều khiển nhân vật bằng các *phím mũi tên*.']],
+ ['Bài 2. Tìm kiếm thông tin trên website như thế nào?',['*Trang chủ* hiển thị đầu tiên. Thông tin thường được sắp xếp theo chủ đề.','Hình *ngôi nhà*: về trang chủ. Hình *kính lúp*: tìm kiếm.','Hai cách tìm: *duyệt theo chủ đề* hoặc *nhập từ khoá* vào ô tìm kiếm.','Chia sẻ tệp qua thư điện tử, mạng xã hội hoặc USB.','Cắm USB đúng chiều và *ngắt kết nối an toàn (Eject)* trước khi rút.']],
+ ['Bài 3. Vì sao cần tìm kiếm thông tin khi giải quyết vấn đề?',['Có đủ thông tin mới *đưa ra quyết định đúng* và giải quyết vấn đề hiệu quả.','Khi làm việc nhóm: thảo luận, *phân công theo điểm mạnh*, có trách nhiệm và giúp đỡ lẫn nhau.']],
+ ['Bài 4. Cây thư mục hợp lí là như thế nào?',['Đặt tên *rõ ràng, thống nhất*.','Phân loại theo *loại tệp, thời gian, nội dung, người sở hữu*.','Công cụ tìm tệp, thư mục nằm trong cửa sổ *File Explorer* (This PC).','Mở thư mục chứa kết quả bằng *Open file location*.']],
+ ['Bài 5. Bản quyền nội dung thông tin là gì?',['Là *quyền cho phép hoặc không cho phép* người khác sử dụng nội dung (văn bản, hình ảnh, âm thanh, đa phương tiện).','Chỉ sử dụng khi được phép và *ghi rõ nguồn*.','Ghi *Sưu tầm* nếu không rõ tác giả, *Phỏng theo* nếu diễn đạt lại từ tác phẩm.','Tôn trọng tính riêng tư: không xem trộm thư, nhật kí, không sao chép tệp khi chưa được phép.']],
+ ['Bài 6. Định dạng kí tự và bố trí hình ảnh trong Word ra sao?',['Chọn văn bản, rồi dùng nhóm lệnh *Font* (dải lệnh *Home*) để đổi phông, cỡ, kiểu và màu chữ.','*B*: in đậm. *I*: in nghiêng. *U*: gạch chân.','Nháy vào ảnh, chọn *Layout Options*. Ví dụ *Square*: chữ dàn xung quanh ảnh.']],
+ ['Bài 7. Các thao tác soạn thảo văn bản cần nhớ là gì?',['Xoá: *Backspace, Delete*. Sao chép: *Ctrl + C*. Dán: *Ctrl + V*.','Chèn ảnh kèm nguồn, định dạng từng thành phần (tiêu đề, tác giả, lời bài hát).','Kiểm tra chính tả và chia sẻ tệp để nhận góp ý.']],
+ ['Bài 8A. Phần mềm đồ hoạ Paint có những gì?',['Dùng để *vẽ hình, tô màu, chỉnh sửa hình* và tạo tranh, biểu tượng, thiệp.','Giao diện gồm *Hộp công cụ, Hộp màu và Trang vẽ*.','*Color 1*: nét vẽ, viền, tô màu. *Color 2*: tẩy, nền.','*Oval*: hình tròn, bầu dục. *Line*: đường thẳng. *Fill*: tô màu (nét vẽ phải khép kín).','*Select*: chọn hình. *Rotate*: xoay, lật hình. *Text (A)*: viết chữ.']]]],
+ ['Câu tự luận',[
+ ['Câu 1. Tại sao cần sắp xếp các thư mục và tệp trong máy tính một cách hợp lí?',['*Dễ dàng tìm kiếm* tệp và thư mục.','*Tiết kiệm thời gian* khi làm việc trên máy tính.']],
+ ['Câu 2. Minh sao chép nguyên bài văn hay của bạn và ghi tên mình. Đúng hay sai? Vì sao? Em nên khuyên Minh điều gì?',['*Sai*, vì Minh sao chép nội dung của người khác và nhận là của mình (*vi phạm bản quyền*).','Khuyên Minh không nên sao chép, cần tự làm bài bằng khả năng của mình và *ghi rõ nguồn* khi được phép dùng nội dung của người khác.']],
+ ['Câu 3. An tự ý mở tin nhắn riêng tư của Bình và sao chép tệp bài làm của Bình. Đúng hay sai? Vì sao?',['Việc làm của An là *sai*.','An đã *vi phạm tính riêng tư* (tự ý mở tin nhắn) và *vi phạm bản quyền* (sao chép tệp khi chưa được phép).']],
+ ['Câu 4. Nêu hai cách tìm kiếm thông tin trên một website. Khi dùng thông tin trên Internet, em làm gì để tôn trọng bản quyền?',['Cách 1: *Duyệt theo các chủ đề* của website.','Cách 2: *Dùng nút tìm kiếm*, nhập từ khoá.','Xin phép (nếu cần) và *ghi rõ nguồn*: tên tác giả, địa chỉ website hoặc ghi “sưu tầm”.']],
+ ['Câu 5. Nêu các bước định dạng tiêu đề “Mùa xuân”: phông Arial, in đậm, màu đỏ, cỡ chữ 20 trong Word.',['Bước 1: *Chọn (bôi đen)* dòng tiêu đề “Mùa xuân”.','Bước 2: Trong nhóm lệnh *Font* của dải lệnh *Home*, chọn phông Arial, cỡ chữ 20, nháy nút *B* và chọn màu đỏ ở nút *Font Color (A)*.']],
+ ['Câu 6. Nêu các bước cơ bản để tạo một tấm thiệp chúc mừng sinh nhật bằng Paint.',['Bước 1: *Xác định chủ đề* và các thành phần của tấm thiệp.','Bước 2: *Tạo khung thiệp* bằng công cụ Rectangle, chọn màu và nét vẽ (Size).','Bước 3: *Vẽ và tô màu hình trang trí* (bóng bay, trái tim, hoa) bằng Oval, Line, Heart, Fill, Select.','Bước 4: Dùng công cụ *Text (A)* nhập lời chúc, định dạng phông, cỡ, màu chữ.','Bước 5: *Lưu tệp* vào thư mục cá nhân.']]]]
+ ],hoi:[
+ m('Nhận định nào đúng nhất về khả năng của máy tính?',['Máy tính giúp học tập, giải trí, tìm kiếm và trao đổi thông tin','Máy tính chỉ dùng để soạn thảo văn bản','Máy tính chỉ phát huy tác dụng khi có kết nối Internet','Máy tính chủ yếu dùng để chơi trò chơi và truy cập mạng xã hội'],'Máy tính hỗ trợ nhiều việc: học tập, giải trí, tìm kiếm, trao đổi thông tin.'),
+ m('Hoạt động nào thể hiện máy tính giúp em trong việc học tập?',['Tra từ điển, dịch từ tiếng Anh bằng Google Translate','Gọi điện thoại hỏi thăm bạn bè ở xa','Nghe nhạc và xem phim hoạt hình giải trí','Ngắt kết nối USB khỏi máy tính'],'Tra từ và dịch là hoạt động học tập.'),
+ m('An, Minh, Khoa ở xa nhau, muốn thảo luận trực tuyến để chuẩn bị bài trình chiếu. Các bạn nên dùng phần mềm nào?',['Google Meet hoặc Zoom','RapidTyping','Paint','Trò chơi Mê cung'],'Google Meet và Zoom giúp họp nhóm trực tuyến.'),
+ m('Trong website, nút tìm kiếm thường có biểu tượng hình gì?',['Hình kính lúp','Hình thư mục','Hình quả địa cầu','Hình bánh răng cài đặt'],'Kính lúp là tìm kiếm, ngôi nhà là về trang chủ.'),
+ m('Trên website, nút hình ngôi nhà dùng để làm gì?',['Quay về trang chủ của website','Đóng trình duyệt web','Tìm kiếm thông tin bằng từ khoá','Lưu hình ảnh về máy tính'],'Nút hình ngôi nhà đưa em về trang chủ.'),
+ n('Những cách nào giúp em chia sẻ tệp trên máy tính cho bạn?',3,['Gửi qua thư điện tử','Gửi qua mạng xã hội','Sao chép vào USB','Đổi tên tệp','Xoá tệp'],'Có thể gửi qua mạng hoặc chép vào thiết bị lưu trữ di động.'),
+ m('Trước khi rút USB ra khỏi máy tính, em cần làm gì?',['Chọn biểu tượng USB ở góc dưới bên phải màn hình, chọn Eject','Tắt nguồn màn hình máy tính','Xoá hết tệp trong USB rồi rút ra','Rút mạnh USB ra ngay lập tức'],'Eject giúp ngắt kết nối an toàn, tránh hỏng USB và tệp.'),
+ m('Thông tin có ý nghĩa thế nào trong quá trình giải quyết vấn đề?',['Giúp phân tích tình huống và đưa ra quyết định phù hợp','Không cần thiết khi giải quyết vấn đề','Chỉ phục vụ nhu cầu học tập và giải trí','Không ảnh hưởng đến kết quả giải quyết vấn đề'],'Đủ thông tin thì quyết định mới đúng.'),
+ m('Khi cùng các bạn làm một nhiệm vụ trong nhóm, em cần có thái độ nào?',['Cùng hợp tác, phân công theo điểm mạnh và giúp đỡ nhau','Tự làm theo ý mình','Không nghe ý kiến bạn','Chờ bạn giỏi làm thay mình'],'Làm việc nhóm cần hợp tác, có trách nhiệm và giúp đỡ nhau.'),
+ m('Để có cây thư mục hợp lí, em phân loại các tệp theo tiêu chí nào?',['Thời gian, nội dung, loại tệp hoặc người sở hữu','Chỉ đặt tên ngẫu nhiên bằng các con số','Lưu tất cả các tệp vào chung một thư mục duy nhất','Chỉ lưu các tệp ở màn hình nền Desktop'],'Phân loại rõ ràng giúp tìm nhanh và tiết kiệm thời gian.'),
+ m('Công cụ tìm kiếm thư mục và tệp nằm trong cửa sổ nào?',['File Explorer (This PC)','Microsoft Paint','Microsoft Word','Scratch'],'Em mở File Explorer (This PC) để tìm tệp và thư mục.'),
+ m('Phát biểu nào SAI về bản quyền nội dung thông tin?',['Nội dung thông tin bắt buộc phải gồm đủ cả văn bản, hình ảnh và âm thanh','Tác giả có quyền cho phép người khác sử dụng nội dung của mình','Tác giả có quyền không cho phép người khác sử dụng nội dung của mình','Nội dung có thể là văn bản, hình ảnh, âm thanh hay đa phương tiện'],'Nội dung thông tin chỉ cần thể hiện ở một dạng, không bắt buộc đủ cả ba.'),
+ m('Khi dùng một bài thơ không rõ tên tác giả, em ghi nguồn thế nào?',['Ghi nguồn là “Sưu tầm”','Ghi tên của mình là tác giả','Không cần ghi nguồn','Ghi nguồn là “Phỏng theo”'],'Không rõ tác giả ghi “Sưu tầm”. Diễn đạt lại từ tác phẩm mới ghi “Phỏng theo”.'),
+ m('Trong Word, các nút lệnh B, I, U thuộc nhóm lệnh nào?',['Font (dải lệnh Home)','Clipboard','Paragraph','Editing'],'B, I, U nằm trong nhóm lệnh Font của dải lệnh Home.'),
+ m('Để có kiểu chữ in nghiêng trong Word, em chọn nút lệnh nào?',['Nút lệnh I','Nút lệnh B','Nút lệnh U','Nút lệnh A (màu chữ)'],'B: in đậm. I: in nghiêng. U: gạch chân.'),
+ m('Muốn văn bản dàn xung quanh hình ảnh (Square), em nháy vào ảnh rồi chọn gì?',['Layout Options','Font Color','Copy','Save'],'Layout Options thay đổi cách bố trí hình ảnh.'),
+ m('Phần mềm đồ hoạ Paint cho phép em làm gì?',['Vẽ hình, tô màu và chỉnh sửa hình','Xem ảnh và xem video','Soạn thảo văn bản và tạo bài trình chiếu','Chơi trò chơi điện tử'],'Paint dùng để vẽ, tô màu và chỉnh sửa hình.'),
+ m('Công cụ Select trong Paint dùng để làm gì?',['Chọn một phần hình ảnh trên trang vẽ','Vẽ hình vuông','Tô màu cho hình vẽ','Viết chữ lên trang vẽ'],'Select là chọn một phần hình ảnh.'),
+ m('Phát biểu nào ĐÚNG về công cụ trong Paint?',['Nếu hình vẽ bị hở nét, khi tô bằng Fill màu sẽ tràn ra ngoài','Công cụ Rotate dùng để xoá hình vẽ','Công cụ Oval dùng để vẽ đường thẳng','Hộp màu chỉ có duy nhất một màu đen'],'Nét vẽ cần khép kín để màu không tràn ra ngoài.'),
+ m('Để viết chữ “CHÚC MỪNG SINH NHẬT” lên thiệp trong Paint, em dùng công cụ nào?',['Text (hình chữ A)','Fill (hình thùng sơn)','Line (đường thẳng)','Rotate (quay hình)'],'Text dùng để viết chữ lên trang vẽ.'),
+ p('Nối công cụ Paint với việc nó làm.',[['Fill','Tô màu'],['Line','Vẽ đường thẳng'],['Text','Viết chữ'],['Rotate','Xoay, lật hình']],'Fill: tô màu. Line: đường thẳng. Text: chữ. Rotate: xoay, lật hình.'),
+ p('Nối phím với thao tác.',[['Ctrl + C','Sao chép'],['Ctrl + V','Dán'],['Backspace','Xoá']],'Ctrl + C: sao chép. Ctrl + V: dán. Backspace: xoá.'),
+ o('Xếp các bước làm thiệp sinh nhật bằng Paint.',['Xác định chủ đề và các thành phần','Tạo khung thiệp','Vẽ và tô màu hình trang trí','Nhập lời chúc bằng công cụ Text','Lưu tệp vào thư mục cá nhân'],'Chủ đề → Khung thiệp → Trang trí → Lời chúc → Lưu tệp.')
+ ]}
+};
+/* Tranh bìa vở */
+const rays=(k,r1,r2,w)=>Array.from({length:k},(_,i)=>`<path d="M-${w} -${r1}L0 -${r2}L${w} -${r1}Z" transform="rotate(${i*360/k})"/>`).join('');
+const PIC={
+su:`<g transform="translate(80 70)" fill="none" stroke="#875600" stroke-width="3"><circle r="62" fill="#ffd873"/><circle r="50"/><circle r="55" stroke-dasharray="3 6"/><g fill="#875600" stroke="none">${rays(14,12,32,4)}<circle r="13"/></g><circle r="38"/><circle r="44" stroke-dasharray="7 5"/></g>`,
+khoa:`<path d="M10 104q70-20 140 0v30H10z" fill="#7a4d2c"/><path d="M80 108V48" stroke="#1b6b41" stroke-width="7" stroke-linecap="round"/><path d="M80 66C40 68 28 44 26 20c32 0 54 14 54 46Z" fill="#dff5b8" stroke="#1b6b41" stroke-width="3"/><path d="M80 50c0-26 20-38 50-38 0 26-18 42-50 38Z" fill="#b9e769" stroke="#1b6b41" stroke-width="3"/><ellipse cx="80" cy="113" rx="17" ry="11" fill="#e8c48c"/><path d="M72 122q-6 8-16 9M84 123q3 7 14 9" stroke="#e8c48c" stroke-width="3" fill="none"/>`,
+cong:`<path d="M62 4h36l5 36H57zM57 100h46l-5 36H62z" fill="#a62a52"/><circle cx="80" cy="70" r="42" fill="#fff" stroke="#a62a52" stroke-width="7"/><rect x="121" y="63" width="11" height="14" rx="3" fill="#a62a52"/><g stroke="#a62a52" stroke-width="4" stroke-linecap="round"><path d="M80 38v5M80 97v5M48 70h5M107 70h5"/><path d="M80 70V50M80 70l15 9" stroke-width="5"/></g>`,
+tin:`<rect x="14" y="10" width="132" height="92" rx="8" fill="#1a5a9e"/><rect x="23" y="19" width="114" height="74" rx="3" fill="#e6f1fd"/><path d="M62 102h36l5 24H57z" fill="#1a5a9e"/><path d="M44 126h72" stroke="#1a5a9e" stroke-width="8" stroke-linecap="round"/><g fill="#f3b32c"><path d="M32 28h12l4 5h16v16H32z"/><path d="M72 48h9l3 4h14v13H72zM72 72h9l3 4h14v13H72z"/></g><path d="M46 49v32h24M46 58h24" stroke="#1a5a9e" stroke-width="3" fill="none"/><path d="m112 58 18 17-8 1 4 9-5 2-4-9-5 5z" fill="#35217a"/>`
+};
+
+/* Gợi ý bằng hình: mỗi dòng một câu tự luận, dấu | ngăn các ý theo đúng thứ tự đáp án */
+const HINH={su:`🌏📍|🐉🧭|🌊🏖️🚢|🗺️🔢🏙️|⭐🏛️
+⛰️⛰️⛰️🌾|🌾🛣️
+☀️💧🌬️🌧️|☀️🌧️❄️🧥|🥵🌧️🌵
+☀️💧🌱🌽|🌀🌊⛰️🏜️
+⛰️🟥🌾🟫|⛰️🍋🥀|🌾🪱🍚
+👨‍👩‍👧‍👦📈🥉|👘🥁🤝
+🛣️🌾🏘️|🧗🚧🏚️
+🚯🥤🌊🧹|🗣️👘🤝
+7️⃣🏞️|👑🥁|🏯⛰️|🐉🧚🥚
+⚔️👑|🐚🏯|🏹✨🐢
+1️⃣🏺|🌴🛶|🛶👸🏺
+🌊🪵⛵🕊️
+👑🆕|🚚🐉⬆️|🏗️🛡️🏆|🪷🛕|👸⚔️
+👑🆕|🪖🌾|📚🎓|🐎⚔️3️⃣
+🌊🪵🏁|🧠⚔️🏅
+🗡️⛰️🔥|🔟🏆|✍️🦸🦸‍♂️
+👑🏯|🏛️📋|🌾🐃😊|🌟👑|✍️📜🧮
+👑🏯🌸|⚖️📜|🗺️✂️|🌾🏝️⛵`,
+khoa:`💧💨🪨🍂
+🧪🐛🏭🌊
+⚖️🧪🍂|🌳🌳🪓|🪜🌾|🌳🏠|🗑️♻️🛍️
+🚷⚡🗼|⚠️👀|✋🚫🔌
+🔌✂️🚫|💦🔌🚫|🗼🚷|📣👨‍👩‍👧
+💡🔥☀️🌬️|🪟☀️🌬️|💡🌱|🔌📴
+☀️👕|🍚⚽|⛽🚂|⚡💡|🌬️⛵|🌊⚙️
+🥄🥛🌀|🧂💧🍬
+🌰🍱🌱|🌱🌿🌳
+🌬️🌾🌽|🐝🌸🎃
+🌺🎨|👃🍯|🐝🧲
+🦎🦟🐢🐔|🐭🐱🐒
+🦋🥚🐛🛌
+🦟🥚🪱🛌
+➕🥚✨|🔵🤰|🍼🐱`,
+cong:`🛋️😊|🏭📈|❤️📞🤝
+📱⛓️|🧠📉|🙊👥|👁️🦴😴|🔓🪪|🗑️💻
+🚂💨|☎️|💡|🚗
+🆕🔧🚀
+💭💡|✏️📐✂️|🧩🛠️|🔍✅
+🕛🔢|⌚🔘|👆⏱️|🧩⌚
+🔌📱🚫🪫|👋🗣️😊|🚨🤡🚫
+📚❓👀🏋️🎨
+⌚📏|💪🔩|🎨✨
+⛓️📱🧠🙊🤒🔓🗑️
+😌🙅|🤐🏠|📵👨‍👩‍👧`,
+tin:`📚🔤📊|🎮🔍📧|👥💻|📝🖼️🐱|⬆️⬇️⬅️➡️
+🏠🖥️|🏠🔍|📑⌨️🔍|📧💬💾|🔌⏏️
+🧩✅|👥💪🤝
+🏷️✨|📄🕒📖👤|🔍📁💻|📂📍
+✅🚫©️|🙋✍️|📥❓✏️|🔒💌📔
+🔤🏠|🅱️📐➖|🖼️🔲
+🧽📋📌|🖼️🏷️📰|🔎📤
+🎨✏️💌|🧰🌈📄|🖍️🧽|⭕📏🪣|🔲🔄🔤
+🔍📂|⏱️😊
+❌📝©️|💪✍️🏷️
+❌🙅|🔒💬📋
+📑🖥️|🔍⌨️|🙋✍️
+🖱️⬛|🔤🅱️🔴
+💭🎂|🖼️📏|🎈❤️🌸|🔤💬|💾📁`};
+for(const k in HINH)HINH[k]=HINH[k].split('\n').map(d=>d.split('|'));
+
+/* ===== CHẤM CÂU NÓI =====
+ So các từ khóa của từng ý trong đáp án với lời con nói. Số và tên nước ngoài được đưa về một cách viết. */
+const CS=['','mot','hai','ba','bon','nam','sau','bay','tam','chin'];
+const BIET=[[/james watt/g,'giem oat'],[/(alexander )?graham bell/g,'a lech xan do gra ham beo'],[/thomas edison|edison/g,'to mat e di xon'],[/(karl|carl) benz/g,'cac ben'],
+ [/fe ?r?ra ?lit/g,'phe ra lit'],[/campuchia/g,'cam pu chia'],[/nilong/g,'ni long'],[/tuabin/g,'tua bin'],[/control/g,'ctrl'],[/internet/g,'in to net']];
+const BO=new Set('la va cua cac nhung co thi ma o de khi cho voi duoc bi nay do mot_so khong phan muoi tram nghin ngan linh le phay cong tru hoac nhu rang'.split(' '));
+function tu(t){
+  t=t.replace(/thế k[ỉỷ] (VII|I)\b/gi,(_,r)=>'thế kỉ '+(r.toUpperCase()==='VII'?'7':'1')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+   .replace(/(\d)[.,](?=\d)/g,'$1').replace(/\d+/g,d=>' '+[...d].map(x=>CS[+x]).join(' ')+' ').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ');
+  for(const[a,b]of BIET)t=t.replace(a,b);
+  return t.split(' ').map(w=>({muoi:'muoi',tu:'bon',lam:'nam'}[w]||w).replace(/y$/,'i')).filter(w=>w&&!BO.has(w));
+}
+function cumTu(y){ // các cụm từ khóa của một ý
+  const s=y.replace(/\*[^*]+\*\s*:/g,'. '),mk=[...s.matchAll(/\*(.+?)\*/g)].map(x=>x[1]);
+  let ds=(mk.length?mk:[s.replace(/^[^:]{0,30}:/,'')]).flatMap(x=>x.split(/[,;.→]| và /)).map(x=>x.trim());
+  return ds.filter(x=>tu(x).length);
+}
+function coNoi(cum,noi){
+  const c=tu(cum),n=c.length,can=n<=3?n:Math.ceil(n*.65),W=n*2+3;
+  for(let i=0;i<Math.max(1,noi.length);i++){
+    const cua=noi.slice(i,i+W);let d=0;
+    for(const w of c){const j=cua.indexOf(w);if(j>=0){d++;cua.splice(j,1)}}
+    if(d>=can)return true}
+  return false;
+}
+function chamNoi(ds,loi){
+  const noi=tu(loi);
+  return ds.map(y=>{const c=cumTu(y),co=c.filter(x=>coNoi(x,noi));
+    if(y.includes('→')&&co.length===c.length){ // vòng đời: phải đúng cả thứ tự
+      let p=0;for(const x of y.split('→').map(z=>tu(z.replace(/\(.*?\)/g,'').replace(/,.*/,'')).slice(0,2))){
+        while(p<noi.length&&!x.every((w,j)=>noi[p+j]===w))p++;
+        if(p>=noi.length)return{y,thieu:['nói đúng thứ tự'],p:.5};p+=x.length}}
+    const k=/^Chọn (bốn|hai)/.exec(y),can=k?(k[1]==='hai'?2:4):c.length;
+    return{y,thieu:k&&co.length>=can?[]:c.filter(x=>!co.includes(x)),p:Math.min(1,co.length/can)}});
+}
+const tongDiem=kq=>Math.round(kq.reduce((a,x)=>a+x.p,0)/kq.length*20)/2;
+
+/* ===== LƯU TIẾN ĐỘ ===== */
+let S={ten:'',thuoc:{},cau:{},diem:{},noi:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('vo-on-tap-5')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('vo-on-tap-5',JSON.stringify(S))}catch(e){}};
+for(const k in D)D[k].hoi.forEach((q,i)=>q.id=k+i);
+const $=x=>document.querySelector(x), app=$('#app');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const vn=x=>String(x).replace('.',',');
+const bai=k=>D[k].hoc.flatMap(g=>g[1]);
+const demThuoc=k=>bai(k).filter((_,i)=>S.thuoc[k+i]).length;
+const cauSai=k=>D[k].hoi.filter(q=>S.cau[q.id]===-1);
+
+/* ===== ĐỌC TO ===== */
+let giong=null;
+const timGiong=()=>{giong=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))||null;document.querySelectorAll('.doc').forEach(b=>b.hidden=!giong)};
+if('speechSynthesis' in window){timGiong();speechSynthesis.addEventListener('voiceschanged',timGiong)}
+function noi(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));u.voice=giong;u.lang='vi-VN';u.rate=.95;speechSynthesis.speak(u)}
+
+/* ===== MỘT CÂU HỎI ===== */
+function tao(q){
+  const c={q,done:false};
+  c.ord=mix(q.a.map((_,i)=>i));
+  if(q.t==='o')while(c.ord.every((v,i)=>v===i))c.ord=mix(c.ord);
+  c.v=q.t==='m'?null:q.t==='p'||q.t==='s'?{}:[];
+  c.cur=0;return c;
+}
+const du=c=>{const l=c.q.a.length;return c.q.t==='m'?c.v!==null:c.q.t==='n'?c.v.length>0:c.q.t==='o'?c.v.length===l:Object.keys(c.v).length===l};
+function dung(c){const q=c.q,v=c.v;
+  if(!du(c))return false;
+  if(q.t==='m')return v===0;
+  if(q.t==='n')return v.length===q.c&&v.every(i=>i<q.c);
+  if(q.t==='o')return v.every((x,i)=>x===i);
+  if(q.t==='p')return q.a.every((_,i)=>v[i]===i);
+  return q.a.every((x,i)=>v[i]===x[1]);
+}
+const HD={m:'',n:'Có nhiều đáp án đúng, con chọn hết nhé.',o:'Bấm lần lượt từ thứ nhất đến cuối cùng. Bấm lại để bỏ chọn.',p:'Bấm một ô bên trái, rồi bấm ô phù hợp bên phải.',s:'Chọn một nhóm cho mỗi dòng.'};
+function nut(k,em,t,cls,sm,dis,pr){return `<button class="opt ${cls}" data-k="${k}" aria-pressed="${!!pr}" ${dis?'disabled':''}>${em===null?'':`<em>${em}</em>`}<span>${esc(t)}</span>${sm?`<small>${sm}</small>`:''}</button>`}
+function veCau(c,so){
+  const q=c.q,d=c.done;let h='';
+  if(q.t==='m'||q.t==='n'){
+    h='<div class="opts">'+c.ord.map((i,j)=>{const sel=q.t==='m'?c.v===i:c.v.includes(i),ok=q.t==='m'?i===0:i<q.c;
+      return nut(i,'ABCDE'[j],q.a[i],d?(ok?'good':sel?'bad':''):sel?'sel':'',d?(ok?'Đáp án đúng':sel?'Con chọn':''):'',d,sel)}).join('')+'</div>';
+  }else if(q.t==='o'){
+    h='<div class="opts">'+(d?q.a.map((_,i)=>i):c.ord).map(i=>{const x=c.v.indexOf(i),has=x>=0;
+      return nut(i,d?i+1:has?x+1:'',q.a[i],d?(x===i?'good':'bad'):has?'sel':'',d&&x!==i?(has?'Con xếp số '+(x+1):'Chưa xếp'):'',d,has)}).join('')+'</div>';
+  }else if(q.t==='p'){
+    h='<div class="cols"><div class="opts">'+q.a.map((x,i)=>nut('L'+i,i+1,x[0],d?(c.v[i]===i?'good':'bad'):c.cur===i?'sel':'','',d,c.cur===i)).join('')+'</div><div class="opts">'+
+      c.ord.map(i=>{const w=Object.keys(c.v).find(z=>c.v[z]===i);return nut('R'+i,d?i+1:w!==undefined?+w+1:'',q.a[i][1],d?(c.v[i]===i?'good':'bad'):w!==undefined?'sel':'','',d,w!==undefined)}).join('')+'</div></div>';
+  }else{
+    h='<div style="margin-top:10px">'+c.ord.map(i=>`<div class="srow" role="group" aria-label="${esc(q.a[i][0])}"><span>${esc(q.a[i][0])}</span>`+q.k.map((t,j)=>{const sel=c.v[i]===j,ok=q.a[i][1]===j;
+      return nut(i+'_'+j,null,t,d?(ok?'good':sel?'bad':''):sel?'sel':'',d?(ok?'✓':sel?'✗':''):'',d,sel)}).join('')+'</div>').join('')+'</div>';
+  }
+  const y=d&&dung(c);
+  return `<h3>${so?`Câu ${so}. `:''}${esc(q.q)}</h3>${HD[q.t]&&!d?`<p class="hint">${HD[q.t]}</p>`:''}${h}`+
+    (d?`<div class="fb ${y?'y':'n'}" role="status"><b>${y?'Đúng rồi!':du(c)?'Chưa đúng, con xem lại nhé.':'Con chưa làm xong câu này.'}</b>${esc(q.e)}</div>`:'');
+}
+function chon(c,k){const q=c.q;
+  if(q.t==='m')c.v=+k;
+  else if(q.t==='n'||q.t==='o'){k=+k;const x=c.v.indexOf(k);x>=0?c.v.splice(x,1):c.v.push(k)}
+  else if(q.t==='p'){const i=+k.slice(1);
+    if(k[0]==='L')c.cur=i;
+    else{for(const z in c.v)if(c.v[z]===i)delete c.v[z];c.v[c.cur]=i;const nx=q.a.findIndex((_,z)=>!(z in c.v));if(nx>=0)c.cur=nx}}
+  else{const[i,j]=k.split('_');c.v[i]=+j}
+}
+function gan(el,c,so,sau){ // vẽ câu vào el và nghe bấm
+  const ve=()=>{el.innerHTML=veCau(c,so)};
+  ve();
+  el.onclick=e=>{const b=e.target.closest('[data-k]');if(!b||c.done)return;
+    chon(c,b.dataset.k);ve();const f=el.querySelector(`[data-k="${b.dataset.k}"]`);if(f)f.focus({preventScroll:true});sau()};
+  c.ve=ve;
+}
+const ghi=(c)=>{S.cau[c.q.id]=dung(c)?1:-1;save()};
+
+/* ===== CÁC TRANG ===== */
+function trangDau(){
+  delete document.body.dataset.s;
+  app.innerHTML=`<header class="label"><h1>Vở ôn tập cuối học kì I</h1>
+   <div class="row"><label for="ten">Họ và tên:</label><input id="ten" maxlength="40" autocomplete="off" placeholder="Con viết tên ở đây" value="${esc(S.ten)}"><span>Lớp 5</span></div></header>
+   <main class="books">${Object.keys(D).map(k=>{const t=demThuoc(k),l=bai(k).length;return `<a class="book" data-s="${k}" href="#${k}/hoc"><svg viewBox="0 0 160 140" aria-hidden="true">${PIC[k]}</svg>
+   <div class="tag"><b>${D[k].ten}</b><span>${t?`Đã thuộc ${t}/${l} câu`:`${l} câu cần học`}${k in S.diem?`<br>Điểm cao nhất: ${vn(S.diem[k])}`:''}</span></div></a>`}).join('')}</main>
+   <p class="foot"><span>Kết quả được lưu trên máy này. <button class="link" id="xoa">Xóa kết quả để học lại từ đầu</button></span></p>`;
+  $('#ten').oninput=e=>{S.ten=e.target.value;save()};
+  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};save();trangDau()}};
+}
+function khung(k,tab){
+  document.body.dataset.s=k;
+  app.innerHTML=`<header class="top"><svg viewBox="0 0 160 140" aria-hidden="true">${PIC[k]}</svg><div><a class="back" href="#">Các môn</a><h1>${D[k].ten}</h1></div></header>
+  <div class="than-vo"><nav class="tabs" aria-label="Phần học">${[['hoc','Tự luận'],['luyen','Trắc nghiệm'],['thi','Kiểm tra']].map(([a,b])=>`<a href="#${k}/${a}" ${a===tab?'aria-current="page"':''}>${b}</a>`).join('')}</nav><main class="sheet" id="sh"></main></div>`;
+  return $('#sh');
+}
+let cheDo='full';
+const CD={full:['Đáp án đầy đủ','Con đọc kĩ đáp án. Phần tô màu là ý cần nhớ.'],
+ hinh:['Gợi ý bằng hình','Nhìn hình và chữ cái đầu để nhớ ra từng ý, nói thành lời, rồi bấm vào hình để mở đáp án của ý đó.'],
+ noi:['Con nói, máy chấm','Bấm nút, trả lời thật to và rõ. Máy so lời con nói với đáp án rồi chấm điểm.']};
+const fmt=t=>esc(t).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
+const chuDau=t=>esc(cumTu(t).slice(0,6).join(', ')).replace(/[\p{L}\d]+/gu,w=>w[0]+(w.length>1?'<i>'+'·'.repeat(Math.min(w.length-1,5))+'</i>':''));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let may=null; // máy nghe đang chạy
+const tatMay=()=>{if(may){const x=may;may=null;x.dung()}};
+function hocBai(k){
+  const sh=khung(k,'hoc');let i=-1;
+  sh.innerHTML=`<div class="modes" role="group" aria-label="Cách học">${Object.keys(CD).map(c=>`<button data-cd="${c}">${CD[c][0]}</button>`).join('')}</div><p id="huong"></p><p id="dem"></p>`+
+   D[k].hoc.map(([g,ds])=>`<h2>${g}</h2>${g==='Lịch sử'?`<ol class="time" tabindex="0" aria-label="Dòng thời gian">${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol>`:''}`+
+    ds.map(([q])=>{i++;return `<section class="item" data-i="${i}"><h3>${esc(q)}</h3><div class="than"></div>
+    <div class="acts"><button class="sm mo">Xem đáp án</button><button class="sm thuoc" aria-pressed="${!!S.thuoc[k+i]}"></button><button class="sm doc" ${giong?'':'hidden'}>Đọc cho con nghe</button></div></section>`}).join('')).join('');
+  const dem=()=>{$('#dem').textContent=`Con đã thuộc ${demThuoc(k)}/${bai(k).length} câu.`};
+  const nhan=b=>b.textContent=b.getAttribute('aria-pressed')==='true'?'✓ Con thuộc rồi':'Đánh dấu đã thuộc';
+  const datThuoc=(it,v)=>{const x=k+it.dataset.i,b=it.querySelector('.thuoc');if(v)S.thuoc[x]=1;else delete S.thuoc[x];save();b.setAttribute('aria-pressed',v);nhan(b);dem()};
+  const full=a=>`<ul>${a.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
+  function veThan(it,c){
+    const x=+it.dataset.i,a=bai(k)[x][1],t=it.querySelector('.than');
+    it.dataset.c=c;it.querySelector('.mo').hidden=c==='full';it.querySelector('.mo').textContent='Xem đáp án';
+    if(c==='full')t.innerHTML=full(a);
+    else if(c==='hinh')t.innerHTML=`<ol class="hinh">${a.map((y,j)=>`<li><button class="the" aria-expanded="false"><span class="tranh" aria-hidden="true">${HINH[k][x][j]}</span><span class="dau">${chuDau(y)}</span><span class="ra" hidden>${fmt(y)}</span></button></li>`).join('')}</ol>`;
+    else{const cu=S.noi[k+x];
+      t.innerHTML=`${SR?'<button class="btn ghi">Bắt đầu nói</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Chrome hoặc Edge, hoặc cho con gõ câu trả lời.</p>'}
+      <label class="loi">Lời con nói (sửa được nếu máy nghe nhầm)<textarea rows="3"></textarea></label>
+      <div class="acts"><button class="btn cham" disabled>Chấm điểm</button>${cu!==undefined?`<span>Điểm cao nhất: ${vn(cu)}</span>`:''}</div><p class="bao" role="status"></p><div class="ketqua"></div>`;
+      t.querySelector('textarea').oninput=e=>{t.querySelector('.cham').disabled=!e.target.value.trim()};
+    }
+  }
+  const moThe=(t,m)=>{t.setAttribute('aria-expanded',m);t.querySelector('.ra').hidden=!m;t.querySelector('.dau').hidden=m};
+  const moHet=it=>[...it.querySelectorAll('.the')].every(t=>t.getAttribute('aria-expanded')==='true');
+  const nhanMo=it=>{it.querySelector('.mo').textContent=moHet(it)?'Che đáp án':'Xem đáp án'};
+  function datCD(){tatMay();sh.querySelectorAll('[data-cd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cd===cheDo));$('#huong').textContent=CD[cheDo][1];
+    sh.querySelectorAll('.item').forEach(it=>veThan(it,cheDo))}
+  function cham(it){
+    const x=k+it.dataset.i,a=bai(k)[+it.dataset.i][1],kq=chamNoi(a,it.querySelector('textarea').value),el=it.querySelector('.ketqua');
+    const luu=d=>{S.noi[x]=Math.max(d,S.noi[x]||0);save();if(d>=8&&!S.thuoc[x])datThuoc(it,true)};
+    function ve(){const d=tongDiem(kq);
+      el.innerHTML=`<div class="score"><strong>${vn(d)}</strong><div><h2>${d>=9?'Con trả lời rất tốt!':d>=7?'Gần đủ rồi, thêm chút nữa thôi!':d>=5?'Con nhớ được một nửa rồi.':'Con xem gợi ý bằng hình rồi nói lại nhé.'}</h2><p>Thang điểm 10. Nếu máy nghe sót ý nào con đã nói, bấm “Con có nói ý này”.</p></div></div>
+      <ul class="y">${kq.map((r,j)=>`<li class="${r.p===1?'du':r.p?'nua':'thieu'}"><b>${r.p===1?'Đủ ý':r.p?'Còn thiếu':'Chưa nói'}</b><span>${fmt(r.y)}${r.p<1&&r.thieu.length?`<em>Cần thêm: ${esc(r.thieu.join(', '))}</em>`:''}</span>${r.p<1?`<button class="sm" data-y="${j}">Con có nói ý này</button>`:''}</li>`).join('')}</ul>`;
+      return d}
+    luu(ve());
+    el.onclick=e=>{const b=e.target.closest('[data-y]');if(b){kq[b.dataset.y].p=1;luu(ve())}};
+    el.scrollIntoView({block:'nearest'});
+  }
+  function nghe(it){
+    const b=it.querySelector('.ghi'),ta=it.querySelector('textarea'),bao=it.querySelector('.bao'),r=new SR();
+    if('speechSynthesis' in window)speechSynthesis.cancel();
+    let truoc='',loi='';ta.value='';it.querySelector('.ketqua').innerHTML='';
+    r.lang='vi-VN';r.continuous=!/Android/i.test(navigator.userAgent);r.interimResults=true;
+    const me={dung(){b.textContent='Nói lại từ đầu';b.classList.remove('dang');if(!loi)bao.textContent='';try{r.stop()}catch(e){}}};
+    const ghep=s=>(truoc+' '+s).replace(/\s+/g,' ').trim();let nay='';
+    r.onresult=e=>{nay=[...e.results].map(x=>x[0].transcript).join(' ');ta.value=ghep(nay);it.querySelector('.cham').disabled=!ta.value};
+    r.onerror=e=>{const T={'not-allowed':'Trình duyệt chưa được dùng micro. Bấm biểu tượng micro hoặc ổ khóa cạnh thanh địa chỉ, chọn Cho phép, rồi thử lại.','service-not-allowed':'Trình duyệt này không cho nhận giọng nói. Hãy mở bằng Chrome hoặc Edge.','audio-capture':'Máy không tìm thấy micro. Cắm micro hoặc tai nghe rồi thử lại.',network:'Cần có mạng để máy nghe được giọng nói. Kiểm tra mạng rồi thử lại.','language-not-supported':'Trình duyệt này chưa nghe được tiếng Việt. Hãy mở bằng Chrome hoặc Edge.'};
+      if(T[e.error]){loi=T[e.error];bao.textContent=loi;bao.className='bao warn';if(may===me)tatMay()}};
+    r.onend=()=>{if(may===me){truoc=ghep(nay);nay='';try{r.start()}catch(e){tatMay()}}};
+    may=me;b.textContent='Nói xong, chấm điểm';b.classList.add('dang');bao.className='bao';bao.textContent='Máy đang nghe. Con nói đi nào.';
+    try{r.start()}catch(e){tatMay()}
+  }
+  sh.querySelectorAll('.thuoc').forEach(nhan);dem();datCD();
+  sh.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.cd){cheDo=b.dataset.cd;return datCD()}
+    const it=b.closest('.item');if(!it)return;const x=+it.dataset.i;
+    if(b.classList.contains('the')){moThe(b,b.getAttribute('aria-expanded')!=='true');nhanMo(it)}
+    else if(b.classList.contains('mo')&&it.dataset.c==='hinh'){const m=!moHet(it);it.querySelectorAll('.the').forEach(t=>moThe(t,m));nhanMo(it)}
+    else if(b.classList.contains('mo')){tatMay();veThan(it,'full');it.querySelector('.thuoc').focus()}
+    else if(b.classList.contains('thuoc'))datThuoc(it,!S.thuoc[k+x]);
+    else if(b.classList.contains('cham')){tatMay();cham(it)}
+    else if(b.classList.contains('ghi')){
+      if(b.classList.contains('dang')){tatMay();setTimeout(()=>{if(it.querySelector('textarea')?.value.trim())cham(it);else{const p=it.querySelector('.bao');if(p&&!p.textContent)p.textContent='Máy chưa nghe thấy gì. Con nói to hơn và thử lại nhé.'}},700)}
+      else{tatMay();nghe(it)}}
+    else if(b.classList.contains('doc')){const[q,a]=bai(k)[x];noi(it.dataset.c==='full'||(it.dataset.c==='hinh'&&moHet(it))?q+' '+a.join(' '):q)}};
+}
+function luyenTap(k,chiSai){
+  const sh=khung(k,'luyen'),sai=cauSai(k);
+  const w=q=>S.cau[q.id]===-1?0:q.id in S.cau?2:1;
+  const ds=(chiSai?mix(sai):mix(D[k].hoi).sort((a,b)=>w(a)-w(b))).slice(0,10);
+  let hang=mix(ds).map(q=>tao(q)),i=0,lanDau=0;const tong=ds.length;
+  function ve(){
+    if(i>=hang.length)return het();
+    const c=hang[i];
+    sh.innerHTML=`<p>${c.lai?'Làm lại câu lúc nãy con chưa đúng':`Câu ${i+1} trong ${tong} câu`}</p><div class="bar"><i style="width:${i/hang.length*100}%"></i></div><div class="q" id="q"></div><div class="next"><button class="btn" id="tiep" disabled>Chấm câu này</button></div>`;
+    const cham=()=>{c.done=true;const y=dung(c);if(!c.lai){ghi(c);if(y)lanDau++}else if(y)ghi(c);
+      if(!y&&!c.lai){const m2=tao(c.q);m2.lai=true;hang.push(m2)}
+      c.ve();const b=$('#tiep');b.disabled=false;b.textContent=i+1<hang.length?'Câu tiếp theo':'Xem kết quả';b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})};
+    gan($('#q'),c,0,()=>{if(c.q.t==='m')cham();else $('#tiep').disabled=!du(c)});
+    $('#tiep').onclick=()=>{if(!c.done)cham();else{i++;ve();window.scrollTo(0,0)}};
+  }
+  function het(){const con=cauSai(k).length;
+    sh.innerHTML=`<h2>Con đúng ${lanDau}/${tong} câu ngay lần đầu</h2><p>${lanDau===tong?'Giỏi lắm! Con thử sang phần Kiểm tra nhé.':'Những câu sai con đã được làm lại. Luyện thêm một lượt nữa để nhớ lâu hơn.'}</p>
+    <div class="next" style="margin-left:0"><button class="btn" id="nua">Luyện 10 câu nữa</button>${con?`<button class="btn alt" id="on">Ôn ${con} câu còn sai</button>`:''}<a class="btn alt" href="#${k}/thi">Làm bài kiểm tra</a></div>`;
+    $('#nua').onclick=()=>luyenTap(k);if(con)$('#on').onclick=()=>luyenTap(k,true);
+  }
+  ve();
+}
+function kiemTra(k){
+  const sh=khung(k,'thi'),ds=mix(D[k].hoi).slice(0,10).map(tao);
+  sh.innerHTML=`<div id="kq"><h2>Bài kiểm tra 10 câu, mỗi câu 1 điểm</h2><p style="margin-bottom:28px">Con làm hết rồi bấm Nộp bài ở cuối trang. Nộp xong mới thấy đáp án.</p></div>${ds.map(()=>'<section class="q"></section>').join('')}<div class="next"><button class="btn" id="nop">Nộp bài</button><span id="thieu" role="status"></span></div>`;
+  const con=()=>ds.map((c,i)=>du(c)?0:i+1).filter(Boolean);let hoi=false;
+  const cap=()=>{const x=con();$('#thieu').className='';$('#thieu').textContent=`Đã làm ${10-x.length}/10 câu`;hoi=false;$('#nop').textContent='Nộp bài'};
+  sh.querySelectorAll('.q').forEach((el,i)=>gan(el,ds[i],i+1,cap));cap();
+  $('#nop').onclick=()=>{const x=con();
+    if(x.length&&!hoi){hoi=true;$('#thieu').className='warn';$('#thieu').textContent=`Con chưa làm xong câu ${x.join(', ')}.`;$('#nop').textContent='Vẫn nộp bài';return}
+    ds.forEach(c=>{c.done=true;ghi(c);c.ve()});
+    const d=ds.filter(dung).length,cu=S.diem[k];S.diem[k]=Math.max(d,cu||0);save();
+    const ten=S.ten.trim();
+    $('#kq').innerHTML=`<div class="score"><strong>${d}</strong><div><h2>${d===10?'Điểm mười tuyệt đối!':d>=8?'Con làm bài tốt lắm!':d>=5?'Con làm được rồi, cố thêm chút nữa nhé!':'Con xem lại bài rồi làm lại nhé!'}</h2><p>${ten?esc(ten)+' đúng':'Con đúng'} ${d}/10 câu.${cu!==undefined&&d>cu?` Cao hơn lần trước ${d-cu} điểm.`:''} Đáp án ở ngay dưới từng câu.</p></div></div>`;
+    sh.querySelector('.next').innerHTML=`<button class="btn" id="lai">Làm đề khác</button>${d<10?`<button class="btn alt" id="on">Ôn các câu sai</button>`:''}`;
+    $('#lai').onclick=()=>{kiemTra(k);window.scrollTo(0,0)};if(d<10)$('#on').onclick=()=>{location.hash=k+'/luyen/sai'};
+    window.scrollTo(0,0)};
+}
+function di(){
+  tatMay();
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const[k,t,x]=location.hash.slice(1).split('/');
+  if(!Object.hasOwn(D,k))trangDau();
+  else if(t==='luyen')luyenTap(k,x==='sai'&&cauSai(k).length>0);
+  else if(t==='thi')kiemTra(k);
+  else hocBai(k);
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',di);di();
+</script>
+</body>
+</html>
