@@ -199,7 +199,8 @@ body:has(#meo[hidden]) .nho{display:none}
 .luoi li{display:flex}
 .san .the{flex:1;min-width:0;padding:0;border:3px solid #dfe3f5;border-radius:22px;overflow:hidden;background:#eff2fb;color:#1f2547;display:flex;flex-direction:column;font-size:18px}
 .san .the:hover{border-color:var(--cd)}
-.canh{position:relative;width:100%;height:134px;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.luoi .the{min-height:188px}.the.lat{animation:lat .35s ease-out}@keyframes lat{from{transform:perspective(700px) rotateY(90deg)}}
+.canh{position:relative;flex:1 0 134px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
 .canh i{font-style:normal;font-weight:400;line-height:1.2;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:58px;position:relative}
 .canh .n1{font-size:76px}.canh .n3{font-size:40px}
 .canh.doi{background:radial-gradient(ellipse 85% 60px at 50% 100%,#82d64a 98%,transparent) #cdeffc}
@@ -207,7 +208,7 @@ body:has(#meo[hidden]) .nho{display:none}
 .canh.cam{background:#fbd1ea}.canh.cam i{font-size:58px}
 .canh svg{position:absolute;height:118px;width:118px;fill:none;stroke:#d5152b;stroke-width:9}
 .canh b{font-size:46px;line-height:1.1;color:#1f2547;font-weight:800}.canh .dai{font-size:32px}
-.chu{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 8px;width:100%}
+.chu{flex:none;min-height:48px;display:flex;align-items:center;justify-content:center;padding:9px 8px;width:100%}
 .kieu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
 .kieu button{border:0;border-radius:16px;background:#e6ebfa;color:#1f2547;padding:14px 6px}
 .kieu [aria-pressed=true]{background:#1f2547;color:#fff}
@@ -243,7 +244,7 @@ body:has(#meo[hidden]) .nho{display:none}
   .label .row{flex-wrap:wrap}.top svg{width:84px;height:74px}[data-s=cong] .top svg{width:84px}[data-s=khoa] .tabs{gap:6px}[data-s=khoa] .tabs a{padding:10px 13px}[data-s=cong] .tabs a{padding:12px 16px}
   [data-s=tin] .tabs{padding:0 8px;gap:4px}[data-s=tin] .tabs a{padding:10px 4px;font-size:15px}[data-s=tin] .tabs a::before{display:none}
   [data-s=tin] .top{padding:10px 12px;gap:12px}
-  .so-cau{gap:6px}.so-cau button{width:36px;height:36px;font-size:16px}.de{padding:16px 18px 18px}.sheet.san .de h2{font-size:22px}.bang{padding:14px}.luoi{grid-template-columns:1fr 1fr;gap:10px}.san .the{font-size:16px;border-radius:18px}.canh{height:104px}.canh i{font-size:38px}.canh .n1{font-size:58px}.canh .n3{font-size:30px}.canh.cam i{font-size:46px}.canh svg{height:92px;width:92px}.canh b{font-size:36px}.canh .dai{font-size:24px}.kieu{gap:8px}.kieu button{font-size:16px;padding:12px 4px}.bai{font-size:19px}.buoc{gap:7px}.buoc button{font-size:18px;padding:8px 4px}.buoc small{font-size:14px}.score{padding:12px 18px;gap:16px}
+  .so-cau{gap:6px}.so-cau button{width:36px;height:36px;font-size:16px}.de{padding:16px 18px 18px}.sheet.san .de h2{font-size:22px}.bang{padding:14px}.luoi{grid-template-columns:1fr 1fr;gap:10px}.san .the{font-size:16px;border-radius:18px}.luoi .the{min-height:156px}.canh{flex-basis:100px}.canh i{font-size:38px}.canh .n1{font-size:58px}.canh .n3{font-size:30px}.canh.cam i{font-size:46px}.canh svg{height:92px;width:92px}.canh b{font-size:36px}.canh .dai{font-size:24px}.kieu{gap:8px}.kieu button{font-size:16px;padding:12px 4px}.bai{font-size:19px}.buoc{gap:7px}.buoc button{font-size:18px;padding:8px 4px}.buoc small{font-size:14px}.score{padding:12px 18px;gap:16px}
   .cols{gap:8px}.cols .opt{padding:9px;gap:8px;font-size:16px}
 }
 @media(max-width:560px){
@@ -782,7 +783,7 @@ const dsY=kq=>`<ul class="y">${kq.map((r,j)=>`<li class="${r.p===1?'du':r.p?'nua
     try{r.start()}catch(e){tatMay()}
   }
 /* ===== TỰ LUẬN: mỗi lần một câu, ba bước Đọc bài, Xem hình, Trả bài ===== */
-let buoc='doc',che='hien';const cauO={};
+let buoc='doc',che='het';const cauO={};
 const NEN=['#fde3a7','#d8f5c4','#fbd1ea','#fdf5b0','#cdeffc','#e2dcff'];
 const DOI=/🌳|🌱|🌾|⛰|🌿|🌽|🏘|🏠|🐃|🌴|🐢|🐔/u,BIEN=/🌊|⛵|🏝|🚢|🛶|🏖/u;
 const tranh=(h,j)=>{ // hình của thẻ: # là số hoặc chữ lớn, ! là hình bị cấm
@@ -802,9 +803,9 @@ function hocBai(k){
     return `<li>${fmt(y)}</li>`}
   const than={
    doc:a=>`<ul class="bai">${a.map(y=>`<li>${fmt(y)}</li>`).join('')}</ul><button class="nut nhat doc" ${giong?'':'hidden'}>Nghe đọc bài</button>${o('thuoc',S.thuoc[k+i],'Bạn đọc thuộc rồi')}`,
-   hinh:a=>`<ul class="luoi">${THE[k][i].map(([h,c],j)=>`<li><button class="the" data-chu="${esc(c)}">${tranh(h,j)}<span class="chu">${che==='hien'?esc(c):'Chạm để xem'}</span></button></li>`).join('')}</ul>
+   hinh:a=>`<ul class="luoi">${THE[k][i].map(([h,c],j)=>`<li><button class="the" data-hinh="${j+1}" ${che==='hien'?'':`aria-expanded="false" aria-label="Hình ${j+1}, nhấn để xem chữ"`}>${tranh(h,j)}<span class="chu" ${che==='hien'?'':'hidden'}>${esc(c)}</span></button></li>`).join('')}</ul>
     <div class="kieu" role="group" aria-label="Che bài">${[['hien','Hiện hết'],['tu','Che từ khóa'],['het','Che hết']].map(([c,t])=>`<button data-che="${c}" aria-pressed="${c===che}">${t}</button>`).join('')}</div>
-    <p class="nhac">Che bài rồi nhìn hình đoán ý. Chạm vào chỗ bị che để xem.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}`,
+    <p class="nhac">Nhìn hình đoán ý, rồi nhấn vào hình hoặc chỗ bị che để xem chữ.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}`,
    tra:()=>`${SR?'<button class="nut hong ghi">Bạn đọc, máy ghi chữ</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Edge hoặc Chrome, hoặc gõ câu trả lời.</p>'}
     <textarea rows="4" aria-label="Câu trả lời của bạn" placeholder="Bạn đọc tới đâu, chữ hiện ra tới đó. Bạn cũng có thể tự gõ."></textarea>
     <p class="nhac">${SR?'Bấm nút hồng rồi đọc to, rõ. Đọc xong bấm lại nút đó, máy chấm điểm ngay.':'Gõ xong thì bấm Chấm điểm.'}</p><p class="bao" role="status"></p>
@@ -839,7 +840,7 @@ function hocBai(k){
     else if(s.di)toi(i+ +s.di,`[data-di="${s.di}"]`);
     else if(s.buoc){buoc=s.buoc;ve(`[data-buoc="${buoc}"]`)}
     else if(s.che){che=s.che;ve(`[data-che="${che}"]`)}
-    else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.classList.toggle('mo');t.textContent=mo?s.chu:'Chạm để xem'}}
+    else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.hidden;t.hidden=!mo;b.setAttribute('aria-expanded',mo);if(mo)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`Hình ${s.hinh}, nhấn để xem chữ`);b.classList.remove('lat');void b.offsetWidth;b.classList.add('lat')}}
     else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho()}
     else if(co('doc')){const[q,a]=ds[i];noi(q+' '+a.join(' '))}
     else if(co('xoa'))ve('textarea');
