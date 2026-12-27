@@ -6,7 +6,7 @@
 <title>Vở ôn tập lớp 5, cuối học kì I</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Playwrite+VN:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700&family=Playwrite+VN:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#35217a; --text:#2a2447; --soft:#645d85; --paper:#fff; --line:#dcdcf5; --line2:#b9b8e6;
@@ -63,11 +63,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 .btn.alt{background:#fff;color:var(--cd)}
 [hidden]{display:none!important}
 .btn:disabled{background:#e9e8f2;border-color:#e9e8f2;color:#6d6886;cursor:default;filter:none}
-.item{border-top:1px solid var(--line2);padding:18px 0}
-.item h3{font-size:18px;line-height:1.5;font-weight:600;max-width:44em}
-.item ul{padding-left:22px;margin:10px 0 0;max-width:42em}
-.item li{margin:6px 0}
-.item mark,.q mark{background:var(--cl);color:var(--cd);font-weight:600;padding:1px 4px;border-radius:3px}
+.q mark{background:var(--cl);color:var(--cd);font-weight:600;padding:1px 4px;border-radius:3px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .sm{font-size:15px;padding:7px 14px;border-radius:8px;border:2px solid var(--cd);background:#fff;color:var(--cd);font-weight:500}
 .sm[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
@@ -132,27 +128,13 @@ h1,h2,h3,p,ul,ol{margin:0}
 #hoiten::backdrop{background:#35217a99}#meohoi svg{width:120px}#hoiten h2{font-size:24px;line-height:1.3;color:#35217a;margin:8px 0}
 #hoiten input{width:100%;margin:16px 0 4px;border:2px solid #35217a;border-radius:10px;padding:10px 14px;font-size:20px;text-align:center}#hoiten .acts{justify-content:center}
 #dsai{font-style:normal;font-size:14px;line-height:1;background:var(--red);color:#fff;border-radius:12px;padding:4px 8px;margin-left:7px}
-/* Ba cách học câu tự luận */
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.modes button{border:2px solid var(--cd);background:#fff;color:var(--cd);font-weight:600;border-radius:10px;padding:12px 8px;line-height:1.3}
-.modes button[aria-pressed=true]{background:var(--cd);color:#fff}
-#huong{font-weight:500}#dem{color:var(--soft);margin-bottom:28px}
-.hinh{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.hinh li{background:var(--cl);border-radius:12px;margin:0;display:flex}
-.the{flex:1;min-width:0;background:none;border:2px solid transparent;border-radius:inherit;padding:16px 14px;text-align:center}
-.the:hover,.the[aria-expanded=true]{border-color:var(--cd)}
-.ra{display:block;margin-top:10px;line-height:1.5}.ra[hidden],.dau[hidden]{display:none}
-.ra mark{background:#fff}
-.tranh{display:block;font-size:42px;line-height:1.35;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
-.dau{display:block;margin-top:8px;font-weight:600;font-size:16px;color:var(--cd);overflow-wrap:anywhere}
-.dau i{font-style:normal;font-weight:400;letter-spacing:1px}
+/* Ghi âm và chấm câu tự luận */
 .than .ghi{margin-top:14px}.ghi.dang{background:var(--red);border-color:var(--red);animation:nhip 1.2s infinite alternate}
 @keyframes nhip{to{box-shadow:0 0 0 8px var(--redbg)}}
 .loi{display:block;margin-top:14px;font-size:16px;color:var(--soft)}
 .loi textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:18px;color:var(--text);border:2px solid var(--line2);border-radius:10px;padding:12px;resize:vertical;background:#fff}
 .than .acts{align-items:center}.bao{margin-top:10px;font-weight:500}
 .ketqua .score{margin:18px 0 14px}
-.item ul.y{list-style:none;padding:0;max-width:none}
 .y li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:8px;margin:8px 0}
 .y li>span{flex:1 1 240px}.y li>b{flex:0 0 88px}.y em{display:block;font-style:normal;font-size:16px;font-weight:500}
 .y .du{background:var(--okbg)}.y .du b{color:var(--ok)}.y .nua{background:#fff3d6}.y .nua b{color:#7d5200}.y .thieu{background:var(--redbg)}.y .thieu b{color:var(--red)}
@@ -173,7 +155,6 @@ body[data-s=khoa]{background:linear-gradient(#cdeffb 0 210px,#a9dc8c 210px 100%)
 [data-s=khoa] .tabs{justify-content:center;padding:0 0 14px;gap:12px}
 [data-s=khoa] .tabs a{border:2px solid var(--cd);border-radius:26px 4px;padding:11px 26px;background:#fff}
 [data-s=khoa] .tabs a[aria-current]{background:var(--cd)}
-[data-s=khoa] .hinh li{border-radius:32px 6px}[data-s=khoa] .modes button{border-radius:24px 6px}
 /* Công nghệ: tấm lót cắt thủ công, tab là các bước nối nhau */
 body[data-s=cong]{background-color:#b93a63;background-image:linear-gradient(#ffffff38 1px,transparent 1px),linear-gradient(90deg,#ffffff38 1px,transparent 1px);background-size:32px 32px}
 [data-s=cong] .top h1{color:#fff}
@@ -192,7 +173,68 @@ body[data-s=tin]{background:#1a5a9e}
 [data-s=tin] .tabs a::before{content:"";width:24px;height:18px;background:#f3b32c;border-radius:2px;clip-path:polygon(0 0,40% 0,52% 20%,100% 20%,100% 100%,0 100%);flex:none}
 [data-s=tin] .tabs a[aria-current]{background:var(--cd);color:#fff}
 [data-s=tin] .sheet{border:0;padding-top:26px}
-[data-s=tin] .modes button,[data-s=tin] .hinh li,[data-s=tin] .btn{border-radius:4px}
+[data-s=tin] .btn{border-radius:4px}
+/* Tự luận: mỗi lần một câu trên nền màu của môn */
+body[data-s] .sheet.san{background:var(--cd);border:0;outline:0;border-radius:0 0 20px 20px;padding:24px clamp(12px,3vw,40px) 36px;font-family:"Baloo 2",Lexend,"Segoe UI",sans-serif;font-size:19px;line-height:1.5}
+body[data-s=khoa] .sheet.san{border-radius:28px}
+.san button{font-weight:700;line-height:1.3}
+.san>*{max-width:780px;margin-left:auto;margin-right:auto}
+.san :focus-visible{outline-color:#1d1748;box-shadow:0 0 0 3px #fff}
+body[data-s] .than-vo:has(.san){background:none}
+.so-cau{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:46px}
+.so-cau button{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #ffffff8c;background:#ffffff1f;color:#fff}
+.so-cau .xong{background:#d9f7e3;color:var(--ok);border-color:#d9f7e3}
+.so-cau [aria-current]{background:#ffd83d;color:#1f2547;border-color:#ffd83d}
+.de{position:relative;background:#fff;border-radius:26px;padding:20px 24px 24px;scroll-margin-top:60px}
+.de p{color:#4c5578;font-size:17px;font-weight:600}
+.sheet.san .de h2{margin:2px 0 0;font-size:26px;line-height:1.4;color:#1f2547;font-weight:700;text-wrap:pretty}
+.nho{position:absolute;right:26px;top:-50px;width:74px;height:52px;overflow:hidden;line-height:0}.nho svg{width:74px}
+body:has(#meo[hidden]) .nho{display:none}
+.buoc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;margin-bottom:14px}
+.buoc button{border:0;border-radius:18px;background:#ffffff26;color:#fff;padding:9px 6px;font-size:20px}
+.buoc small{display:block;font-size:15px;font-weight:500}
+.buoc [aria-pressed=true]{background:#ffd83d;color:#1f2547}
+.bang{background:#fff;border-radius:26px;padding:22px}
+.luoi{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.luoi li{display:flex}
+.san .the{flex:1;min-width:0;padding:0;border:3px solid #dfe3f5;border-radius:22px;overflow:hidden;background:#eff2fb;color:#1f2547;display:flex;flex-direction:column;font-size:18px}
+.san .the:hover{border-color:var(--cd)}
+.canh{position:relative;width:100%;height:134px;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.canh i{font-style:normal;font-weight:400;line-height:1.2;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:58px;position:relative}
+.canh .n1{font-size:76px}.canh .n3{font-size:40px}
+.canh.doi{background:radial-gradient(ellipse 85% 60px at 50% 100%,#82d64a 98%,transparent) #cdeffc}
+.canh.bien{background:linear-gradient(#d9f3ff 66%,#58bdea 66%)}
+.canh.cam{background:#fbd1ea}.canh.cam i{font-size:58px}
+.canh svg{position:absolute;height:118px;width:118px;fill:none;stroke:#d5152b;stroke-width:9}
+.canh b{font-size:46px;line-height:1.1;color:#1f2547;font-weight:800}.canh .dai{font-size:32px}
+.chu{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 8px;width:100%}
+.kieu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.kieu button{border:0;border-radius:16px;background:#e6ebfa;color:#1f2547;padding:14px 6px}
+.kieu [aria-pressed=true]{background:#1f2547;color:#fff}
+.nhac{color:#4c5578;font-size:17px;font-weight:500;margin:10px 0}
+.bai{list-style:none;padding:0;color:#1f2547;font-size:21px;line-height:1.7;font-weight:500}
+.bai li{padding:5px 6px}
+.san mark{background:#ffe974;color:#1f2547;font-weight:700;border-radius:8px;padding:2px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.che{cursor:pointer;color:transparent;background:var(--cd);border-radius:8px;padding:2px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone;user-select:none}
+.che.ca{display:block;border-radius:16px;padding:8px 12px;background:repeating-linear-gradient(45deg,#ffffff1f 0 14px,transparent 14px 28px) var(--cd)}
+.che mark{color:transparent;background:none}
+.bai .kin{padding:4px 0}
+.nut{display:block;width:100%;border:0;border-radius:20px;padding:15px;margin-top:12px;font-size:20px}
+.nut:first-child{margin-top:0}
+.nhat{background:#e6ebfa;color:#1f2547}
+.vang{background:#ffd83d;color:#1f2547;box-shadow:inset 0 -5px 0 #c79a05}
+.hong{background:#b5116b;color:#fff;box-shadow:inset 0 -5px 0 #7d0648;font-size:22px;padding:19px 15px;margin-bottom:14px}
+.hong::before{content:"";display:inline-block;width:26px;height:28px;margin-right:12px;vertical-align:-6px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='8' y='2' width='8' height='13' rx='4' fill='%23fff'/%3E%3Cpath d='M4 12q0 8 8 8t8-8M12 20v4M8 24h8'/%3E%3C/svg%3E")}
+.nut:hover{filter:brightness(1.05)}.nut:disabled{background:#eceaf0;box-shadow:none;color:#625d75;cursor:default;filter:none}
+.san textarea{display:block;width:100%;font:inherit;font-size:20px;color:#1f2547;border:3px solid #b9c3e2;border-radius:18px;padding:14px;resize:vertical}
+.san textarea::placeholder{color:#5c6585}
+.tich{display:flex;width:100%;align-items:center;gap:14px;margin-top:16px;border:3px solid var(--ok);border-radius:18px;background:#fff;color:var(--ok);padding:11px 16px;font-size:21px;text-align:left}
+.tich i{width:36px;height:36px;flex:none;border:3px solid var(--ok);border-radius:10px;display:grid;place-items:center;font-style:normal;line-height:1}
+.tich[aria-pressed=true]{background:var(--okbg)}.tich[aria-pressed=true] i{background:var(--ok);color:#fff}.tich[aria-pressed=true] i::before{content:"✓"}
+.qua{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.qua button{border:0;border-radius:18px;background:#ffffff26;color:#fff;padding:15px;font-size:20px}.qua button:disabled{opacity:.45;cursor:default}
+.moc{background:#fff;border-radius:20px;padding:14px 22px;margin-top:16px}.moc summary{cursor:pointer;font-weight:700;color:var(--cd)}.moc .time{margin:18px 0 0}
+.san ul.y{list-style:none;padding:0}.san .score{margin:18px 0 14px;border-radius:18px}.sheet.san .score h2{font-size:23px;margin:0 0 4px}
 @media(max-width:900px){.books{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){
   .wrap{padding:18px 14px 130px}#goc{top:12px;right:12px;gap:6px}#goc button{width:42px;height:42px;padding:6px}body:not([data-s]) .wrap{padding-top:66px}[data-s=tin] #goc{top:22px;right:22px;flex-direction:column}#conmeo{width:74px}#loimeo{margin-bottom:38px;font-size:16px;padding:8px 12px;max-width:210px}#dsai{margin-left:3px;padding:3px 6px;font-size:12px}.label{padding:26px 22px}
@@ -201,7 +243,7 @@ body[data-s=tin]{background:#1a5a9e}
   .label .row{flex-wrap:wrap}.top svg{width:84px;height:74px}[data-s=cong] .top svg{width:84px}[data-s=khoa] .tabs{gap:6px}[data-s=khoa] .tabs a{padding:10px 13px}[data-s=cong] .tabs a{padding:12px 16px}
   [data-s=tin] .tabs{padding:0 8px;gap:4px}[data-s=tin] .tabs a{padding:10px 4px;font-size:15px}[data-s=tin] .tabs a::before{display:none}
   [data-s=tin] .top{padding:10px 12px;gap:12px}
-  .modes{grid-template-columns:1fr}.hinh{grid-template-columns:1fr 1fr}.the{padding:12px 8px}.ra{font-size:16px}.tranh{font-size:32px}.score{padding:12px 18px;gap:16px}
+  .so-cau{gap:6px}.so-cau button{width:36px;height:36px;font-size:16px}.de{padding:16px 18px 18px}.sheet.san .de h2{font-size:22px}.bang{padding:14px}.luoi{grid-template-columns:1fr 1fr;gap:10px}.san .the{font-size:16px;border-radius:18px}.canh{height:104px}.canh i{font-size:38px}.canh .n1{font-size:58px}.canh .n3{font-size:30px}.canh.cam i{font-size:46px}.canh svg{height:92px;width:92px}.canh b{font-size:36px}.canh .dai{font-size:24px}.kieu{gap:8px}.kieu button{font-size:16px;padding:12px 4px}.bai{font-size:19px}.buoc{gap:7px}.buoc button{font-size:18px;padding:8px 4px}.buoc small{font-size:14px}.score{padding:12px 18px;gap:16px}
   .cols{gap:8px}.cols .opt{padding:9px;gap:8px;font-size:16px}
 }
 @media(max-width:560px){
@@ -408,66 +450,66 @@ cong:`<path d="M62 4h36l5 36H57zM57 100h46l-5 36H62z" fill="#a62a52"/><circle cx
 tin:`<rect x="14" y="10" width="132" height="92" rx="8" fill="#1a5a9e"/><rect x="23" y="19" width="114" height="74" rx="3" fill="#e6f1fd"/><path d="M62 102h36l5 24H57z" fill="#1a5a9e"/><path d="M44 126h72" stroke="#1a5a9e" stroke-width="8" stroke-linecap="round"/><g fill="#f3b32c"><path d="M32 28h12l4 5h16v16H32z"/><path d="M72 48h9l3 4h14v13H72zM72 72h9l3 4h14v13H72z"/></g><path d="M46 49v32h24M46 58h24" stroke="#1a5a9e" stroke-width="3" fill="none"/><path d="m112 58 18 17-8 1 4 9-5 2-4-9-5 5z" fill="#35217a"/>`
 };
 
-/* Gợi ý bằng hình: mỗi dòng một câu tự luận, dấu | ngăn các ý theo đúng thứ tự đáp án */
-const HINH={su:`🌏📍|🐉🧭|🌊🏖️🚢|🗺️🔢🏙️|⭐🏛️
-⛰️⛰️⛰️🌾|🌾🛣️
-☀️💧🌬️🌧️|☀️🌧️❄️🧥|🥵🌧️🌵
-☀️💧🌱🌽|🌀🌊⛰️🏜️
-⛰️🟥🌾🟫|⛰️🍋🥀|🌾🪱🍚
-👨‍👩‍👧‍👦📈🥉|👘🥁🤝
-🛣️🌾🏘️|🧗🚧🏚️
-🚯🥤🌊🧹|🗣️👘🤝
-7️⃣🏞️|👑🥁|🏯⛰️|🐉🧚🥚
-⚔️👑|🐚🏯|🏹✨🐢
-1️⃣🏺|🌴🛶|🛶👸🏺
-🌊🪵⛵🕊️
-👑🆕|🚚🐉⬆️|🏗️🛡️🏆|🪷🛕|👸⚔️
-👑🆕|🪖🌾|📚🎓|🐎⚔️3️⃣
-🌊🪵🏁|🧠⚔️🏅
-🗡️⛰️🔥|🔟🏆|✍️🦸🦸‍♂️
-👑🏯|🏛️📋|🌾🐃😊|🌟👑|✍️📜🧮
-👑🏯🌸|⚖️📜|🗺️✂️|🌾🏝️⛵`,
-khoa:`💧💨🪨🍂
-🧪🐛🏭🌊
-⚖️🧪🍂|🌳🌳🪓|🪜🌾|🌳🏠|🗑️♻️🛍️
-🚷⚡🗼|⚠️👀|✋🚫🔌
-🔌✂️🚫|💦🔌🚫|🗼🚷|📣👨‍👩‍👧
-💡🔥☀️🌬️|🪟☀️🌬️|💡🌱|🔌📴
-☀️👕|🍚⚽|⛽🚂|⚡💡|🌬️⛵|🌊⚙️
-🥄🥛🌀|🧂💧🍬
-🌰🍱🌱|🌱🌿🌳
-🌬️🌾🌽|🐝🌸🎃
-🌺🎨|👃🍯|🐝🧲
-🦎🦟🐢🐔|🐭🐱🐒
-🦋🥚🐛🛌
-🦟🥚🪱🛌
-➕🥚✨|🔵🤰|🍼🐱`,
-cong:`🛋️😊|🏭📈|❤️📞🤝
-📱⛓️|🧠📉|🙊👥|👁️🦴😴|🔓🪪|🗑️💻
-🚂💨|☎️|💡|🚗
-🆕🔧🚀
-💭💡|✏️📐✂️|🧩🛠️|🔍✅
-🕛🔢|⌚🔘|👆⏱️|🧩⌚
-🔌📱🚫🪫|👋🗣️😊|🚨🤡🚫
-📚❓👀🏋️🎨
-⌚📏|💪🔩|🎨✨
-⛓️📱🧠🙊🤒🔓🗑️
-😌🙅|🤐🏠|📵👨‍👩‍👧`,
-tin:`📚🔤📊|🎮🔍📧|👥💻|📝🖼️🐱|⬆️⬇️⬅️➡️
-🏠🖥️|🏠🔍|📑⌨️🔍|📧💬💾|🔌⏏️
-🧩✅|👥💪🤝
-🏷️✨|📄🕒📖👤|🔍📁💻|📂📍
-✅🚫©️|🙋✍️|📥❓✏️|🔒💌📔
-🔤🏠|🅱️📐➖|🖼️🔲
-🧽📋📌|🖼️🏷️📰|🔎📤
-🎨✏️💌|🧰🌈📄|🖍️🧽|⭕📏🪣|🔲🔄🔤
-🔍📂|⏱️😊
-❌📝©️|💪✍️🏷️
-❌🙅|🔒💬📋
-📑🖥️|🔍⌨️|🙋✍️
-🖱️⬛|🔤🅱️🔴
-💭🎂|🖼️📏|🎈❤️🌸|🔤💬|💾📁`};
-for(const k in HINH)HINH[k]=HINH[k].split('\n').map(d=>d.split('|'));
+/* Gợi ý bằng hình: mỗi dòng một câu tự luận, dấu | ngăn các thẻ, mỗi thẻ là hình=chú thích */
+const THE={su:`🌏=Ở Đông Nam Á|🐉=Hình chữ S|🧭=Giáp Trung Quốc, Lào, Cam-pu-chia|🌊🚢=Vùng biển, vịnh Bắc Bộ, vịnh Thái Lan|#34=Đơn vị hành chính|#28 + 6=28 tỉnh, 6 thành phố|🏛️⭐=Thủ đô Hà Nội
+#3/4=Diện tích đất liền|⛰️=Đồi núi, chủ yếu là núi thấp|#1/4=Diện tích đất liền|🌾=Đồng bằng thấp, bằng phẳng
+☀️💧=Nhiệt đới ẩm gió mùa|🌡️🌧️=Nóng, ẩm, mưa nhiều|☀️🌧️=Bắc: mùa hạ nóng, mưa nhiều|🧥❄️=Bắc: mùa đông lạnh, ít mưa|🥵=Nam: nóng quanh năm|🌧️🌵=Nam: mùa mưa, mùa khô
+☀️💧=Nhiệt, ẩm dồi dào|🌽🌱=Cây phát triển quanh năm|🌾🧺=Năng suất cao|🌀🌊=Bão, lũ lụt|⛰️🪨=Sạt lở đất|🏜️=Hạn hán
+🟥🟫=Phe-ra-lit và phù sa|⛰️=Phe-ra-lit: vùng đồi núi|🍋🥀=Chua, nghèo mùn|🌾=Phù sa: vùng đồng bằng|🪱🌱=Tơi xốp, màu mỡ
+👨‍👩‍👧‍👦=Nước đông dân|#101,3 triệu=Dân số năm 2024|🥉=Thứ ba Đông Nam Á|#54=Dân tộc cùng sinh sống|👘=Dân tộc Kinh đông nhất
+🛣️=Địa hình bằng phẳng|🌾🪱=Đất đai màu mỡ|🏘️=Dễ sản xuất, sinh sống|⛰️🧗=Địa hình hiểm trở|🚧=Đi lại khó khăn|🏚️=Đời sống nhiều hạn chế
+!🥤=Không xả rác xuống biển|🧹🏖️=Nhặt rác, giữ vệ sinh|📣🌊=Tuyên truyền bảo vệ biển|🗣️👘=Tôn trọng sự khác biệt|🤝=Đoàn kết, giúp đỡ bạn
+#VII TCN=Thế kỉ ra đời|🏞️=Bắc Bộ, Bắc Trung Bộ|👑=Hùng Vương|🏯=Kinh đô Phong Châu|🐉🧚=Con Rồng cháu Tiên
+#208 TCN=Năm ra đời|⚔️=Thắng quân Tần|👑=Thục Phán, An Dương Vương|🐚🏯=Kinh đô Cổ Loa|🏹🐢=Sự tích nỏ thần
+#Thế kỉ I=Thời gian ra đời|🌴🛶=Sống ở Nam Bộ|👸🤴=Hỗn Điền - Liễu Diệp|🏺=Bằng chứng khảo cổ
+👑🌊=Ngô Quyền, sông Bạch Đằng|🏁=Kết thúc thời Bắc thuộc|🕊️=Độc lập, tự chủ lâu dài
+#1009=Lý Công Uẩn lên làm vua|#1010=Dời đô|🏯🚚=Từ Hoa Lư ra Đại La|🐉⬆️=Đổi tên Thăng Long|🏗️🛡️=Xây dựng, bảo vệ đất nước|🪷=Phật giáo thịnh đạt|👸⚔️=Ỷ Lan, Lý Thường Kiệt
+#1226=Triều Trần thành lập|🪖🌾=Ngụ binh ư nông|📚🎓=Chú trọng khoa cử|#3 lần=Kháng chiến|🐎⚔️=Chống quân Mông - Nguyên
+🏁=Kết thúc hoàn toàn kháng chiến|🐎=Quân Mông - Nguyên xâm lược|🧠⚔️=Tài năng Trần Quốc Tuấn
+#1418=Khởi nghĩa nổ ra|👑⚔️=Lê Lợi lãnh đạo|⛰️🌳=Lam Sơn, Thanh Hóa|#10 năm=Chiến đấu gian khổ|🏆=Thắng lợi hoàn toàn|✍️🦸=Nguyễn Trãi, Lê Lai, Trần Nguyên Hãn, Nguyễn Chích
+#1428=Lê Lợi lên ngôi|🏯=Đông Kinh, Thăng Long|🏛️📋=Bộ máy quy củ|🌾🐃=Khuyến khích nông nghiệp|🌟👑=Thịnh nhất: Lê Thánh Tông|📜🧮=Nguyễn Trãi, Ngô Sỹ Liên, Lương Thế Vinh
+#1802=Nguyễn Ánh lên ngôi|👑=Niên hiệu Gia Long|🏯🌸=Phú Xuân (Huế)|⚖️📜=Hoàng Việt luật lệ|#30 + 1=Minh Mạng: 30 tỉnh, 1 phủ|🌾=Khai hoang, mở đất|🏝️⛵=Hoàng Sa, Trường Sa`,
+khoa:`💧=Nước|💨=Không khí|🪨=Chất khoáng|🍂=Chất hữu cơ
+🧪=Bón phân hóa học|🐛🧴=Phun thuốc trừ sâu|🏭🌊=Đổ chất thải ra sông
+⚖️🧪=Phân hóa học hợp lí|🍂🌱=Tăng phân hữu cơ|🌳🌳=Trồng rừng, khai thác hợp lí|🪜🌾=Làm ruộng bậc thang|🌳🏠=Trồng cây quanh nhà|🗑️=Bỏ rác đúng nơi|♻️=Tái chế rác nhựa|!🛍️=Hạn chế túi ni lông
+!🗼=Không gần đường dây điện|!🏭=Không gần trạm biến áp|⚠️⚡=Tuân thủ biển báo|!✋=Không chạm chỗ dây hở|!🔌=Không chạm lỗ ổ cắm
+!🔌=Không chạm dây điện hở|!💦=Không lắp nơi ẩm ướt|!🗼=Không gần cột cao thế|📣👨‍👩‍👧=Báo ngay người lớn
+💡=Điện|🔥=Gas, chất đốt|☀️🌬️=Mặt trời, gió|🪟=Dùng ánh sáng, gió tự nhiên|🔋🌱=Thiết bị tiết kiệm|🔌📴=Tắt khi không sử dụng
+☀️👕=Mặt trời: phơi quần áo|🍚⚽=Thực phẩm: đá bóng|⛽🚂=Nhiên liệu: tàu hỏa|⚡💡=Điện: đèn sáng|🌬️⛵=Gió: thuyền buồm|🌊⚙️=Nước chảy: tua-bin
+🥛🌀=Chất hòa tan hoàn toàn|💧=Trong chất lỏng|🧂💧=Nước muối|🍬💧=Nước đường
+🌰=Vỏ hạt|🍱=Chất dinh dưỡng dự trữ|🥜=Phôi (mầm cây)|🌱=1. Nảy mầm|🌿=2. Cây con|🌳=3. Cây trưởng thành
+🌬️=Nhờ gió|🌾🌽=Hoa cỏ, lúa, ngô|🐝=Nhờ côn trùng|🌼🎃=Hoa mận, bầu, bí
+🌺=Cánh hoa to|🎨=Màu sắc sặc sỡ|👃🍯=Mùi hương, mật hoa|🐝🧲=Chất dính bám côn trùng
+🥚=Đẻ trứng|🦎🦟=Thằn lằn, muỗi|🐢🐔=Rùa, gà|🍼=Đẻ con|🐭🐱🐒=Chuột, mèo, khỉ
+🦋=1. Bướm|🥚=2. Trứng|🐛=3. Ấu trùng (sâu bướm)|🛌=4. Nhộng
+🦟=1. Muỗi trưởng thành|🥚=2. Trứng|🪱=3. Ấu trùng|🛌=4. Nhộng
+➕🥚=Tinh trùng gặp trứng|✨=Thụ tinh, thành hợp tử|🔵=Hợp tử thành phôi|🤰=Phôi thành thai|🐱🍼=Con non ra đời`,
+cong:`🛋️😊=Sự tiện nghi|🏭📈=Năng suất lao động|❤️=Chất lượng cuộc sống|📞🤝=Kết nối con người
+📱⛓️=Lệ thuộc công nghệ|🧠📉=Giảm tư duy, sáng tạo|🙊👥=Ít giao tiếp trực tiếp|👁️😴=Hại mắt, cột sống, giấc ngủ|🔓🪪=Lộ thông tin cá nhân|🗑️💻=Rác thải điện tử
+🚂=1784: Động cơ hơi nước|👨‍🔬=Giêm Oát|☎️=1876: Điện thoại|🧔=A-lếch-xan-đơ Gra-ham Beo|💡=1879: Bóng đèn sợi đốt|👨‍🔧=Tô-mát Ê-đi-xơn|🚗=1886: Ô tô đầu tiên|👨‍🏭=Các Ben
+🆕📦=Tạo sản phẩm mới|🔧✨=Cải tiến sản phẩm|🚀=Thúc đẩy công nghệ
+💭💡=1. Hình thành ý tưởng|✏️📐=2. Vẽ phác thảo|✂️📦=Chọn vật liệu, dụng cụ|🧩🛠️=3. Làm sản phẩm mẫu|🔍✅=4. Đánh giá, hoàn thiện
+🔢=1. Mặt số|⌚🔘=2. Quai đeo, núm vặn|👆⏱️=3. Kim đồng hồ|🧩✅=4. Lắp ráp, hoàn thiện
+!🔌=Không dùng khi sạc pin|🔋📉=Không dùng khi pin yếu|👋🗣️=Chào hỏi, xưng danh|🎯😊=Nêu mục đích, lịch sự|!🤡=Không gọi trêu đùa|🚨=Số khẩn cấp 111 đến 115
+📚=Ham học hỏi|❓=Tò mò khoa học|👀=Chịu khó quan sát|🏋️=Kiên trì, nhẫn nại|🎨=Sáng tạo|🧗=Không ngại khó, thất bại
+⌚📏=Đúng hình dạng|💪🔩=Chắc chắn|🎨✨=Thẩm mĩ
+📱⛓️=Lệ thuộc công nghệ|🧠📉=Giảm tư duy, sáng tạo|🙊=Ít giao tiếp|🤒=Ảnh hưởng sức khỏe|🔓=Mất an toàn thông tin|🗑️💻=Ô nhiễm môi trường
+😌🙏=Bình tĩnh, lễ phép từ chối|🤐=Không nói thông tin cá nhân|🏠🤫=Không nói đang ở một mình|📵=Kết thúc cuộc gọi|👨‍👩‍👧=Báo ngay bố mẹ, người thân`,
+tin:`📚🔤=Học tập: tra từ, làm bài|🎮=Giải trí|🔍=Tìm kiếm thông tin|📧💬=Trao đổi: thư, nhắn tin|👥💻=Hợp tác: Zoom, Meet, Teams|🖼️🐱=Tạo sản phẩm số|⬅️➡️=Mê cung: phím mũi tên
+🖥️1️⃣=Trang chủ hiện đầu tiên|🏠=Về trang chủ|🔍=Kính lúp: tìm kiếm|📑=Duyệt theo chủ đề|⌨️=Nhập từ khoá|📧💾=Chia sẻ: thư, mạng, USB|⏏️=Ngắt an toàn (Eject)
+🧩=Có đủ thông tin|✅=Quyết định đúng|👥💬=Thảo luận nhóm|💪=Phân công theo điểm mạnh|🤝=Trách nhiệm, giúp nhau
+🏷️✨=Tên rõ ràng, thống nhất|📄🕒=Theo loại tệp, thời gian|📖👤=Theo nội dung, người sở hữu|📁🔍=File Explorer|📂📍=Open file location
+✅🚫=Quyền cho hoặc không cho|📄🖼️🎵=Văn bản, hình, âm thanh|🙋=Dùng khi được phép|✍️=Ghi rõ nguồn|❓=Sưu tầm: không rõ tác giả|✏️=Phỏng theo: diễn đạt lại|🔒📔=Tôn trọng riêng tư
+🖱️⬛=Chọn văn bản|🔤🏠=Nhóm Font, dải lệnh Home|#B=In đậm|#I=In nghiêng|#U=Gạch chân|🖼️🔲=Ảnh: Layout Options, Square
+🧽=Xoá: Backspace, Delete|📋=Sao chép: Ctrl + C|📌=Dán: Ctrl + V|🖼️🏷️=Chèn ảnh kèm nguồn|📰=Định dạng từng phần|🔎📤=Kiểm tra, chia sẻ
+🎨✏️=Vẽ, tô màu, chỉnh hình|💌=Tạo tranh, thiệp|🧰🌈📄=Hộp công cụ, hộp màu, trang vẽ|🖍️=Color 1: nét vẽ, viền|🧽=Color 2: tẩy, nền|⭕📏=Oval, Line|🪣=Fill: tô màu|🔲🔄=Select, Rotate|🔤=Text (A): viết chữ
+🔍📂=Dễ tìm tệp, thư mục|⏱️😊=Tiết kiệm thời gian
+❌=Sai|📝©️=Vi phạm bản quyền|💪📝=Tự làm bài|✍️🏷️=Ghi rõ nguồn
+❌=Sai|🔒💬=Vi phạm tính riêng tư|📋©️=Vi phạm bản quyền
+📑🖥️=Cách 1: Duyệt chủ đề|🔍⌨️=Cách 2: Nút tìm kiếm, từ khoá|🙋=Xin phép|✍️=Ghi rõ nguồn
+🖱️⬛=1. Chọn (bôi đen) tiêu đề|🏠🔤=2. Nhóm Font, dải lệnh Home|#Arial 20=Phông và cỡ chữ|#B=Nháy nút in đậm|🔴🔤=Font Color: màu đỏ
+💭🎂=1. Xác định chủ đề|🖼️📏=2. Tạo khung (Rectangle)|🎈❤️=3. Vẽ, tô màu hình|🔤💬=4. Text: nhập lời chúc|💾📁=5. Lưu tệp`};
+for(const k in THE)THE[k]=THE[k].split('\n').map(d=>d.split('|').map(t=>{const i=t.indexOf('=');return[t.slice(0,i),t.slice(i+1)]}));
 
 /* ===== CHẤM CÂU NÓI =====
  So các từ khóa của từng ý trong đáp án với lời bạn nói. Số và tên nước ngoài được đưa về một cách viết. */
@@ -507,7 +549,7 @@ function chamNoi(ds,loi){
 const tongDiem=kq=>Math.round(kq.reduce((a,x)=>a+x.p,0)/kq.length*20)/2;
 
 /* ===== LƯU TIẾN ĐỘ ===== */
-let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},saiTL:{},tat:false,anMeo:false};
+let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},saiTL:{},nho:{},tat:false,anMeo:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('vo-on-tap-5')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('vo-on-tap-5',JSON.stringify(S))}catch(e){}};
 for(const k in D)D[k].hoi.forEach((q,i)=>q.id=k+i);
@@ -711,7 +753,7 @@ function trangDau(){
    <div class="tag"><b>${D[k].ten}</b><span>${t?`Đã thuộc ${t}/${l} câu`:`${l} câu cần học`}${k in S.diem?`<br>Điểm cao nhất: ${vn(S.diem[k])}`:''}</span></div></a>`}).join('')}</main>
    <p class="foot"><span>Kết quả được lưu trên máy này. <button class="link" id="xoa">Xóa kết quả để học lại từ đầu</button></span></p>`;
   $('#ten').oninput=e=>{S.ten=e.target.value;save()};
-  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.de={};S.saiTL={};save();trangDau()}};
+  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.nho={};S.de={};S.saiTL={};save();trangDau()}};
 }
 function khung(k,tab){
   document.body.dataset.s=k;
@@ -720,12 +762,7 @@ function khung(k,tab){
   demTab(k);return $('#sh');
 }
 const demTab=k=>{const n=demSai(k);$('#dsai').textContent=n||'';$('#dsai').hidden=!n};
-let cheDo='full';
-const CD={full:['Đáp án đầy đủ','Bạn đọc kĩ đáp án. Phần tô màu là ý cần nhớ.'],
- hinh:['Gợi ý bằng hình','Nhìn hình và chữ cái đầu để nhớ ra từng ý, nói thành lời, rồi bấm vào hình để mở đáp án của ý đó.'],
- noi:['Bạn nói, máy chấm','Bấm nút, trả lời thật to và rõ. Máy so lời bạn nói với đáp án rồi chấm điểm.']};
 const fmt=t=>esc(t).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
-const chuDau=t=>esc(cumTu(t).slice(0,6).join(', ')).replace(/[\p{L}\d]+/gu,w=>w[0]+(w.length>1?'<i>'+'·'.repeat(Math.min(w.length-1,5))+'</i>':''));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let may=null; // máy nghe đang chạy
 const tatMay=()=>{if(may){const x=may;may=null;x.dung()}};
@@ -744,57 +781,76 @@ const dsY=kq=>`<ul class="y">${kq.map((r,j)=>`<li class="${r.p===1?'du':r.p?'nua
     may=me;b.textContent=b.dataset.xong||'Nói xong, chấm điểm';b.classList.add('dang');bao.className='bao';bao.textContent='Máy đang nghe. Bạn nói đi nào.';
     try{r.start()}catch(e){tatMay()}
   }
+/* ===== TỰ LUẬN: mỗi lần một câu, ba bước Đọc bài, Xem hình, Trả bài ===== */
+let buoc='doc',che='hien';const cauO={};
+const NEN=['#fde3a7','#d8f5c4','#fbd1ea','#fdf5b0','#cdeffc','#e2dcff'];
+const DOI=/🌳|🌱|🌾|⛰|🌿|🌽|🏘|🏠|🐃|🌴|🐢|🐔/u,BIEN=/🌊|⛵|🏝|🚢|🛶|🏖/u;
+const tranh=(h,j)=>{ // hình của thẻ: # là số hoặc chữ lớn, ! là hình bị cấm
+  if(h[0]==='#')return `<span class="canh so" style="background:${NEN[j%6]}"><b class="${h.length>7?'dai':''}">${esc(h.slice(1))}</b></span>`;
+  const cam=h[0]==='!',x=cam?h.slice(1):h,n=[...new Intl.Segmenter('vi').segment(x)].map(y=>y.segment);
+  return `<span class="canh ${cam?'cam':BIEN.test(x)?'bien':DOI.test(x)?'doi':''}" ${cam||BIEN.test(x)||DOI.test(x)?'':`style="background:${NEN[j%6]}"`}>${n.map(e=>`<i class="n${n.length}">${e}</i>`).join('')}${cam?'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><path d="M20 20l60 60"/></svg>':''}</span>`};
 function hocBai(k){
-  const sh=khung(k,'hoc');let i=-1;
-  sh.innerHTML=`<div class="modes" role="group" aria-label="Cách học">${Object.keys(CD).map(c=>`<button data-cd="${c}">${CD[c][0]}</button>`).join('')}</div><p id="huong"></p><p id="dem"></p>`+
-   D[k].hoc.map(([g,ds])=>`<h2>${g}</h2>${g==='Lịch sử'?`<ol class="time" tabindex="0" aria-label="Dòng thời gian">${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol>`:''}`+
-    ds.map(([q])=>{i++;return `<section class="item" data-i="${i}"><h3>${esc(q)}</h3><div class="than"></div>
-    <div class="acts"><button class="sm mo">Xem đáp án</button><button class="sm thuoc" aria-pressed="${!!S.thuoc[k+i]}"></button><button class="sm doc" ${giong?'':'hidden'}>Đọc cho bạn nghe</button></div></section>`}).join('')).join('');
-  const dem=()=>{$('#dem').textContent=`Bạn đã thuộc ${demThuoc(k)}/${bai(k).length} câu.`};
-  const nhan=b=>b.textContent=b.getAttribute('aria-pressed')==='true'?'✓ Bạn thuộc rồi':'Đánh dấu đã thuộc';
-  const datThuoc=(it,v)=>{const x=k+it.dataset.i,b=it.querySelector('.thuoc');if(v)S.thuoc[x]=1;else delete S.thuoc[x];save();b.setAttribute('aria-pressed',v);nhan(b);dem()};
-  const full=a=>`<ul>${a.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
-  function veThan(it,c){
-    const x=+it.dataset.i,a=bai(k)[x][1],t=it.querySelector('.than');
-    it.dataset.c=c;it.querySelector('.mo').hidden=c==='full';it.querySelector('.mo').textContent='Xem đáp án';
-    if(c==='full')t.innerHTML=full(a);
-    else if(c==='hinh')t.innerHTML=`<ol class="hinh">${a.map((y,j)=>`<li><button class="the" aria-expanded="false"><span class="tranh" aria-hidden="true">${HINH[k][x][j]}</span><span class="dau">${chuDau(y)}</span><span class="ra" hidden>${fmt(y)}</span></button></li>`).join('')}</ol>`;
-    else{const cu=S.noi[k+x];
-      t.innerHTML=`${SR?'<button class="btn ghi">Bắt đầu nói</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Chrome hoặc Edge, hoặc cho bạn gõ câu trả lời.</p>'}
-      <label class="loi">Lời bạn nói (sửa được nếu máy nghe nhầm)<textarea rows="3"></textarea></label>
-      <div class="acts"><button class="btn cham" disabled>Chấm điểm</button>${cu!==undefined?`<span>Điểm cao nhất: ${vn(cu)}</span>`:''}</div><p class="bao" role="status"></p><div class="ketqua"></div>`;
-      t.querySelector('textarea').oninput=e=>{t.querySelector('.cham').disabled=!e.target.value.trim()};
-    }
+  const sh=khung(k,'hoc'),ds=bai(k),nhom=D[k].hoc.flatMap(([g,d])=>d.map(()=>g));
+  sh.classList.add('san');let i=Math.min(cauO[k]||0,ds.length-1);
+  const diem=x=>S.noi[x]===undefined?'Chưa chấm':vn(S.noi[x])+' điểm';
+  const trang=()=>{const x=k+i;return{doc:S.thuoc[x]?'Đã thuộc':'Chưa thuộc',hinh:S.nho[x]?'Đã nhớ':'Chưa nhớ',tra:diem(x)}};
+  const o=(id,co,chu)=>`<button class="tich" id="${id}" aria-pressed="${!!co}"><i></i>${chu}</button>`;
+  const kin=(t,c)=>`<span class="che ${c||''}" role="button" tabindex="0" aria-label="Chỗ bị che, chạm để xem">${t}</span>`;
+  function dongY(y){ // một ý, che theo kiểu đang chọn
+    if(che==='het')return `<li class="kin">${kin(fmt(y),'ca')}</li>`;
+    if(che==='tu')return `<li>${y.includes('*')?esc(y).replace(/\*(.+?)\*/g,(_,t)=>kin(t)):kin(esc(y))}</li>`;
+    return `<li>${fmt(y)}</li>`}
+  const than={
+   doc:a=>`<ul class="bai">${a.map(y=>`<li>${fmt(y)}</li>`).join('')}</ul><button class="nut nhat doc" ${giong?'':'hidden'}>Nghe đọc bài</button>${o('thuoc',S.thuoc[k+i],'Bạn đọc thuộc rồi')}`,
+   hinh:a=>`<ul class="luoi">${THE[k][i].map(([h,c],j)=>`<li><button class="the" data-chu="${esc(c)}">${tranh(h,j)}<span class="chu">${che==='hien'?esc(c):'Chạm để xem'}</span></button></li>`).join('')}</ul>
+    <div class="kieu" role="group" aria-label="Che bài">${[['hien','Hiện hết'],['tu','Che từ khóa'],['het','Che hết']].map(([c,t])=>`<button data-che="${c}" aria-pressed="${c===che}">${t}</button>`).join('')}</div>
+    <p class="nhac">Che bài rồi nhìn hình đoán ý. Chạm vào chỗ bị che để xem.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}`,
+   tra:()=>`${SR?'<button class="nut hong ghi">Bạn đọc, máy ghi chữ</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Edge hoặc Chrome, hoặc gõ câu trả lời.</p>'}
+    <textarea rows="4" aria-label="Câu trả lời của bạn" placeholder="Bạn đọc tới đâu, chữ hiện ra tới đó. Bạn cũng có thể tự gõ."></textarea>
+    <p class="nhac">${SR?'Bấm nút hồng rồi đọc to, rõ. Đọc xong bấm lại nút đó, máy chấm điểm ngay.':'Gõ xong thì bấm Chấm điểm.'}</p><p class="bao" role="status"></p>
+    <button class="nut vang cham" disabled>Chấm điểm</button><button class="nut nhat xoa">Xóa, làm lại</button><div class="ketqua" id="kqTL"></div>`};
+  function ve(focus){
+    tatMay();if('speechSynthesis' in window)speechSynthesis.cancel();cauO[k]=i;const[q,a]=ds[i],t=trang();
+    sh.innerHTML=`<nav class="so-cau" aria-label="Chọn câu">${ds.map((_,j)=>`<button data-cau="${j}" class="${S.thuoc[k+j]?'xong':''}" ${j===i?'aria-current="true"':''} aria-label="Câu ${j+1}${S.thuoc[k+j]?', đã thuộc':''}">${j+1}</button>`).join('')}</nav>
+    <section class="de"><span class="nho" aria-hidden="true">${VE('',THU[i%THU.length])}</span><p>Câu ${i+1}, ${esc(nhom[i])}</p><h2>${esc(q)}</h2></section>
+    <div class="buoc" role="group" aria-label="Cách học">${[['doc','Đọc bài'],['hinh','Xem hình'],['tra','Trả bài']].map(([b,c])=>`<button data-buoc="${b}" aria-pressed="${b===buoc}">${c}<small>${t[b]}</small></button>`).join('')}</div>
+    <section class="bang">${than[buoc](a)}</section>
+    <div class="qua"><button data-di="-1" ${i?'':'disabled'}>Câu trước</button><button data-di="1" ${i<ds.length-1?'':'disabled'}>Câu sau</button></div>
+    ${nhom[i]==='Lịch sử'?`<details class="moc"><summary>Xem dòng thời gian</summary><ol class="time" tabindex="0" aria-label="Dòng thời gian">${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol></details>`:''}`;
+    const ta=sh.querySelector('textarea');if(ta)ta.oninput=()=>{sh.querySelector('.cham').disabled=!ta.value.trim()};
+    if(focus)sh.querySelector(focus)?.focus({preventScroll:true});
   }
-  const moThe=(t,m)=>{t.setAttribute('aria-expanded',m);t.querySelector('.ra').hidden=!m;t.querySelector('.dau').hidden=m};
-  const moHet=it=>[...it.querySelectorAll('.the')].every(t=>t.getAttribute('aria-expanded')==='true');
-  const nhanMo=it=>{it.querySelector('.mo').textContent=moHet(it)?'Che đáp án':'Xem đáp án'};
-  function datCD(){tatMay();sh.querySelectorAll('[data-cd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cd===cheDo));$('#huong').textContent=CD[cheDo][1];
-    sh.querySelectorAll('.item').forEach(it=>veThan(it,cheDo))}
-  function cham(it){
-    const x=k+it.dataset.i,a=bai(k)[+it.dataset.i][1],kq=chamNoi(a,it.querySelector('textarea').value),el=it.querySelector('.ketqua');
-    const luu=d=>{meoDiem(d);ghiTL(x,d);S.noi[x]=Math.max(d,S.noi[x]||0);save();if(d>=8&&!S.thuoc[x])datThuoc(it,true)};
-    function ve(){const d=tongDiem(kq);
-      el.innerHTML=`<div class="score"><strong>${vn(d)}</strong>${MAT(d>=5)}<div><h2>${d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=9?'Bạn trả lời rất tốt!':d>=7?'Gần đủ rồi, thêm chút nữa thôi!':d>=5?'Bạn nhớ được một nửa rồi.':'Bạn đọc lại nào, rồi nói lại thử nhé!'}</h2><p>${d<10?'Chúng mình cùng phân tích từng ý ở dưới.':'Cả tràng pháo tay cho bạn!'} ${d<10?'Nếu máy nghe sót ý nào bạn đã nói, bấm “Bạn có nói ý này”.':''}</p></div></div>
-      ${dsY(kq)}`;
+  const nhanBuoc=()=>{const t=trang();sh.querySelectorAll('[data-buoc]').forEach(b=>b.querySelector('small').textContent=t[b.dataset.buoc]);sh.querySelector(`[data-cau="${i}"]`).classList.toggle('xong',!!S.thuoc[k+i])};
+  const toi=(j,f)=>{i=j;ve(f);sh.querySelector('.de').scrollIntoView({block:'start'})};
+  function cham(){
+    const x=k+i,kq=chamNoi(ds[i][1],sh.querySelector('textarea').value),el=$('#kqTL');
+    const luu=d=>{meoDiem(d);ghiTL(x,d);S.noi[x]=Math.max(d,S.noi[x]||0);if(d>=8)S.thuoc[x]=1;save();demTab(k);nhanBuoc()};
+    function veKQ(){const d=tongDiem(kq);
+      el.innerHTML=`<div class="score"><strong>${vn(d)}</strong>${MAT(d>=5)}<div><h2>${d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=9?'Bạn trả lời rất tốt!':d>=7?'Gần đủ rồi, thêm chút nữa thôi!':d>=5?'Bạn nhớ được một nửa rồi.':'Bạn đọc lại nào, rồi nói lại thử nhé!'}</h2><p>${d<10?'Chúng mình cùng phân tích từng ý ở dưới. Nếu máy nghe sót ý nào bạn đã nói, bấm “Bạn có nói ý này”.':'Cả tràng pháo tay cho bạn!'}</p></div></div>${dsY(kq)}`;
       return d}
-    luu(ve());
-    el.onclick=e=>{const b=e.target.closest('[data-y]');if(b){kq[b.dataset.y].p=1;luu(ve())}};
+    luu(veKQ());
+    el.onclick=e=>{const b=e.target.closest('[data-y]');if(b){kq[b.dataset.y].p=1;luu(veKQ())}};
     el.scrollIntoView({block:'nearest'});
   }
-  sh.querySelectorAll('.thuoc').forEach(nhan);dem();datCD();
-  sh.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.cd){cheDo=b.dataset.cd;return datCD()}
-    const it=b.closest('.item');if(!it)return;const x=+it.dataset.i;
-    if(b.classList.contains('the')){moThe(b,b.getAttribute('aria-expanded')!=='true');nhanMo(it)}
-    else if(b.classList.contains('mo')&&it.dataset.c==='hinh'){const m=!moHet(it);it.querySelectorAll('.the').forEach(t=>moThe(t,m));nhanMo(it)}
-    else if(b.classList.contains('mo')){tatMay();veThan(it,'full');it.querySelector('.thuoc').focus()}
-    else if(b.classList.contains('thuoc'))datThuoc(it,!S.thuoc[k+x]);
-    else if(b.classList.contains('cham')){tatMay();cham(it)}
-    else if(b.classList.contains('ghi')){
-      if(b.classList.contains('dang')){tatMay();setTimeout(()=>{if(it.querySelector('textarea')?.value.trim())cham(it);else{const p=it.querySelector('.bao');if(p&&!p.textContent)p.textContent='Máy chưa nghe thấy gì. Bạn nói to hơn và thử lại nhé.'}},700)}
-      else{tatMay();nghe(it)}}
-    else if(b.classList.contains('doc')){const[q,a]=bai(k)[x];noi(it.dataset.c==='full'||(it.dataset.c==='hinh'&&moHet(it))?q+' '+a.join(' '):q)}};
+  sh.onclick=e=>{
+    const c=e.target.closest('.che');if(c){moChe(c);return}
+    const b=e.target.closest('button');if(!b)return;const s=b.dataset,co=x=>b.classList.contains(x);
+    if(s.cau)toi(+s.cau,`[data-cau="${s.cau}"]`);
+    else if(s.di)toi(i+ +s.di,`[data-di="${s.di}"]`);
+    else if(s.buoc){buoc=s.buoc;ve(`[data-buoc="${buoc}"]`)}
+    else if(s.che){che=s.che;ve(`[data-che="${che}"]`)}
+    else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.classList.toggle('mo');t.textContent=mo?s.chu:'Chạm để xem'}}
+    else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho()}
+    else if(co('doc')){const[q,a]=ds[i];noi(q+' '+a.join(' '))}
+    else if(co('xoa'))ve('textarea');
+    else if(co('cham')){tatMay();cham()}
+    else if(co('ghi')){
+      if(co('dang')){tatMay();const luc=i;setTimeout(()=>{const ta=sh.querySelector('textarea');if(!ta||luc!==i||!sh.isConnected)return;if(ta.value.trim())cham();else{const p=sh.querySelector('.bao');if(!p.textContent)p.textContent='Máy chưa nghe thấy gì. Bạn nói to hơn và thử lại nhé.'}},700)}
+      else{tatMay();nghe(sh)}}
+  };
+  const moChe=c=>{const x=document.createElement(c.classList.contains('ca')?'span':'mark');x.innerHTML=c.innerHTML;c.closest('li').classList.remove('kin');c.replaceWith(x)};
+  sh.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('che')){e.preventDefault();moChe(e.target)}};
+  ve();
 }
 function luyenTap(k){
   const sh=khung(k,'luyen');
