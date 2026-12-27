@@ -215,8 +215,8 @@ body[data-s=tin]{background:#1a5a9e}
 <body>
 <div id="app" class="wrap"></div>
 <div id="goc"><button id="tieng"></button><button id="nutmeo"></button></div>
-<div id="meo" hidden><p id="loimeo" role="status"></p><button id="conmeo" aria-label="Chú mèo"></button></div>
-<dialog id="hoiten"><form method="dialog"><div id="meohoi"></div><h2>Chào bạn! Bạn tên là gì?</h2><p>Viết tên vào đây, chú mèo sẽ gọi tên và vỗ tay cho bạn.</p>
+<div id="meo" hidden><p id="loimeo" role="status"></p><button id="conmeo" aria-label="Bạn thú"></button></div>
+<dialog id="hoiten"><form method="dialog"><div id="meohoi"></div><h2>Chào bạn! Bạn tên là gì?</h2><p>Viết tên vào đây, các bạn thú sẽ gọi tên và vỗ tay cho bạn.</p>
 <input id="tenmoi" maxlength="40" autocomplete="off" aria-label="Tên của bạn" placeholder="Ví dụ: Mai"><div class="acts"><button class="btn" value="ok">Vào học</button><button class="btn alt" value="">Để sau</button></div></form></dialog>
 <script>
 /* ===== NỘI DUNG =====
@@ -528,7 +528,7 @@ const timGiong=()=>{giong=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang
 if('speechSynthesis' in window){timGiong();speechSynthesis.addEventListener('voiceschanged',timGiong)}
 // Có giọng Việt, hoặc máy (thường là điện thoại) không khai báo danh sách giọng nhưng vẫn đọc được theo ngôn ngữ
 const noiDuoc=()=>'speechSynthesis' in window&&(!!giong||!speechSynthesis.getVoices().length);
-function noi(t,meo){if(!noiDuoc())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));if(giong)u.voice=giong;u.lang='vi-VN';u.rate=meo?1.15:.95;u.pitch=meo?1.6:1;u.volume=.8;speechSynthesis.speak(u)}
+function noi(t,meo){if(!noiDuoc())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));const c=meo&&THU[thu];if(giong)u.voice=c&&c.nam&&speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang)&&/Nam Minh/i.test(v.name))||giong;u.lang='vi-VN';u.rate=c?c.nhanh:.95;u.pitch=c?c.cao:1;u.volume=.8;speechSynthesis.speak(u)}
 
 /* ===== KHEN VÀ ĐỘNG VIÊN ===== */
 const MAT=vui=>`<svg class="mat" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#ffd45c" stroke="#875600" stroke-width="3"/>${vui?'<path d="M17 28q5-8 10 0M37 28q5-8 10 0M17 38q15 19 30 0Z" fill="none" stroke="#5a3a00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M16 21l10-3M48 21l-10-3M23 47q9-7 18 0" fill="none" stroke="#5a3a00" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="29" r="3.5" fill="#5a3a00"/><circle cx="42" cy="29" r="3.5" fill="#5a3a00"/>'}</svg>`;
@@ -536,17 +536,37 @@ const ngau=a=>a[Math.random()*a.length|0];
 const tenGoi=()=>{const t=S.ten.trim().split(/\s+/).pop();return t?t[0].toUpperCase()+t.slice(1):''};
 const goi=()=>tenGoi()?' '+tenGoi():'';
 const T=()=>tenGoi()||'Bạn'; // lời mèo nói ngắn gọn: tên + vài chữ
-const KHEN=()=>T()+ngau([' giỏi quá!',' tuyệt vời!',' giỏi lắm!',' đúng rồi!']);
+const KHEN=()=>T()+ngau([' giỏi quá!',' tuyệt vời!',' giỏi ghê!',' đúng rồi!',' số một!',' quá đỉnh!']);
 const CO_VU=()=>ngau([T()+' cố lên!','Làm lại nào!','Xem lại nhé!','Thử lại nào!']);
-/* Chú mèo góc dưới bên phải. kieu: '' bình thường, 'vui', 'buon' */
-const MEO=k=>`<svg viewBox="0 0 120 124" aria-hidden="true"><g stroke="#5b2f12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
- <path d="M92 108q24-4 18-30-2-9-9-6" fill="none" stroke="#f19a3e" stroke-width="10"/><path d="M30 120q-4-42 30-42t30 42Z" fill="#f8b05c"/><path d="M46 120q0-26 14-26t14 26Z" fill="#fff3df" stroke="none"/>
- ${k==='vui'?'':'<path d="M42 118v-12M78 118v-12" fill="none"/>'}
- <path d="M25 40 22 8l24 14ZM95 40l3-32-24 14Z" fill="#f8b05c"/><path d="M30 28l-2-10 9 6ZM90 28l2-10-9 6Z" fill="#ff9fae" stroke="none"/>
- <ellipse cx="60" cy="48" rx="40" ry="33" fill="#f8b05c"/><path d="M60 16v11M49 18l2 8M71 18l-2 8" fill="none" stroke="#d97a22" stroke-width="4"/><ellipse cx="60" cy="61" rx="19" ry="14" fill="#fff3df" stroke="none"/>
- <path d="M10 50l16 3M10 63l16-3M110 50l-16 3M110 63l-16-3" fill="none" stroke-width="2"/>
- ${k==='vui'?'<path d="M36 47q7-9 14 0M70 47q7-9 14 0" fill="none" stroke-width="4"/><path d="M50 60q10 16 20 0Z" fill="#c2304a"/>':k==='buon'?'<path d="M36 35l11-4M84 35l-11-4" fill="none"/><g fill="#3b1d0a" stroke="none"><circle cx="43" cy="46" r="6"/><circle cx="77" cy="46" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="44" r="2.2"/><circle cx="79" cy="44" r="2.2"/></g><path d="M53 68q7-6 14 0" fill="none"/>':'<g fill="#3b1d0a" stroke="none"><circle cx="43" cy="45" r="6"/><circle cx="77" cy="45" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="43" r="2.2"/><circle cx="79" cy="43" r="2.2"/></g><path d="M52 63q4 5 8 0 4 5 8 0" fill="none"/>'}
- <path d="M56 54h8l-4 5Z" fill="#ff7f92" stroke-width="2"/><path d="M34 81q26 13 52 0" fill="none" stroke="#35217a" stroke-width="8"/>${k==='vui'?'<g class="tay1"><path d="M30 104q2-10 12-12" fill="none" stroke-width="13"/><path d="M30 104q2-10 12-12" fill="none" stroke="#f8b05c" stroke-width="8"/><circle cx="45" cy="91" r="9" fill="#fff3df"/></g><g class="tay2"><path d="M90 104q-2-10-12-12" fill="none" stroke-width="13"/><path d="M90 104q-2-10-12-12" fill="none" stroke="#f8b05c" stroke-width="8"/><circle cx="75" cy="91" r="9" fill="#fff3df"/></g>':''}</g></svg>`;
+/* Các bạn thú góc dưới bên phải, thay phiên nhau. m: màu lông, s: màu bụng, n: màu nét, k: khăn, t: màu tay
+   sau/truoc: phần vẽ sau và trước đầu, mui: mũi, y: dời mắt, cao/nhanh: giọng nói, nam: dùng giọng nam nếu có */
+const RIA='<path d="M10 50l16 3M10 63l16-3M110 50l-16 3M110 63l-16-3" fill="none" stroke-width="2"/>',MUIHONG='<path d="M56 54h8l-4 5Z" fill="#ff7f92" stroke-width="2"/>',MA='<g fill="#ff9fae" stroke="none"><circle cx="30" cy="60" r="6"/><circle cx="90" cy="60" r="6"/></g>';
+const THU=[
+ {ten:'Mèo',m:'#f8b05c',s:'#fff3df',n:'#5b2f12',k:'#35217a',cao:1.6,nhanh:1.15,mui:MUIHONG,
+  duoi:'<path d="M92 108q24-4 18-30-2-9-9-6" fill="none" stroke="#f19a3e" stroke-width="10"/>',
+  sau:'<path d="M25 40 22 8l24 14ZM95 40l3-32-24 14Z" fill="#f8b05c"/><path d="M30 28l-2-10 9 6ZM90 28l2-10-9 6Z" fill="#ff9fae" stroke="none"/>',
+  truoc:'<path d="M60 16v11M49 18l2 8M71 18l-2 8" fill="none" stroke="#d97a22" stroke-width="4"/><ellipse cx="60" cy="61" rx="19" ry="14" fill="#fff3df" stroke="none"/>'+RIA},
+ {ten:'Cún',m:'#e0b07a',s:'#fff6e6',n:'#4a2a12',k:'#cf1f35',cao:1.35,nhanh:1.2,nam:1,mui:'<ellipse cx="60" cy="54" rx="7" ry="5" fill="#4a2a12"/>',
+  duoi:'<path d="M90 106q18-6 16-24" fill="none" stroke="#e0b07a" stroke-width="10"/>',sau:'',
+  truoc:'<ellipse cx="77" cy="44" rx="13" ry="14" fill="#fff6e6" stroke="none"/><ellipse cx="60" cy="61" rx="19" ry="14" fill="#fff6e6" stroke="none"/><path d="M32 20Q8 18 7 50q1 18 12 15 9-4 13-45ZM88 20q24-2 25 30-1 18-12 15-9-4-13-45Z" fill="#8a5427"/>'},
+ {ten:'Thỏ',m:'#fff',s:'#ffe3ec',n:'#5a4a78',k:'#1d8a63',cao:1.8,nhanh:1.2,mui:MUIHONG,hop:'0 -26 120 150',
+  duoi:'<circle cx="94" cy="108" r="10" fill="#fff"/>',
+  sau:'<path d="M34 26Q18-22 36-22T52 20ZM86 26q16-48-2-48T68 20Z" fill="#fff"/><path d="M38 16Q30-13 37-13t9 27ZM82 16q8-29 1-29t-9 27Z" fill="#ffb3c6" stroke="none"/>',truoc:MA},
+ {ten:'Gấu trúc',m:'#fff',s:'#fff',n:'#2b2b38',k:'#e0851b',t:'#2b2b38',cao:1.2,nhanh:1.1,nam:1,mui:'<ellipse cx="60" cy="55" rx="5" ry="3.5" fill="#2b2b38"/>',duoi:'',cuoi:'#fff',
+  sau:'<circle cx="28" cy="20" r="12" fill="#2b2b38"/><circle cx="92" cy="20" r="12" fill="#2b2b38"/>',
+  truoc:'<g fill="#2b2b38" stroke="none"><ellipse cx="42" cy="46" rx="12" ry="14" transform="rotate(20 42 46)"/><ellipse cx="78" cy="46" rx="12" ry="14" transform="rotate(-20 78 46)"/></g><g fill="#fff" stroke="none" class="trong"><circle cx="43" cy="45" r="8"/><circle cx="77" cy="45" r="8"/></g>'},
+ {ten:'Ếch',m:'#83c95c',s:'#e6f7c8',n:'#22521f',k:'#cf1f35',cao:1.4,nhanh:1.25,nam:1,y:-24,duoi:'',mui:'<path d="M55 50v1M65 50v1" fill="none"/>',
+  sau:'',truoc:'<circle cx="43" cy="21" r="15" fill="#83c95c"/><circle cx="77" cy="21" r="15" fill="#83c95c"/><g fill="#fff" stroke="none" class="trong"><circle cx="43" cy="21" r="10"/><circle cx="77" cy="21" r="10"/></g>'+MA},
+ {ten:'Gà con',m:'#ffdb4d',s:'#fff2b8',n:'#7a4a00',k:'#1a5b9e',cao:2,nhanh:1.25,duoi:'<path d="M92 104l16-8-4 14Z" fill="#ffdb4d"/>',mo:1,mui:'',
+  sau:'<path d="M60 18q-14-12-6-17 6 2 6 9 2-11 10-9 6 6-10 17Z" fill="#f2643d"/>',truoc:MA}];
+const MIENG={vui:'<path d="M50 60q10 16 20 0Z" fill="#c2304a"/>',buon:'<path d="M53 68q7-6 14 0" fill="none"/>','':'<path d="M52 63q4 5 8 0 4 5 8 0" fill="none"/>'};
+const MO={vui:'<path d="M48 54h24L60 73Z" fill="#c2304a"/><path d="M47 55q13-12 26 0Z" fill="#ff9a2e"/>',buon:'<path d="M50 62q10-12 20 0-10 4-20 0Z" fill="#ff9a2e"/>','':'<path d="M48 56q12-10 24 0L60 67Z" fill="#ff9a2e"/><path d="M48 56h24" fill="none"/>'};
+let thu=0,tui=[];
+function doiThu(){if(!tui.length)tui=THU.map((_,i)=>i).filter(i=>i!==thu).sort(()=>Math.random()-.5);thu=tui.pop()} // đi hết một vòng mới lặp lại
+const VE=(k,c=THU[thu])=>{
+  const mat=k==='vui'?`<path d="M36 47q7-9 14 0M70 47q7-9 14 0" fill="none" stroke="${c.cuoi||c.n}" stroke-width="4"/>`:`${k==='buon'?'<path d="M36 34l11-4M84 34l-11-4" fill="none"/>':''}<g fill="${c.n}" stroke="none"><circle cx="43" cy="45" r="6"/><circle cx="77" cy="45" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="43" r="2.2"/><circle cx="79" cy="43" r="2.2"/></g>`;
+  const tay=(x,d,l)=>`<g class="${l}"><path d="${d}" fill="none" stroke-width="13"/><path d="${d}" fill="none" stroke="${c.t||c.m}" stroke-width="8"/><circle cx="${x}" cy="91" r="9" fill="${c.t||c.s}"/></g>`;
+  return `<svg viewBox="${c.hop||'0 0 120 124'}" aria-hidden="true"><g stroke="${c.n}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${c.duoi}<path d="M30 120q-4-42 30-42t30 42Z" fill="${c.m}"/><path d="M46 120q0-26 14-26t14 26Z" fill="${c.s}" stroke="none"/>${k==='vui'?'':'<path d="M42 118v-12M78 118v-12" fill="none"/>'}${c.sau}<ellipse cx="60" cy="48" rx="40" ry="33" fill="${c.m}"/>${k==='vui'&&c.cuoi?c.truoc.replace(/<g[^>]*class="trong".*?<\/g>/,''):c.truoc}<g transform="translate(0 ${c.y||0})">${mat}</g>${(c.mo?MO:MIENG)[k]}${c.mui}<path d="M34 81q26 13 52 0" fill="none" stroke="${c.k}" stroke-width="8"/>${k==='vui'?tay(45,'M30 104q2-10 12-12','tay1')+tay(75,'M90 104q-2-10-12-12','tay2'):''}</g></svg>`};
 function queoQueo(){ // làm sai: hai nốt trượt xuống, vẫn kêu khi đã tắt mèo
   if(S.tat||may)return;
   try{
@@ -563,7 +583,7 @@ function queoQueo(){ // làm sai: hai nốt trượt xuống, vẫn kêu khi đ�
 function keuMeo(buon){ // máy không có giọng Việt thì mèo kêu "meo"
   try{
     loa=loa||new (window.AudioContext||window.webkitAudioContext)();loa.resume();
-    const t=loa.currentTime+.25,o=loa.createOscillator(),l=loa.createBiquadFilter(),g=loa.createGain(),c=buon?.8:1;
+    const t=loa.currentTime+.25,o=loa.createOscillator(),l=loa.createBiquadFilter(),g=loa.createGain(),c=THU[thu].cao/1.6*(buon?.8:1);
     o.type='sawtooth';o.frequency.setValueAtTime(480*c,t);o.frequency.linearRampToValueAtTime(760*c,t+.15);o.frequency.linearRampToValueAtTime(420*c,t+.55);
     l.type='bandpass';l.Q.value=2.5;l.frequency.setValueAtTime(800,t);l.frequency.linearRampToValueAtTime(1900,t+.18);l.frequency.linearRampToValueAtTime(700,t+.55);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.08);g.gain.linearRampToValueAtTime(0,t+.58);
@@ -573,15 +593,16 @@ function keuMeo(buon){ // máy không có giọng Việt thì mèo kêu "meo"
 function veTieng(){const b=$('#tieng'),n=S.tat?'Bật tiếng':'Tắt tiếng';b.title=n;b.setAttribute('aria-label',n);
   b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h6l8-7v22l-8-7H4Z" fill="currentColor"/><path d="${S.tat?'M22 12l7 8M29 12l-7 8':'M22 11q4 5 0 10M26 7q7 9 0 18'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`}
 $('#tieng').onclick=()=>{S.tat=!S.tat;save();veTieng();
-  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Mèo im nè!')}else meo('vui',`Chào ${T()} nha!`)};
-function veNutMeo(){const b=$('#nutmeo'),n=S.anMeo?'Mở chú mèo':'Tắt chú mèo';b.title=n;b.setAttribute('aria-label',n);
+  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Im lặng nè!',true)}else meo('vui',`Chào ${T()} nha!`,true)};
+function veNutMeo(){const b=$('#nutmeo'),n=S.anMeo?'Mở bạn thú':'Tắt bạn thú';b.title=n;b.setAttribute('aria-label',n);
   b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5l6 4q5-2 10 0l6-4v13q0 10-11 10T5 18Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/>${S.anMeo?'<path d="M3 29 29 3" stroke="#fff" stroke-width="7"/><path d="M3 29 29 3" stroke="#cf1f35" stroke-width="3.5" stroke-linecap="round"/>':''}</svg>`}
 $('#nutmeo').onclick=()=>{S.anMeo=!S.anMeo;save();veNutMeo();if(S.anMeo&&'speechSynthesis' in window)speechSynthesis.cancel();
-  meo('vui','Mèo đây nè!')};
+  meo('vui','Mình đây nè!')};
 let henMeo=0;
-function meo(kieu,loi){
+function meo(kieu,loi,giu){ // giu: giữ nguyên con vật đang đứng
+  if(loi&&!giu)doiThu();
   if(kieu==='buon')queoQueo();
-  clearTimeout(henMeo);const m=$('#meo');m.hidden=S.anMeo;if(S.anMeo)return;$('#conmeo').innerHTML=MEO(kieu);
+  clearTimeout(henMeo);const m=$('#meo');m.hidden=S.anMeo;if(S.anMeo)return;$('#conmeo').innerHTML=VE(kieu);$('#conmeo').setAttribute('aria-label','Bạn '+THU[thu].ten);
   $('#loimeo').textContent=loi||'';$('#loimeo').hidden=!loi;m.className='';
   if(!loi)return;
   void m.offsetWidth;m.className=kieu;
@@ -594,8 +615,8 @@ $('#conmeo').onclick=()=>meo('',ngau([`${T()} cố lên!`,`${T()} giỏi quá!`,
 let daHoi=false;
 function hoiTen(){
   if(S.ten.trim()||daHoi)return;daHoi=true;
-  const d=$('#hoiten');$('#meohoi').innerHTML=MEO('');d.returnValue='';
-  d.querySelector('form').onsubmit=e=>{const t=$('#tenmoi').value.trim();if(e.submitter?.value==='ok'&&t){S.ten=t;save();if($('#ten'))$('#ten').value=t;meo('vui',`Chào ${T()} nha!`)}};
+  const d=$('#hoiten');$('#meohoi').innerHTML=VE('');d.returnValue='';
+  d.querySelector('form').onsubmit=e=>{const t=$('#tenmoi').value.trim();if(e.submitter?.value==='ok'&&t){S.ten=t;save();if($('#ten'))$('#ten').value=t;meo('vui',`Chào ${T()} nha!`,true)}};
   d.showModal();
 }
 let loa=null;
@@ -662,7 +683,7 @@ function veCau(c,so){
   const y=d&&dung(c);
   return `<h3>${so?`Câu ${so}. `:''}${esc(q.q)}</h3>${HD[q.t]&&!d?`<p class="hint">${HD[q.t]}</p>`:''}${h}`+
     (d?`<div class="fb ${y?'y':'n'}" role="status">${MAT(y)}<div><b>${y?'Đúng rồi!':du(c)?'Chưa đúng rồi. Chúng mình cùng phân tích nhé!':'Bạn chưa làm xong câu này. Chúng mình cùng xem nhé!'}</b>${!y&&q.t==='m'&&c.v!==null?`Bạn chọn: ${esc(q.a[c.v])}.<br>Đáp án đúng: ${esc(q.a[0])}.<br>Vì sao? `:''}${esc(q.e)}</div></div>`
-     :c.thu?`<div class="fb n" role="status">${MAT(false)}<div><b>Chưa đúng rồi, thử lại lần nữa nhé!</b>${q.t==='m'?'Bạn chọn một đáp án khác.':'Bạn sửa lại câu trả lời rồi bấm Chấm lại.'}</div></div>`:'');
+     :c.thu?`<div class="fb n" role="status">${MAT(false)}<div><b>Chưa đúng, thử lại nhé!</b>${q.t==='m'?'Bạn chọn một đáp án khác.':'Bạn sửa lại câu trả lời rồi bấm Chấm lại.'}</div></div>`:'');
 }
 function chon(c,k){const q=c.q;
   if(q.t==='m')c.v=+k;
