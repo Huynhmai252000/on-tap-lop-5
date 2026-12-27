@@ -181,14 +181,15 @@ body[data-s=khoa] .sheet.san{border-radius:28px}
 .san>*{max-width:780px;margin-left:auto;margin-right:auto}
 .san :focus-visible{outline-color:#1d1748;box-shadow:0 0 0 3px #fff}
 body[data-s] .than-vo:has(.san){background:none}
-.so-cau{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:46px}
-.so-cau button{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #ffffff8c;background:#ffffff1f;color:#fff}
+@media(max-width:900px){.sheet.san{display:flex;flex-direction:column}.san>.moc:not([open]){display:none}.cot{display:contents}.cot .qua{order:3;margin:14px 0 0;width:100%}.cot .nut-moc{order:4;margin:12px 0 0}.san>.noi{margin:0}.noi{width:100%}}
+.so-cau{display:flex;gap:7px;overflow-x:auto;padding:4px;margin-bottom:12px}
+.so-cau button{width:40px;height:40px;flex:none;padding:0;border-radius:10px;border:2px solid #ffffff8c;background:#ffffff1f;color:#fff}
 .so-cau .xong{background:#d9f7e3;color:var(--ok);border-color:#d9f7e3}
 .so-cau [aria-current]{background:#ffd83d;color:#1f2547;border-color:#ffd83d}
-.de{position:relative;background:#fff;border-radius:26px;padding:20px 24px 24px;scroll-margin-top:60px}
+.de{display:flex;align-items:center;gap:14px;justify-content:space-between;background:#fff;border-radius:26px;padding:20px 24px 24px;scroll-margin-top:60px}
 .de p{color:#4c5578;font-size:17px;font-weight:600}
 .sheet.san .de h2{margin:2px 0 0;font-size:26px;line-height:1.4;color:#1f2547;font-weight:700;text-wrap:pretty}
-.nho{position:absolute;right:26px;top:-50px;width:74px;height:52px;overflow:hidden;line-height:0}.nho svg{width:74px}
+.nho{flex:none;width:56px;line-height:0}.nho svg{width:56px;height:58px}
 body:has(#meo[hidden]) .nho{display:none}
 .buoc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;margin-bottom:14px}
 .buoc button{border:0;border-radius:18px;background:#ffffff26;color:#fff;padding:9px 6px;font-size:20px}
@@ -234,7 +235,10 @@ body:has(#meo[hidden]) .nho{display:none}
 .tich[aria-pressed=true]{background:var(--okbg)}.tich[aria-pressed=true] i{background:var(--ok);color:#fff}.tich[aria-pressed=true] i::before{content:"✓"}
 .qua{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .qua button{border:0;border-radius:18px;background:#ffffff26;color:#fff;padding:15px;font-size:20px}.qua button:disabled{opacity:.45;cursor:default}
-.moc{background:#fff;border-radius:20px;padding:14px 22px;margin-top:16px}.moc summary{cursor:pointer;font-weight:700;color:var(--cd)}.moc .time{margin:18px 0 0}
+.nut-moc{border:2px solid #ffffff8c;border-radius:18px;background:none;color:#fff;padding:12px}
+.cot .qua,.cot .nut-moc{width:100%}.cot .qua{margin:0 0 14px}.cot .nut-moc{margin-bottom:10px}.cho{color:#4c5578;font-size:17px;text-align:center;padding:18px 10px}
+.moc{border:4px solid var(--cd);border-radius:22px;padding:22px 26px;max-width:min(640px,94vw);max-height:92dvh;color:var(--text)}.moc::backdrop{background:#1d174899}
+.moc ol{list-style:none;padding:0;border-left:4px solid var(--c)}.moc li{padding:5px 0 5px 18px}.moc b{display:inline-block;min-width:138px;color:var(--cd)}
 .san ul.y{list-style:none;padding:0}.san .score{margin:18px 0 14px;border-radius:18px}.sheet.san .score h2{font-size:23px;margin:0 0 4px}
 @media(max-width:900px){.books{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){
@@ -251,6 +255,54 @@ body:has(#meo[hidden]) .nho{display:none}
   body[data-s] .tabs a{flex:1;min-width:0;padding:10px 3px;font-size:14px;line-height:1.3;text-align:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
   body[data-s=cong] .tabs a{padding:10px 11px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,9px 50%)}
   body[data-s=khoa] .tabs a{border-radius:18px 4px}
+}
+/* Màn hình rộng: phần Tự luận nằm gọn trong một khung hình, số câu là cột ô bên trái */
+@media(min-width:901px){
+  body[data-s] .wrap{max-width:min(1120px,calc(100vw - 210px));padding-top:14px}
+  body[data-s] #goc{position:fixed;top:14px;right:14px;flex-direction:column}
+  body[data-s] .top{flex-wrap:nowrap;gap:14px;margin-bottom:10px}
+  body[data-s] .top svg{width:58px;height:52px;padding:0}body[data-s=cong] .top svg{width:52px;padding:4px}
+  .top>div{display:flex;align-items:center;gap:16px}.top .back{margin:0}body[data-s] .top h1{font-size:26px}
+  body[data-s=tin] .top{margin:0;padding:8px 16px}
+  body[data-s] .tabs a{padding-top:8px;padding-bottom:8px}body[data-s=khoa] .tabs,body[data-s=cong] .tabs{padding-bottom:10px}
+  body:has(.san) .wrap{height:max(100dvh,580px);padding-bottom:14px;display:flex;flex-direction:column}
+  body:has(.san) .than-vo{flex:1;min-height:0;display:flex;flex-direction:column}
+  body[data-s] .sheet.san{flex:1;min-height:0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px;font-size:18px}
+  .san>*{max-width:none;margin:0}.san>.moc{margin:auto;max-width:640px}
+  .cot{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .so-cau{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,44px);gap:6px;margin:0 0 auto;flex:0 1 auto;min-height:0}
+  .so-cau button{width:auto;height:auto;border-radius:10px;font-size:17px}
+  .cot .qua{grid-template-columns:1fr;gap:6px;margin:0}.cot .qua button,.cot .nut-moc{padding:8px 4px;font-size:16px;border-radius:12px}
+  .noi{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .de{padding:10px 18px;border-radius:18px}.de p{font-size:15px;line-height:1.3}.sheet.san .de h2{font-size:21px;line-height:1.35;margin:0}
+  .buoc{margin:0}.buoc button{padding:5px 6px;font-size:18px;border-radius:14px}.buoc small{font-size:14px;line-height:1.2}
+  .bang{flex:1;min-height:0;padding:14px;border-radius:18px;display:grid;gap:10px 16px}
+  .bang.doc{grid-template-rows:minmax(0,1fr) auto;grid-template-columns:1fr 1fr}.bang.doc .bai{grid-column:1/-1}.bang.doc .tich:only-of-type,.bang.doc .nut[hidden]+.tich{grid-column:1/-1}
+  .bang.hinh{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.hai{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .bang.tra{grid-template-columns:1fr 1fr}
+  .phai,.trai{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+  .bang .nut,.bang .tich,.bang .kieu,.bang .nhac,.bang .bao{margin:0}.bang .nut{padding:10px;font-size:18px;border-radius:14px}
+  .tich{padding:6px 12px;font-size:18px;border-radius:14px}.tich i{width:28px;height:28px;border-radius:8px}
+  .kieu{gap:6px}.kieu button{padding:8px 4px;font-size:16px;border-radius:12px}.nhac{font-size:15px;line-height:1.35}
+  .bai{overflow:auto;min-height:0;font-size:20px;line-height:1.6}.phai .bai{flex:1;display:flex;flex-direction:column}.phai .bai li{flex:none}.phai .bai .kin{flex:0 1 52px;min-height:26px;padding:3px 0}.kin .ca{height:100%;padding:0 12px;overflow:hidden;white-space:nowrap;border-radius:12px}
+  .luoi{height:100%;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+  .luoi:has(li:nth-child(4):last-child),.luoi:has(li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .luoi:has(li:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}.luoi:has(li:nth-child(7)) .the{font-size:15px}.luoi:has(li:nth-child(7)) .canh i:not(.n1){font-size:min(36px,46cqh)}
+  .luoi li{min-height:0}.luoi .the{min-height:0;border-radius:14px;font-size:16px;line-height:1.2}
+  .canh{flex:1 1 0;min-height:0;container-type:size}
+  .canh i{font-size:min(52px,56cqh)}.canh .n1{font-size:min(80px,68cqh)}.canh .n3{font-size:min(36px,46cqh)}.canh.cam i{font-size:min(56px,54cqh)}
+  .canh svg{width:min(112px,88cqh);height:min(112px,88cqh)}.canh b{font-size:min(46px,48cqh)}.canh .dai{font-size:min(30px,40cqh)}
+  .chu{min-height:0;padding:4px 6px}
+  .tra textarea{flex:1;min-height:60px;resize:none;font-size:18px;padding:10px}
+  .tra .ketqua{overflow:auto;flex:1;min-height:0}.tra .score{margin:0 0 8px;padding:8px 14px;gap:12px}.tra .score strong{font-size:38px}.tra .score .mat{width:50px;height:50px}.tra .score div{flex-basis:150px}.sheet.san .tra .score h2{font-size:18px}.tra .score p{font-size:15px;line-height:1.4}
+  .bai li{padding:3px 6px}
+  .tra .y li{padding:7px 10px;margin:6px 0;gap:8px;font-size:16px}
+}
+@media(min-width:901px) and (max-height:700px){
+  body[data-s] .wrap{padding-top:8px;padding-bottom:8px}body[data-s] .top{margin-bottom:6px}body[data-s=tin] .top{margin:0;padding:4px 16px}
+  body[data-s] .sheet.san{padding:10px 12px}.noi{gap:7px}.bang{padding:10px;gap:8px 12px}.de{padding:6px 16px}.nho{width:44px}.nho svg{width:44px;height:46px}
+  .buoc button{display:flex;gap:10px;justify-content:center;align-items:baseline}
+  .bai{line-height:1.5}.bai li{padding:2px 4px}.phai{gap:6px}.tra .trai .nhac{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -452,7 +504,7 @@ tin:`<rect x="14" y="10" width="132" height="92" rx="8" fill="#1a5a9e"/><rect x=
 };
 
 /* Gợi ý bằng hình: mỗi dòng một câu tự luận, dấu | ngăn các thẻ, mỗi thẻ là hình=chú thích */
-const THE={su:`🌏=Ở Đông Nam Á|🐉=Hình chữ S|🧭=Giáp Trung Quốc, Lào, Cam-pu-chia|🌊🚢=Vùng biển, vịnh Bắc Bộ, vịnh Thái Lan|#34=Đơn vị hành chính|#28 + 6=28 tỉnh, 6 thành phố|🏛️⭐=Thủ đô Hà Nội
+const THE={su:`🌏=Ở Đông Nam Á|🐉=Hình chữ S|🧭=Giáp Trung Quốc, Lào, Cam-pu-chia|🌊🚢=Biển Đông và hai vịnh|#34=Đơn vị hành chính|#28 + 6=28 tỉnh, 6 thành phố|🏛️⭐=Thủ đô Hà Nội
 #3/4=Diện tích đất liền|⛰️=Đồi núi, chủ yếu là núi thấp|#1/4=Diện tích đất liền|🌾=Đồng bằng thấp, bằng phẳng
 ☀️💧=Nhiệt đới ẩm gió mùa|🌡️🌧️=Nóng, ẩm, mưa nhiều|☀️🌧️=Bắc: mùa hạ nóng, mưa nhiều|🧥❄️=Bắc: mùa đông lạnh, ít mưa|🥵=Nam: nóng quanh năm|🌧️🌵=Nam: mùa mưa, mùa khô
 ☀️💧=Nhiệt, ẩm dồi dào|🌽🌱=Cây phát triển quanh năm|🌾🧺=Năng suất cao|🌀🌊=Bão, lũ lụt|⛰️🪨=Sạt lở đất|🏜️=Hạn hán
@@ -467,7 +519,7 @@ const THE={su:`🌏=Ở Đông Nam Á|🐉=Hình chữ S|🧭=Giáp Trung Quốc
 #1009=Lý Công Uẩn lên làm vua|#1010=Dời đô|🏯🚚=Từ Hoa Lư ra Đại La|🐉⬆️=Đổi tên Thăng Long|🏗️🛡️=Xây dựng, bảo vệ đất nước|🪷=Phật giáo thịnh đạt|👸⚔️=Ỷ Lan, Lý Thường Kiệt
 #1226=Triều Trần thành lập|🪖🌾=Ngụ binh ư nông|📚🎓=Chú trọng khoa cử|#3 lần=Kháng chiến|🐎⚔️=Chống quân Mông - Nguyên
 🏁=Kết thúc hoàn toàn kháng chiến|🐎=Quân Mông - Nguyên xâm lược|🧠⚔️=Tài năng Trần Quốc Tuấn
-#1418=Khởi nghĩa nổ ra|👑⚔️=Lê Lợi lãnh đạo|⛰️🌳=Lam Sơn, Thanh Hóa|#10 năm=Chiến đấu gian khổ|🏆=Thắng lợi hoàn toàn|✍️🦸=Nguyễn Trãi, Lê Lai, Trần Nguyên Hãn, Nguyễn Chích
+#1418=Khởi nghĩa nổ ra|👑⚔️=Lê Lợi lãnh đạo|⛰️🌳=Lam Sơn, Thanh Hóa|#10 năm=Chiến đấu gian khổ|🏆=Thắng lợi hoàn toàn|✍️🦸=Nguyễn Trãi, Lê Lai và các tướng
 #1428=Lê Lợi lên ngôi|🏯=Đông Kinh, Thăng Long|🏛️📋=Bộ máy quy củ|🌾🐃=Khuyến khích nông nghiệp|🌟👑=Thịnh nhất: Lê Thánh Tông|📜🧮=Nguyễn Trãi, Ngô Sỹ Liên, Lương Thế Vinh
 #1802=Nguyễn Ánh lên ngôi|👑=Niên hiệu Gia Long|🏯🌸=Phú Xuân (Huế)|⚖️📜=Hoàng Việt luật lệ|#30 + 1=Minh Mạng: 30 tỉnh, 1 phủ|🌾=Khai hoang, mở đất|🏝️⛵=Hoàng Sa, Trường Sa`,
 khoa:`💧=Nước|💨=Không khí|🪨=Chất khoáng|🍂=Chất hữu cơ
@@ -804,25 +856,31 @@ function hocBai(k){
   const than={
    doc:a=>`<ul class="bai">${a.map(y=>`<li>${fmt(y)}</li>`).join('')}</ul><button class="nut nhat doc" ${giong?'':'hidden'}>Nghe đọc bài</button>${o('thuoc',S.thuoc[k+i],'Bạn đọc thuộc rồi')}`,
    hinh:a=>`<ul class="luoi">${THE[k][i].map(([h,c],j)=>`<li><button class="the" data-hinh="${j+1}" ${che==='hien'?'':`aria-expanded="false" aria-label="Hình ${j+1}, nhấn để xem chữ"`}>${tranh(h,j)}<span class="chu" ${che==='hien'?'':'hidden'}>${esc(c)}</span></button></li>`).join('')}</ul>
-    <div class="kieu" role="group" aria-label="Che bài">${[['hien','Hiện hết'],['tu','Che từ khóa'],['het','Che hết']].map(([c,t])=>`<button data-che="${c}" aria-pressed="${c===che}">${t}</button>`).join('')}</div>
-    <p class="nhac">Nhìn hình đoán ý, rồi nhấn vào hình hoặc chỗ bị che để xem chữ.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}`,
-   tra:()=>`${SR?'<button class="nut hong ghi">Bạn đọc, máy ghi chữ</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Edge hoặc Chrome, hoặc gõ câu trả lời.</p>'}
+    <div class="phai"><div class="kieu" role="group" aria-label="Che bài">${[['hien','Hiện hết'],['tu','Che từ khóa'],['het','Che hết']].map(([c,t])=>`<button data-che="${c}" aria-pressed="${c===che}">${t}</button>`).join('')}</div>
+    <p class="nhac">Nhấn vào hình hoặc ô che để xem chữ.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}</div>`,
+   tra:()=>`<div class="trai">${SR?'<button class="nut hong ghi">Bạn đọc, máy ghi chữ</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Edge hoặc Chrome, hoặc gõ câu trả lời.</p>'}
     <textarea rows="4" aria-label="Câu trả lời của bạn" placeholder="Bạn đọc tới đâu, chữ hiện ra tới đó. Bạn cũng có thể tự gõ."></textarea>
     <p class="nhac">${SR?'Bấm nút hồng rồi đọc to, rõ. Đọc xong bấm lại nút đó, máy chấm điểm ngay.':'Gõ xong thì bấm Chấm điểm.'}</p><p class="bao" role="status"></p>
-    <button class="nut vang cham" disabled>Chấm điểm</button><button class="nut nhat xoa">Xóa, làm lại</button><div class="ketqua" id="kqTL"></div>`};
+    <div class="hai"><button class="nut vang cham" disabled>Chấm điểm</button><button class="nut nhat xoa">Xóa, làm lại</button></div></div><div class="phai"><div class="ketqua" id="kqTL"><p class="cho">Trả bài xong, điểm và phần phân tích sẽ hiện ở đây.</p></div></div>`};
   function ve(focus){
     tatMay();if('speechSynthesis' in window)speechSynthesis.cancel();cauO[k]=i;const[q,a]=ds[i],t=trang();
-    sh.innerHTML=`<nav class="so-cau" aria-label="Chọn câu">${ds.map((_,j)=>`<button data-cau="${j}" class="${S.thuoc[k+j]?'xong':''}" ${j===i?'aria-current="true"':''} aria-label="Câu ${j+1}${S.thuoc[k+j]?', đã thuộc':''}">${j+1}</button>`).join('')}</nav>
-    <section class="de"><span class="nho" aria-hidden="true">${VE('',THU[i%THU.length])}</span><p>Câu ${i+1}, ${esc(nhom[i])}</p><h2>${esc(q)}</h2></section>
+    sh.innerHTML=`<div class="cot"><nav class="so-cau" aria-label="Chọn câu">${ds.map((_,j)=>`<button data-cau="${j}" class="${S.thuoc[k+j]?'xong':''}" ${j===i?'aria-current="true"':''} aria-label="Câu ${j+1}${S.thuoc[k+j]?', đã thuộc':''}">${j+1}</button>`).join('')}</nav>
+    ${nhom[i]==='Lịch sử'?'<button class="nut-moc">Dòng thời gian</button>':''}
+    <div class="qua"><button data-di="-1" ${i?'':'disabled'}>Câu trước</button><button data-di="1" ${i<ds.length-1?'':'disabled'}>Câu sau</button></div></div>
+    <div class="noi"><section class="de"><div><p>Câu ${i+1}, ${esc(nhom[i])}</p><h2>${esc(q)}</h2></div><span class="nho" aria-hidden="true">${VE('',THU[i%THU.length])}</span></section>
     <div class="buoc" role="group" aria-label="Cách học">${[['doc','Đọc bài'],['hinh','Xem hình'],['tra','Trả bài']].map(([b,c])=>`<button data-buoc="${b}" aria-pressed="${b===buoc}">${c}<small>${t[b]}</small></button>`).join('')}</div>
-    <section class="bang">${than[buoc](a)}</section>
-    <div class="qua"><button data-di="-1" ${i?'':'disabled'}>Câu trước</button><button data-di="1" ${i<ds.length-1?'':'disabled'}>Câu sau</button></div>
-    ${nhom[i]==='Lịch sử'?`<details class="moc"><summary>Xem dòng thời gian</summary><ol class="time" tabindex="0" aria-label="Dòng thời gian">${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol></details>`:''}`;
+    <section class="bang ${buoc}">${than[buoc](a)}</section></div>
+    ${nhom[i]==='Lịch sử'?`<dialog class="moc" aria-label="Dòng thời gian"><ol>${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol><button class="nut nhat dong">Đóng</button></dialog>`:''}`;
+    vua();sh.querySelector('.so-cau [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
     const ta=sh.querySelector('textarea');if(ta)ta.oninput=()=>{sh.querySelector('.cham').disabled=!ta.value.trim()};
     if(focus)sh.querySelector(focus)?.focus({preventScroll:true});
   }
+  function vua(){ // chữ của bài tự nhỏ lại cho vừa khung
+    const b=sh.querySelector('.bai');if(!b)return;b.style.fontSize='';if(innerWidth<901)return;
+    for(let c=20;c>14&&b.scrollHeight>b.clientHeight+1;)b.style.fontSize=--c+'px'}
+  document.fonts?.ready.then(()=>{if(sh.isConnected)vua()});onresize=()=>{if(sh.isConnected)vua()};
   const nhanBuoc=()=>{const t=trang();sh.querySelectorAll('[data-buoc]').forEach(b=>b.querySelector('small').textContent=t[b.dataset.buoc]);sh.querySelector(`[data-cau="${i}"]`).classList.toggle('xong',!!S.thuoc[k+i])};
-  const toi=(j,f)=>{i=j;ve(f);sh.querySelector('.de').scrollIntoView({block:'start'})};
+  const toi=(j,f)=>{i=j;ve(f);if(innerWidth<901)sh.querySelector('.de').scrollIntoView({block:'start'})};
   function cham(){
     const x=k+i,kq=chamNoi(ds[i][1],sh.querySelector('textarea').value),el=$('#kqTL');
     const luu=d=>{meoDiem(d);ghiTL(x,d);S.noi[x]=Math.max(d,S.noi[x]||0);if(d>=8)S.thuoc[x]=1;save();demTab(k);nhanBuoc()};
@@ -831,7 +889,7 @@ function hocBai(k){
       return d}
     luu(veKQ());
     el.onclick=e=>{const b=e.target.closest('[data-y]');if(b){kq[b.dataset.y].p=1;luu(veKQ())}};
-    el.scrollIntoView({block:'nearest'});
+    if(innerWidth<901)el.scrollIntoView({block:'nearest'});else el.scrollTop=0;
   }
   sh.onclick=e=>{
     const c=e.target.closest('.che');if(c){moChe(c);return}
@@ -842,6 +900,8 @@ function hocBai(k){
     else if(s.che){che=s.che;ve(`[data-che="${che}"]`)}
     else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.hidden;t.hidden=!mo;b.setAttribute('aria-expanded',mo);if(mo)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`Hình ${s.hinh}, nhấn để xem chữ`);b.classList.remove('lat');void b.offsetWidth;b.classList.add('lat')}}
     else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho()}
+    else if(co('nut-moc'))sh.querySelector('.moc').showModal();
+    else if(co('dong'))sh.querySelector('.moc').close();
     else if(co('doc')){const[q,a]=ds[i];noi(q+' '+a.join(' '))}
     else if(co('xoa'))ve('textarea');
     else if(co('cham')){tatMay();cham()}
