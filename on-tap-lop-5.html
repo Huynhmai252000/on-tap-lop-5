@@ -528,15 +528,16 @@ const timGiong=()=>{giong=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang
 if('speechSynthesis' in window){timGiong();speechSynthesis.addEventListener('voiceschanged',timGiong)}
 // Có giọng Việt, hoặc máy (thường là điện thoại) không khai báo danh sách giọng nhưng vẫn đọc được theo ngôn ngữ
 const noiDuoc=()=>'speechSynthesis' in window&&(!!giong||!speechSynthesis.getVoices().length);
-function noi(t){if(!noiDuoc())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));if(giong)u.voice=giong;u.lang='vi-VN';u.rate=.95;u.volume=.8;speechSynthesis.speak(u)}
+function noi(t,meo){if(!noiDuoc())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));if(giong)u.voice=giong;u.lang='vi-VN';u.rate=meo?1.15:.95;u.pitch=meo?1.6:1;u.volume=.8;speechSynthesis.speak(u)}
 
 /* ===== KHEN VÀ ĐỘNG VIÊN ===== */
 const MAT=vui=>`<svg class="mat" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#ffd45c" stroke="#875600" stroke-width="3"/>${vui?'<path d="M17 28q5-8 10 0M37 28q5-8 10 0M17 38q15 19 30 0Z" fill="none" stroke="#5a3a00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M16 21l10-3M48 21l-10-3M23 47q9-7 18 0" fill="none" stroke="#5a3a00" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="29" r="3.5" fill="#5a3a00"/><circle cx="42" cy="29" r="3.5" fill="#5a3a00"/>'}</svg>`;
 const ngau=a=>a[Math.random()*a.length|0];
 const tenGoi=()=>{const t=S.ten.trim().split(/\s+/).pop();return t?t[0].toUpperCase()+t.slice(1):''};
 const goi=()=>tenGoi()?' '+tenGoi():'';
-const KHEN=()=>{const t=tenGoi();return ngau(t?[`Bạn ${t} giỏi quá!`,`Bạn ${t} thật tuyệt vời!`,`Bạn ${t} giỏi lắm!`,`Đúng rồi! Hoan hô bạn ${t}!`]:['Bạn giỏi quá!','Thật tuyệt vời!','Đúng rồi! Hoan hô bạn!'])};
-const CO_VU=()=>{const t=tenGoi(),a=t?t+' ơi, ':'';const c=ngau([`${t?'Bạn '+t:'Bạn'} coi kĩ lại nhé!`,a+'đọc cẩn thận lại nhé!',a+'làm lại thử xem nào!']);return c[0].toUpperCase()+c.slice(1)};
+const T=()=>tenGoi()||'Bạn'; // lời mèo nói ngắn gọn: tên + vài chữ
+const KHEN=()=>T()+ngau([' giỏi quá!',' tuyệt vời!',' giỏi lắm!',' đúng rồi!']);
+const CO_VU=()=>ngau([T()+' cố lên!','Làm lại nào!','Xem lại nhé!','Thử lại nào!']);
 /* Chú mèo góc dưới bên phải. kieu: '' bình thường, 'vui', 'buon' */
 const MEO=k=>`<svg viewBox="0 0 120 124" aria-hidden="true"><g stroke="#5b2f12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
  <path d="M92 108q24-4 18-30-2-9-9-6" fill="none" stroke="#f19a3e" stroke-width="10"/><path d="M30 120q-4-42 30-42t30 42Z" fill="#f8b05c"/><path d="M46 120q0-26 14-26t14 26Z" fill="#fff3df" stroke="none"/>
@@ -546,6 +547,19 @@ const MEO=k=>`<svg viewBox="0 0 120 124" aria-hidden="true"><g stroke="#5b2f12" 
  <path d="M10 50l16 3M10 63l16-3M110 50l-16 3M110 63l-16-3" fill="none" stroke-width="2"/>
  ${k==='vui'?'<path d="M36 47q7-9 14 0M70 47q7-9 14 0" fill="none" stroke-width="4"/><path d="M50 60q10 16 20 0Z" fill="#c2304a"/>':k==='buon'?'<path d="M36 35l11-4M84 35l-11-4" fill="none"/><g fill="#3b1d0a" stroke="none"><circle cx="43" cy="46" r="6"/><circle cx="77" cy="46" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="44" r="2.2"/><circle cx="79" cy="44" r="2.2"/></g><path d="M53 68q7-6 14 0" fill="none"/>':'<g fill="#3b1d0a" stroke="none"><circle cx="43" cy="45" r="6"/><circle cx="77" cy="45" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="43" r="2.2"/><circle cx="79" cy="43" r="2.2"/></g><path d="M52 63q4 5 8 0 4 5 8 0" fill="none"/>'}
  <path d="M56 54h8l-4 5Z" fill="#ff7f92" stroke-width="2"/><path d="M34 81q26 13 52 0" fill="none" stroke="#35217a" stroke-width="8"/>${k==='vui'?'<g class="tay1"><path d="M30 104q2-10 12-12" fill="none" stroke-width="13"/><path d="M30 104q2-10 12-12" fill="none" stroke="#f8b05c" stroke-width="8"/><circle cx="45" cy="91" r="9" fill="#fff3df"/></g><g class="tay2"><path d="M90 104q-2-10-12-12" fill="none" stroke-width="13"/><path d="M90 104q-2-10-12-12" fill="none" stroke="#f8b05c" stroke-width="8"/><circle cx="75" cy="91" r="9" fill="#fff3df"/></g>':''}</g></svg>`;
+function queoQueo(){ // làm sai: hai nốt trượt xuống, vẫn kêu khi đã tắt mèo
+  if(S.tat||may)return;
+  try{
+    loa=loa||new (window.AudioContext||window.webkitAudioContext)();loa.resume();
+    [[0,330,250,.22],[.27,260,150,.36]].forEach(([d,a,b,n])=>{
+      const t=loa.currentTime+.02+d,o=loa.createOscillator(),l=loa.createBiquadFilter(),g=loa.createGain();
+      o.type='sawtooth';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+n);
+      l.type='lowpass';l.Q.value=6;l.frequency.setValueAtTime(500,t);l.frequency.linearRampToValueAtTime(1500,t+n*.4);l.frequency.linearRampToValueAtTime(400,t+n);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.03);g.gain.linearRampToValueAtTime(0,t+n);
+      o.connect(l).connect(g).connect(loa.destination);o.start(t);o.stop(t+n+.02);
+    });
+  }catch(e){}
+}
 function keuMeo(buon){ // máy không có giọng Việt thì mèo kêu "meo"
   try{
     loa=loa||new (window.AudioContext||window.webkitAudioContext)();loa.resume();
@@ -559,28 +573,29 @@ function keuMeo(buon){ // máy không có giọng Việt thì mèo kêu "meo"
 function veTieng(){const b=$('#tieng'),n=S.tat?'Bật tiếng':'Tắt tiếng';b.title=n;b.setAttribute('aria-label',n);
   b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h6l8-7v22l-8-7H4Z" fill="currentColor"/><path d="${S.tat?'M22 12l7 8M29 12l-7 8':'M22 11q4 5 0 10M26 7q7 9 0 18'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`}
 $('#tieng').onclick=()=>{S.tat=!S.tat;save();veTieng();
-  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Mèo im lặng rồi nha!')}else meo('vui',`${tenGoi()?'Bạn '+tenGoi():'Bạn'} ơi, mèo nói được rồi nè!`)};
+  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Mèo im nè!')}else meo('vui',`Chào ${T()} nha!`)};
 function veNutMeo(){const b=$('#nutmeo'),n=S.anMeo?'Mở chú mèo':'Tắt chú mèo';b.title=n;b.setAttribute('aria-label',n);
   b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5l6 4q5-2 10 0l6-4v13q0 10-11 10T5 18Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/>${S.anMeo?'<path d="M3 29 29 3" stroke="#fff" stroke-width="7"/><path d="M3 29 29 3" stroke="#cf1f35" stroke-width="3.5" stroke-linecap="round"/>':''}</svg>`}
 $('#nutmeo').onclick=()=>{S.anMeo=!S.anMeo;save();veNutMeo();if(S.anMeo&&'speechSynthesis' in window)speechSynthesis.cancel();
-  meo('vui',`Mèo quay lại rồi nè, ${tenGoi()?'bạn '+tenGoi():'bạn'} ơi!`)};
+  meo('vui','Mèo đây nè!')};
 let henMeo=0;
 function meo(kieu,loi){
+  if(kieu==='buon')queoQueo();
   clearTimeout(henMeo);const m=$('#meo');m.hidden=S.anMeo;if(S.anMeo)return;$('#conmeo').innerHTML=MEO(kieu);
   $('#loimeo').textContent=loi||'';$('#loimeo').hidden=!loi;m.className='';
   if(!loi)return;
   void m.offsetWidth;m.className=kieu;
   if(!S.tat&&!may){ // không nói khi máy đang nghe micro
-    if(noiDuoc())setTimeout(()=>{if(!S.tat&&!may)noi(loi)},kieu==='vui'?500:0);else keuMeo(kieu==='buon');
+    if(noiDuoc())setTimeout(()=>{if(!S.tat&&!may&&!S.anMeo)noi(loi,true)},kieu==='vui'?250:kieu==='buon'?600:0);else if(kieu!=='buon')keuMeo();
   }
   henMeo=setTimeout(()=>meo(''),7000);
 }
-$('#conmeo').onclick=()=>meo('',ngau([`${tenGoi()?'Bạn '+tenGoi():'Bạn'} cố lên nhé!`,'Meo! Mình học cùng bạn nè.','Đọc kĩ câu hỏi trước khi trả lời nhé!']));
+$('#conmeo').onclick=()=>meo('',ngau([`${T()} cố lên!`,`${T()} giỏi quá!`,`${T()} tuyệt vời!`]));
 let daHoi=false;
 function hoiTen(){
   if(S.ten.trim()||daHoi)return;daHoi=true;
   const d=$('#hoiten');$('#meohoi').innerHTML=MEO('');d.returnValue='';
-  d.querySelector('form').onsubmit=e=>{const t=$('#tenmoi').value.trim();if(e.submitter?.value==='ok'&&t){S.ten=t;save();if($('#ten'))$('#ten').value=t;meo('vui',`Chào bạn ${tenGoi()}! Mình cùng học nhé!`)}};
+  d.querySelector('form').onsubmit=e=>{const t=$('#tenmoi').value.trim();if(e.submitter?.value==='ok'&&t){S.ten=t;save();if($('#ten'))$('#ten').value=t;meo('vui',`Chào ${T()} nha!`)}};
   d.showModal();
 }
 let loa=null;
@@ -606,9 +621,9 @@ function tungHoa(so){
     if(con&&n-dau<8000&&c.isConnected)requestAnimationFrame(ve);else c.remove()})(truoc);
 }
 const mungNho=()=>{tungHoa(16);voTay(.9);meo('vui',KHEN())};
-const mungTo=loi=>{tungHoa(90);voTay(3.2);meo('vui',loi||(tenGoi()?`Bạn ${tenGoi()} được 10 điểm! ${tenGoi()} giỏi quá!`:'10 điểm! Bạn giỏi quá!'))};
-const meoDiem=d=>{const t=tenGoi()?'Bạn '+tenGoi():'Bạn';
-  if(d===10)mungTo();else if(d>=8)meo('vui',`${t} được ${vn(d)} điểm, giỏi lắm!`);else if(d>=5)meo('',`${t} được ${vn(d)} điểm. Xem lại câu sai nha!`);else meo('buon',`${t} coi kĩ lại bài nhé! Mình làm lại những câu sai nào.`)};
+const mungTo=loi=>{tungHoa(90);voTay(3.2);meo('vui',loi||`${T()} 10 điểm!`)};
+const meoDiem=d=>{
+  if(d===10)mungTo();else if(d>=8){voTay(1.6);meo('vui',`${T()} giỏi lắm!`)}else if(d>=5){voTay(.6);meo('',`${T()} cố lên!`)}else meo('buon','Làm lại nào!')};
 
 /* ===== MỘT CÂU HỎI ===== */
 function tao(q){
@@ -771,7 +786,7 @@ function luyenTap(k){
     sh.innerHTML=`<p>${c.lai?'Làm lại câu lúc nãy bạn chưa đúng':`Câu ${i+1} trong ${tong} câu`}</p><div class="bar"><i style="width:${i/hang.length*100}%"></i></div><div class="q" id="q"></div><div class="next"><button class="btn" id="tiep" disabled>Chấm câu này</button></div>`;
     const xong=()=>{c.done=true;const y=dung(c);
       if(y){if(!c.lai&&!c.thu){lanDau++;ghi(c)}mungNho()} // câu từng sai vẫn nằm trong mục Câu sai để làm lại
-      else{ghi(c);meo('buon','Mình cùng đọc phần phân tích nhé!');if(!c.lai){const m2=tao(c.q);m2.lai=true;hang.push(m2)}}
+      else{ghi(c);meo('buon',CO_VU());if(!c.lai){const m2=tao(c.q);m2.lai=true;hang.push(m2)}}
       c.ve();$('#pt')?.remove();const b=$('#tiep');b.disabled=false;b.textContent=i+1<hang.length?'Câu tiếp theo':'Xem kết quả';b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})};
     const cham=()=>{
       if(dung(c)||c.thu)return xong();
@@ -782,7 +797,7 @@ function luyenTap(k){
     gan($('#q'),c,0,()=>{if(c.q.t==='m'){$('#tiep').hidden=false;cham()}else $('#tiep').disabled=!du(c)});
     $('#tiep').onclick=()=>{if(!c.done)cham();else{i++;ve();window.scrollTo(0,0)}};
   }
-  function het(){const con=demSai(k);demTab(k);if(lanDau===tong)mungTo(`${tenGoi()?'Bạn '+tenGoi():'Bạn'} đúng hết rồi! Tuyệt vời!`);
+  function het(){const con=demSai(k);demTab(k);if(lanDau===tong)mungTo(`${T()} tuyệt vời!`);
     sh.innerHTML=`${lanDau===tong?MAT(true):''}<h2>Bạn đúng ${lanDau}/${tong} câu ngay lần đầu</h2><p>${lanDau===tong?'Giỏi lắm! Bạn thử sang phần Kiểm tra nhé.':'Bạn đã cố gắng rồi! Những câu sai bạn đã được làm lại. Luyện thêm một lượt nữa để nhớ lâu hơn.'}</p>
     <div class="next" style="margin-left:0"><button class="btn" id="nua">Luyện 10 câu nữa</button>${con?`<button class="btn alt" id="on">Làm lại ${con} câu sai</button>`:''}<a class="btn alt" href="#${k}/thi">Làm bài kiểm tra</a></div>`;
     $('#nua').onclick=()=>luyenTap(k);if(con)$('#on').onclick=()=>{location.hash=k+'/sai'};
@@ -835,7 +850,7 @@ function kiemTra(k,sai,san){
         save();demTab(k);const xg=dungTN+kq.filter(a=>tongDiem(a)>=8).length,cl=demSai(k);
         $('#kq').innerHTML=`<div class="score"><strong>${xg}/${tong}</strong>${MAT(xg*2>=tong)}<div><h2>Đã sửa đúng ${xg}/${tong} câu</h2><p>${cl?`Còn ${cl} câu cần làm lại. Đọc phần phân tích ở dưới rồi thử tiếp nhé.`:'Không còn câu sai nào nữa!'}</p></div></div>`;
         $('#lai').hidden=!cl;
-        if(xg!==diemCu){diemCu=xg;const t=tenGoi()?'Bạn '+tenGoi():'Bạn';xg===tong?mungTo(`${t} sửa đúng hết rồi! Giỏi quá!`):meo(xg?'':'buon',`${t} đọc cẩn thận lại rồi thử tiếp nhé!`)}
+        if(xg!==diemCu){diemCu=xg;if(xg===tong)mungTo(`${T()} giỏi quá!`);else{if(xg)voTay(.6);meo(xg?'':'buon',`${T()} cố lên!`)}}
         return;
       }
       S.diem[k]=Math.max(d,cu||0);save();demTab(k);
