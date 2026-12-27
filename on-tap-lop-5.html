@@ -311,6 +311,14 @@ body:has(#meo[hidden]) .nho{display:none}
   .buoc button{display:flex;gap:10px;justify-content:center;align-items:baseline}
   .bai{line-height:1.5}.bai li{padding:2px 4px}.phai{gap:6px}.tra .trai .nhac{display:none}
 }
+.sheet.san>.chuyen{margin:auto;max-width:min(1040px,94vw);padding:14px 22px;font-size:17px;line-height:1.45}
+.chuyen h2{margin:0;font-size:24px}.chuyen p{margin:0}
+.chuyen ol{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.chuyen li{padding:0 0 10px;border:3px solid #dfe3f5;border-radius:18px;overflow:hidden}.chuyen li>p{padding:5px 14px 0}
+.dau{display:flex;align-items:center;gap:14px;padding:8px 14px;color:#1f2547}.dau i{font-style:normal;font-size:42px;line-height:1.2;white-space:nowrap}
+.dau strong{display:block;font-size:30px;line-height:1.1}.dau span{font-weight:700;line-height:1.3;display:block}
+.chuyen u{text-decoration:none;font-weight:700;color:var(--cd)}.chuyen .hai{display:flex;gap:10px;margin-top:8px}.chuyen .hai .nut{margin:0;padding:10px;font-size:18px}.than-chu{text-align:center;font-weight:700}
+@media(max-width:700px){.chuyen ol{grid-template-columns:1fr}.sheet.san>.chuyen{padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -330,25 +338,25 @@ const m=(q,a,e)=>({t:'m',q,a,e}), n=(q,c,a,e)=>({t:'n',q,c,a,e}), o=(q,a,e)=>({t
 const D={
 su:{ten:'Lịch sử và Địa lí',hoc:[
  ['Địa lí',[
- ['Nêu vị trí địa lí, hình dạng phần đất liền và đơn vị hành chính của nước ta.',['Việt Nam nằm ở khu vực *Đông Nam Á*, thuộc châu Á.','Phần đất liền có hình *chữ S*, tiếp giáp với *Trung Quốc, Lào và Cam-pu-chia*.','Vùng biển nước ta gồm một phần Biển Đông, vịnh Bắc Bộ, vịnh Thái Lan, tiếp giáp với vùng biển của nhiều quốc gia.','Nước ta có *34 đơn vị hành chính* cấp tỉnh, gồm *28 tỉnh* và *6 thành phố* trực thuộc Trung ương.','Thủ đô là *Hà Nội*.']],
- ['Nêu đặc điểm chính của địa hình nước ta.',['*Đồi núi chiếm 3/4* diện tích phần đất liền, chủ yếu là đồi núi thấp.','*Đồng bằng chiếm 1/4* diện tích, địa hình thấp và tương đối bằng phẳng.']],
- ['Nêu đặc điểm chung của khí hậu nước ta và sự khác biệt giữa hai miền Bắc, Nam.',['Khí hậu *nhiệt đới ẩm gió mùa*: nhiệt độ nhìn chung cao, độ ẩm lớn, mưa nhiều.','*Miền Bắc*: mùa hạ nóng, mưa nhiều; mùa đông lạnh, ít mưa.','*Miền Nam*: nóng quanh năm, có hai mùa rõ rệt là mùa mưa và mùa khô.']],
- ['Khí hậu nhiệt đới ẩm gió mùa mang lại những thuận lợi và khó khăn gì?',['*Thuận lợi*: nguồn nhiệt, ẩm dồi dào nên cây trồng phát triển quanh năm và cho năng suất cao.','*Khó khăn*: gây ra nhiều thiên tai như bão, lũ lụt, sạt lở đất, hạn hán.']],
- ['Trình bày đặc điểm của các loại đất ở nước ta.',['Có hai nhóm đất chính: *đất phe-ra-lit* và *đất phù sa*.','*Đất phe-ra-lit* ở vùng đồi núi, chua và nghèo mùn.','*Đất phù sa* chủ yếu ở vùng đồng bằng, nhìn chung tơi xốp, màu mỡ.']],
- ['Nêu đặc điểm dân số và các dân tộc ở Việt Nam.',['Việt Nam là nước đông dân. Năm 2024, dân số hơn *101,3 triệu người*, đứng *thứ ba* khu vực Đông Nam Á.','Có *54 dân tộc* cùng sinh sống, trong đó dân tộc *Kinh* có số dân đông nhất.']],
- ['Vì sao dân cư tập trung đông đúc ở vùng đồng bằng, ven biển nhưng thưa thớt ở vùng đồi núi?',['*Đồng bằng, ven biển*: địa hình bằng phẳng, đất đai màu mỡ, thuận lợi cho sản xuất và sinh sống.','*Vùng đồi núi*: địa hình hiểm trở, đi lại khó khăn, điều kiện sinh sống và sản xuất có nhiều hạn chế.']],
- ['Học sinh cần làm gì để bảo vệ môi trường biển, đảo và góp phần xây dựng tình đoàn kết giữa các dân tộc?',['*Bảo vệ biển, đảo*: không xả rác, nhất là rác thải nhựa, xuống biển; tham gia nhặt rác, giữ vệ sinh và tuyên truyền bảo vệ môi trường.','*Đoàn kết dân tộc*: tôn trọng sự khác biệt về tiếng nói, trang phục và phong tục; đoàn kết, giúp đỡ bạn bè thuộc các dân tộc khác nhau.']]]],
+ ['Nêu vị trí địa lí, hình dạng phần đất liền và đơn vị hành chính của nước ta.',['Việt Nam nằm ở khu vực *Đông Nam Á*, thuộc Châu Á.','Phần đất liền có hình *chữ S*, tiếp giáp với *Trung Quốc, Lào và Cam-pu-chia*.','Vùng biển nước ta bao gồm *một phần Biển Đông, Vịnh Bắc Bộ, Vịnh Thái Lan*, tiếp giáp với vùng biển của nhiều quốc gia.','Nước ta hiện có *34 đơn vị hành chính* cấp tỉnh, gồm *28 tỉnh* và *6 thành phố* trực thuộc Trung ương.','Thủ đô là *Hà Nội*.']],
+ ['Nêu đặc điểm chính của địa hình nước ta?',['Phần đất liền nước ta, *đồi núi chiếm 3/4* diện tích lãnh thổ, chủ yếu là đồi núi thấp.','*Đồng bằng chiếm 1/4* diện tích lãnh thổ, địa hình thấp và tương đối bằng phẳng.']],
+ ['Nêu đặc điểm chung của khí hậu nước ta và sự khác biệt giữa hai miền Bắc, Nam.',['Nước ta có khí hậu *nhiệt đới ẩm gió mùa*, nhiệt độ nhìn chung cao, độ ẩm lớn và *mưa nhiều*.','Khí hậu giữa miền Bắc và miền Nam khác nhau: Miền Bắc có hai mùa chính: *mùa hạ nóng, mưa nhiều* và *mùa đông lạnh, ít mưa*.','Miền Nam *nóng quanh năm*, có hai mùa rõ rệt: *mùa mưa* và *mùa khô*.']],
+ ['Khí hậu nhiệt đới ẩm gió mùa mang lại những thuận lợi và khó khăn gì?',['*Thuận lợi*: Việt Nam có *nguồn nhiệt, ẩm dồi dào* nên *cây trồng phát triển quanh năm* và cho *năng suất cao*.','*Khó khăn*: Khí hậu cũng gây ra nhiều thiên tai như *bão, lũ lụt, sạt lở đất, hạn hán*.']],
+ ['Trình bày đặc điểm của các loại đất ở nước ta?',['Việt Nam có hai nhóm đất chính là nhóm đất *phe-ra-lit* và nhóm đất *phù sa*.','Nhóm đất *phe-ra-lit* phân bố ở *vùng đồi núi* với đặc điểm *chua và nghèo mùn*.','Nhóm đất *phù sa* phân bố chủ yếu ở *vùng đồng bằng*, nhìn chung *tơi xốp, màu mỡ*.']],
+ ['Nêu đặc điểm dân số, các dân tộc và sự phân bố dân cư ở Việt Nam.',['Việt Nam là nước *đông dân* trên thế giới. Năm 2024 dân số nước ta hơn *101,3 triệu người* (đứng *thứ ba* khu vực Đông Nam Á).','Việt Nam có *54 dân tộc* cùng sinh sống, trong đó dân tộc *Kinh* có số dân đông nhất.']],
+ ['Em hãy giải thích vì sao dân cư thường tập trung đông đúc ở vùng đồng bằng, ven biển nhưng thưa thớt ở vùng đồi núi.',['Đồng bằng, ven biển có *địa hình bằng phẳng, đất đai màu mỡ*, *thuận lợi cho sản xuất và sinh sống*.','Vùng đồi núi *địa hình hiểm trở, đi lại khó khăn*, điều kiện sinh sống và sản xuất có *nhiều hạn chế* nên dân cư thưa thớt.']],
+ ['Học sinh cần làm gì để bảo vệ môi trường biển, đảo và góp phần xây dựng tình đoàn kết giữa các dân tộc?',['Để bảo vệ môi trường biển, đảo, học sinh *không xả rác*, nhất là rác thải nhựa, xuống biển; *tham gia nhặt rác, giữ vệ sinh* và *tuyên truyền bảo vệ môi trường*.','Để góp phần xây dựng tình đoàn kết dân tộc, học sinh cần *tôn trọng sự khác biệt* về *tiếng nói, trang phục và phong tục*; *đoàn kết, giúp đỡ bạn bè* thuộc các dân tộc khác nhau.']]]],
  ['Lịch sử',[
- ['Trình bày sự ra đời của nhà nước Văn Lang.',['Ra đời khoảng *thế kỉ VII trước Công nguyên*, ở lưu vực các dòng sông thuộc Bắc Bộ và Bắc Trung Bộ ngày nay.','Đứng đầu là *Hùng Vương*.','Kinh đô đặt ở *Phong Châu* (tỉnh Phú Thọ).','Truyền thuyết: *Con Rồng cháu Tiên*.']],
- ['Trình bày sự ra đời của nhà nước Âu Lạc.',['Năm *208 trước Công nguyên*, sau khi lãnh đạo nhân dân kháng chiến chống quân Tần thắng lợi, *Thục Phán* lên làm vua, xưng là *An Dương Vương*, lập ra nhà nước Âu Lạc.','Kinh đô được dời xuống *Cổ Loa* (nay thuộc xã Đông Anh, thành phố Hà Nội).','Truyền thuyết: *Sự tích nỏ thần*.']],
- ['Nêu sự thành lập của Vương quốc Phù Nam.',['Ra đời vào khoảng *thế kỉ I*.','Cư dân Phù Nam sống chủ yếu ở khu vực *Nam Bộ* Việt Nam hiện nay.','Được biết đến qua truyền thuyết *Hỗn Điền - Liễu Diệp* cùng một số bằng chứng khảo cổ học.']],
- ['Trình bày ý nghĩa chiến thắng Bạch Đằng năm 938.',['Chiến thắng của *Ngô Quyền* đã *kết thúc thời kì Bắc thuộc*, mở ra thời kì *độc lập, tự chủ lâu dài* của dân tộc.']],
- ['Trình bày những nét tiêu biểu về Triều Lý.',['Năm *1009*, *Lý Công Uẩn* lên làm vua (vua Lý Thái Tổ), lập ra Triều Lý.','Năm *1010*, vua dời đô từ *Hoa Lư* (tỉnh Ninh Bình) ra thành *Đại La* (Hà Nội) và đổi tên là *Thăng Long*.','Trải qua hơn 200 năm, Triều Lý đạt nhiều thành tựu trong xây dựng và bảo vệ đất nước.','*Phật giáo* phát triển thịnh đạt.','Nhân vật tiêu biểu: *Nguyên phi Ỷ Lan, Lý Thường Kiệt*.']],
- ['Trình bày những nét tiêu biểu về Triều Trần.',['Được thành lập năm *1226*.','Thực hiện chính sách *“ngụ binh ư nông”*.','Giáo dục khoa cử được chú trọng.','Lãnh đạo nhân dân Đại Việt *ba lần* kháng chiến chống quân *Mông - Nguyên*.']],
- ['Trình bày ý nghĩa của chiến thắng Bạch Đằng năm 1288.',['*Kết thúc hoàn toàn* cuộc kháng chiến chống quân xâm lược Mông - Nguyên của quân dân Đại Việt.','Chứng tỏ tài năng quân sự xuất sắc của *Trần Quốc Tuấn*.']],
- ['Trình bày nét chính về khởi nghĩa Lam Sơn.',['Năm *1418*, khởi nghĩa do *Lê Lợi* lãnh đạo nổ ra tại vùng rừng núi *Lam Sơn* (tỉnh Thanh Hóa).','Trải qua *10 năm* (1418 - 1427) chiến đấu gian khổ, khởi nghĩa giành thắng lợi hoàn toàn.','Nhân vật tiêu biểu: *Nguyễn Trãi, Lê Lai, Trần Nguyên Hãn, Nguyễn Chích*.']],
- ['Nêu những nét chính về Triều Hậu Lê.',['Năm *1428*, *Lê Lợi* lên ngôi vua, lập ra Triều Hậu Lê, đóng đô ở *Đông Kinh* (Thăng Long).','Bộ máy nhà nước được tổ chức quy củ, chặt chẽ.','Coi trọng, khuyến khích phát triển nông nghiệp. Đời sống nhân dân ổn định.','Thịnh đạt nhất dưới thời vua *Lê Thánh Tông* (1460 - 1497).','Tác gia tiêu biểu: *Nguyễn Trãi, Ngô Sỹ Liên, Lương Thế Vinh*.']],
- ['Nêu những nét chính về Triều Nguyễn.',['Năm *1802*, *Nguyễn Ánh* lên ngôi vua, lấy niên hiệu *Gia Long*, lập ra Triều Nguyễn, đóng đô ở *Phú Xuân (Huế)*.','Vua Gia Long ban hành bộ *Hoàng Việt luật lệ*.','Vua *Minh Mạng* cải cách hành chính, chia cả nước thành *30 tỉnh và 1 phủ*.','Triều Nguyễn tổ chức khai hoang, mở rộng đất canh tác và tiếp tục thực thi chủ quyền đối với quần đảo *Hoàng Sa, Trường Sa*.']]]]
+ ['Trình bày sự ra đời của nhà nước Văn Lang.',['Khoảng *thế kỉ VII (trước Công nguyên)* ở lưu vực các dòng sông thuộc *Bắc Bộ và Bắc Trung Bộ* Việt Nam ngày nay, nhà nước Văn Lang đã ra đời.','Đứng đầu là *Hùng Vương*.','Kinh đô đặt ở *Phong Châu* (tỉnh Phú Thọ).','Truyền thuyết: *Con Rồng cháu Tiên*.']],
+ ['Trình bày sự ra đời của nhà nước Âu Lạc.',['Năm *208 (trước Công nguyên)*, sau khi lãnh đạo nhân dân kháng chiến chống quân Tần thắng lợi, *Thục Phán* lên làm vua, xưng là *An Dương Vương*, lập ra nhà nước Âu Lạc.','Kinh đô được dời xuống *Cổ Loa* (nay thuộc xã Đông Anh, thành phố Hà Nội).','Truyền thuyết: *Sự tích nỏ thần*.']],
+ ['Nêu sự thành lập của Vương quốc Phù Nam.',['Vương quốc Phù Nam ra đời vào khoảng *thế kỉ I*.','Địa bàn cư trú của cư dân Phù Nam chủ yếu ở khu vực *Nam Bộ* Việt Nam hiện nay.','Truyền thuyết: *Hỗn Điền - Liễu Diệp* cùng một số *bằng chứng khảo cổ học*.']],
+ ['Trình bày ý nghĩa chiến thắng Bạch Đằng năm 938.',['Chiến thắng Bạch Đằng của *Ngô Quyền* năm 938 đã *kết thúc thời kì Bắc thuộc*, mở ra thời kì *độc lập, tự chủ lâu dài* của dân tộc.']],
+ ['Trình bày những nét tiêu biểu về Triều Lý.',['Năm *1009*, *Lý Công Uẩn* lên làm vua (tức vua Lý Thái Tổ), lập ra triều Lý.','Năm *1010*, vua Lý Thái Tổ dời đô từ *Hoa Lư* (tỉnh Ninh Bình) ra thành *Đại La* (thành phố Hà Nội) và đổi tên là *Thăng Long*.','Trải qua hơn 200 năm, triều Lý đã đạt được *nhiều thành tựu* trong công cuộc xây dựng và bảo vệ đất nước.','*Phật giáo* phát triển thịnh đạt.','Nhân vật tiêu biểu: *Nguyên Phi Ỷ Lan, Lý Thường Kiệt*.']],
+ ['Trình bày những nét tiêu biểu về Triều Trần.',['Năm *1226*, triều Trần được thành lập.','Thực hiện chính sách *“ngụ binh ư nông”*.','Giáo dục khoa cử được chú trọng.','Nhà Trần đã lãnh đạo nhân dân Đại Việt *ba lần* kháng chiến chống quân *Mông - Nguyên*.']],
+ ['Trình bày ý nghĩa của chiến thắng Bạch Đằng năm 1288.',['Chiến thắng Bạch Đằng năm 1288 đã *kết thúc hoàn toàn* cuộc kháng chiến chống quân xâm lược Mông - Nguyên của quân dân Đại Việt.','Sự kiện này cũng chứng tỏ tài năng quân sự xuất sắc của *Trần Quốc Tuấn*.']],
+ ['Trình bày nét chính về Khởi nghĩa Lam Sơn.',['Năm *1418*, khởi nghĩa Lam Sơn do *Lê Lợi* lãnh đạo nổ ra tại vùng rừng núi *Lam Sơn* (tỉnh Thanh Hóa).','Trải qua *10 năm* (1418 - 1427) chiến đấu gian khổ với nhiều trận đánh ác liệt, cuộc khởi nghĩa Lam Sơn đã giành được *thắng lợi hoàn toàn*.','Các nhân vật tiêu biểu: *Nguyễn Trãi, Lê Lai, Trần Nguyên Hãn, Nguyễn Chích*.']],
+ ['Nêu những nét chính về Triều Hậu Lê.',['Năm *1428*, *Lê Lợi* lên ngôi vua, lập ra triều Hậu Lê, đóng đô ở *Đông Kinh* (Thăng Long).','Bộ máy nhà nước được tổ chức quy củ, chặt chẽ.','Coi trọng, khuyến khích phát triển nông nghiệp. Đời sống nhân dân ổn định.','Đất nước thịnh đạt nhất dưới thời trị vì của vua *Lê Thánh Tông* (1460 - 1497).','Các tác gia tiêu biểu: *Nguyễn Trãi, Ngô Sỹ Liên, Lương Thế Vinh*...']],
+ ['Nêu những nét chính về triều Nguyễn.',['Năm *1802*, *Nguyễn Ánh* lên ngôi vua, lấy niên hiệu *Gia Long*, lập ra Triều Nguyễn, đóng đô ở *Phú Xuân (Huế)*.','Vua Gia Long ban hành bộ *Hoàng Việt luật lệ*.','Vua *Minh Mạng* cải cách hành chính, chia cả nước thành *30 tỉnh và 1 phủ*.','Triều Nguyễn tổ chức khai hoang, mở rộng đất canh tác và tiếp tục thực thi chủ quyền đối với quần đảo *Hoàng Sa, Trường Sa*.']]]]
  ],moc:[['Thế kỉ VII TCN','Nhà nước Văn Lang ra đời'],['208 TCN','An Dương Vương lập nước Âu Lạc'],['Thế kỉ I','Vương quốc Phù Nam ra đời'],['938','Ngô Quyền thắng trận Bạch Đằng'],['1009','Lý Công Uẩn lập Triều Lý'],['1010','Dời đô ra Thăng Long'],['1226','Triều Trần thành lập'],['1288','Chiến thắng Bạch Đằng chống quân Mông - Nguyên'],['1418 - 1427','Khởi nghĩa Lam Sơn'],['1428','Lê Lợi lập Triều Hậu Lê'],['1802','Nguyễn Ánh lập Triều Nguyễn']],
  hoi:[
  m('Việt Nam nằm ở khu vực nào của châu Á?',['Đông Nam Á','Đông Bắc Á','Nam Á','Tây Á'],'Việt Nam thuộc khu vực Đông Nam Á, châu Á.'),
@@ -383,23 +391,23 @@ su:{ten:'Lịch sử và Địa lí',hoc:[
  ]},
 khoa:{ten:'Khoa học',hoc:[
  ['Đất và môi trường',[
- ['Thành phần chủ yếu của đất gồm những gì?',['*Nước, không khí, chất khoáng và chất hữu cơ*.']],
- ['Việc làm nào gây ô nhiễm đất?',['Bón phân hóa học, phun thuốc trừ sâu, đổ chất thải ra sông.']],
- ['Để bảo vệ môi trường đất ta cần phải làm gì?',['Sử dụng *hợp lí* phân bón hóa học; tăng cường phân bón hữu cơ.','*Trồng rừng* và khai thác rừng hợp lí.','Làm *ruộng bậc thang*.','Trồng nhiều cây xanh quanh nơi em ở.','Bỏ rác đúng nơi quy định, tái chế rác thải nhựa và hạn chế dùng túi ni lông.']]]],
+ ['Thành phần chủ yếu của đất gồm những gì?',['Thành phần chủ yếu của đất gồm: *Nước, không khí, chất khoáng và chất hữu cơ*.']],
+ ['Việc làm nào sau đây gây ô nhiễm đất?',['Việc làm gây ô nhiễm đất: *Bón phân hóa học; Phun thuốc trừ sâu; Đổ chất thải ra sông*...']],
+ ['Theo em, để bảo vệ môi trường đất ta cần phải làm gì?',['Sử dụng *hợp lí* phân bón hóa học.','Tăng cường sử dụng *phân bón hữu cơ, trồng rừng* và *khai thác rừng hợp lí*.','Làm *ruộng bậc thang*.','*Trồng nhiều cây xanh* quanh nơi em ở.','*Bỏ rác đúng nơi* quy định, *tái chế rác thải nhựa* và *hạn chế sử dụng túi ni lông*...']]]],
  ['Điện và năng lượng',[
- ['Để an toàn khi sử dụng điện, em cần làm gì?',['*Không chơi hoặc đến gần* đường dây dẫn điện, trạm biến áp.','Tuân thủ các *biển báo* an toàn điện.','*Tuyệt đối không chạm tay* vào chỗ hở của đường dây điện, lỗ ở ổ cắm điện.']],
- ['Nêu một số quy tắc cơ bản về an toàn điện.',['Không chạm vào dây điện bị hở.','Không lắp đặt thiết bị điện ở nơi *ẩm ướt*.','Không đến gần khu vực có cột điện cao thế.','*Báo ngay với người lớn* khi có sự cố về điện.']],
- ['Kể tên những loại năng lượng ở địa phương em và cách tiết kiệm năng lượng.',['Kể tên: *điện, gas, chất đốt, mặt trời, gió*.','Tận dụng ánh sáng và gió tự nhiên.','Sử dụng thiết bị điện tiết kiệm năng lượng.','Hạn chế dùng điện khi không cần thiết, *tắt khi không sử dụng*.']],
- ['Kể tên nguồn năng lượng dùng hằng ngày và nêu một hoạt động tương ứng.',['*Mặt trời*: phơi khô quần áo.','*Lương thực, thực phẩm*: cầu thủ đá bóng.','*Nhiên liệu*: tàu hỏa đang chạy.','*Điện*: đèn điện đang sáng.','*Gió*: chạy thuyền buồm.','*Nước chảy*: làm quay tua-bin của nhà máy phát điện, quay bánh xe nước.']],
- ['Dung dịch là gì?',['Dung dịch là hỗn hợp được tạo thành khi chất *hòa tan hoàn toàn* trong chất lỏng.','Ví dụ: *nước muối* (muối tan trong nước), *nước đường* (đường tan trong nước).']]]],
+ ['Để an toàn khi sử dụng điện các em cần thực hiện các việc làm như thế nào?',['*Không chơi hoặc đến gần* đường dây dẫn điện, trạm biến áp.','Tuân thủ theo các *biển báo* an toàn điện.','*Tuyệt đối không chạm tay* vào chỗ hở của đường dây điện, lỗ ở ổ cắm điện...']],
+ ['Nêu một số quy tắc cơ bản về an toàn điện?',['Không chạm vào dây điện bị hở.','Không lắp đặt thiết bị điện nơi *ẩm ướt*.','Không đến gần các khu vực có *cột điện cao thế*.','Phải *báo ngay với người lớn* biết khi có sự cố về điện...']],
+ ['Hãy kể tên những loại năng lượng được sử dụng ở địa phương em và cho biết để tiết kiệm năng lượng chúng ta cần làm gì?',['Kể tên: *điện, gas, chất đốt, mặt trời, gió*...','Việc cần làm để sử dụng tiết kiệm: *Tận dụng ánh sáng và gió tự nhiên*.','Sử dụng *thiết bị điện tiết kiệm năng lượng*.','Hạn chế sử dụng điện không cần thiết, *tắt khi không sử dụng*...']],
+ ['Em hãy kể tên nguồn năng lượng được sử dụng trong các hoạt động hằng ngày và nêu một hoạt động tương ứng với mỗi nguồn năng lượng đó.',['*Năng lượng từ mặt trời*: Phơi khô quần áo.','*Năng lượng từ lương thực, thực phẩm*: Cầu thủ đá bóng.','*Năng lượng từ nhiên liệu*: Tàu hỏa đang chạy.','*Năng lượng từ điện*: Đèn điện đang sáng.','*Năng lượng gió*: chạy thuyền buồm.','*Năng lượng nước chảy*: làm quay tua-bin của nhà máy phát điện, quay bánh xe nước.']],
+ ['Dung dịch là gì?',['Dung dịch là hỗn hợp được tạo thành khi chất *hòa tan hoàn toàn* trong chất lỏng.','Ví dụ: *Nước muối*: Muối tan trong nước. *Nước đường*: Đường tan trong nước.']]]],
  ['Thực vật và động vật',[
- ['Nêu các bộ phận chính của hạt và các giai đoạn phát triển của cây mọc lên từ hạt.',['Hạt gồm: *vỏ hạt, chất dinh dưỡng dự trữ và phôi* (mầm cây).','Các giai đoạn: *nảy mầm, cây con, cây trưởng thành*.']],
- ['Kể tên các loài hoa thụ phấn nhờ gió và nhờ côn trùng.',['*Nhờ gió*: hoa cỏ, hoa lúa, hoa ngô.','*Nhờ côn trùng*: hoa mận, hoa bầu, hoa bí.']],
- ['Nêu đặc điểm của hoa thụ phấn nhờ côn trùng.',['*Cánh hoa to, màu sắc sặc sỡ*.','Có *mùi hương, mật hoa* thu hút côn trùng.','Có *chất dính* để dễ bám vào côn trùng khi chúng đến hút mật.']],
- ['Kể tên các con vật đẻ trứng, đẻ con.',['*Đẻ trứng*: thằn lằn, muỗi, rùa, gà.','*Đẻ con*: chuột, mèo, khỉ.']],
- ['Trình bày vòng đời của bướm theo đúng thứ tự.',['*Bướm → Trứng → Ấu trùng (sâu bướm) → Nhộng*, rồi nhộng lại nở thành bướm.']],
- ['Trình bày vòng đời của muỗi theo đúng thứ tự.',['*Muỗi trưởng thành → Trứng → Ấu trùng → Nhộng*, rồi nhộng lại nở thành muỗi.']],
- ['Trình bày quá trình sinh sản và phát triển của động vật đẻ con.',['Tinh trùng kết hợp với trứng qua quá trình *thụ tinh* tạo thành *hợp tử*.','Hợp tử phát triển thành *phôi*, phôi phát triển thành *thai* trong cơ quan sinh dục con cái.','Sau một thời gian, *con non* được sinh ra.']]]]
+ ['Em hãy nêu các bộ phận chính của hạt và các giai đoạn phát triển của cây mọc lên từ hạt.',['Hạt gồm: *vỏ hạt, chất dinh dưỡng dự trữ và phôi* (mầm cây).','Các giai đoạn phát triển của cây: *nảy mầm, cây con và cây trưởng thành*.']],
+ ['Em hãy kể tên các loài hoa thụ phấn nhờ gió và các loài hoa thụ phấn nhờ côn trùng.',['*Hoa thụ phấn nhờ gió*: Hoa cỏ, hoa lúa, hoa ngô...','*Hoa thụ phấn nhờ côn trùng*: Hoa mận, hoa bầu, hoa bí...']],
+ ['Em hãy nêu đặc điểm của hoa thụ phấn nhờ côn trùng.',['Các hoa thụ phấn nhờ côn trùng có *cánh hoa to, màu sắc sặc sỡ*.','Có *mùi hương, mật hoa* thu hút côn trùng.','Có *chất dính* để dễ bám vào côn trùng khi chúng đến hút mật...']],
+ ['Kể tên các con vật đẻ trứng, đẻ con.',['*Các con vật đẻ trứng*: thằn lằn, muỗi, rùa, gà...','*Các con vật đẻ con*: chuột, mèo, khỉ...']],
+ ['Em hãy trình bày vòng đời phát triển của bướm theo đúng thứ tự.',['*Bướm → Trứng → Ấu trùng (sâu bướm) → Nhộng*, rồi nhộng lại nở thành bướm.']],
+ ['Em hãy trình bày vòng đời phát triển của muỗi theo đúng thứ tự.',['*Muỗi trưởng thành → Trứng → Ấu trùng → Nhộng*, rồi nhộng lại nở thành muỗi.']],
+ ['Em hãy trình bày quá trình sinh sản và phát triển của động vật đẻ con.',['Tinh trùng kết hợp với trứng qua quá trình *thụ tinh* tạo thành *hợp tử*.','Hợp tử phát triển thành *phôi*, phôi phát triển thành *thai* trong cơ quan sinh dục con cái.','Sau một thời gian, *con non* được sinh ra.']]]]
  ],hoi:[
  n('Thành phần chủ yếu của đất gồm những gì?',4,['Nước','Không khí','Chất khoáng','Chất hữu cơ','Nhựa'],'Đất gồm nước, không khí, chất khoáng và chất hữu cơ.'),
  m('Việc làm nào gây ô nhiễm đất?',['Phun thuốc trừ sâu','Trồng cây xanh','Bón phân hữu cơ','Tái chế rác thải nhựa'],'Thuốc trừ sâu, phân bón hóa học và chất thải làm ô nhiễm đất.'),
@@ -425,32 +433,32 @@ khoa:{ten:'Khoa học',hoc:[
  ]},
 cong:{ten:'Công nghệ',hoc:[
  ['Kiến thức trọng tâm',[
- ['Bài 1. Sản phẩm công nghệ có tác động tích cực nào?',['Mang lại *sự tiện nghi*, đáp ứng các nhu cầu đa dạng của con người.','Giúp nâng cao *năng suất lao động*.','Cải thiện *chất lượng cuộc sống* và *kết nối* con người.']],
- ['Bài 1. Mặt trái khi sử dụng sản phẩm công nghệ không đúng cách là gì?',['Gây *lệ thuộc* vào công nghệ.','Làm giảm khả năng *tư duy và sáng tạo*.','Hạn chế *giao tiếp trực tiếp*.','Ảnh hưởng xấu đến *sức khỏe* (mắt, cột sống, giấc ngủ).','Nguy cơ mất an toàn *thông tin cá nhân*.','Gây *ô nhiễm môi trường* (rác thải điện tử).']],
- ['Bài 2. Kể tên một số sáng chế tiêu biểu và nhà sáng chế.',['Động cơ hơi nước, năm *1784*: *Giêm Oát* (James Watt).','Điện thoại, năm *1876*: *A-lếch-xan-đơ Gra-ham Beo* (Alexander Graham Bell).','Bóng đèn sợi đốt, năm *1879*: *Tô-mát Ê-đi-xơn* (Thomas Edison).','Chiếc ô tô đầu tiên, năm *1886*: *Các Ben* (Karl Benz).']],
- ['Bài 2. Sáng chế có vai trò gì?',['*Tạo ra sản phẩm mới, cải tiến sản phẩm hiện có* và *thúc đẩy* sự phát triển của công nghệ.']],
+ ['Bài 1. Vai trò của công nghệ: Sản phẩm công nghệ có tác động tích cực nào?',['Mang lại *sự tiện nghi*, đáp ứng các nhu cầu đa dạng của con người.','Giúp nâng cao *năng suất lao động*.','Cải thiện *chất lượng cuộc sống* và *kết nối* con người.']],
+ ['Bài 1. Vai trò của công nghệ: Mặt trái khi sử dụng sản phẩm công nghệ không đúng cách và hợp lí là gì?',['Gây *lệ thuộc* vào công nghệ.','Làm giảm khả năng *tư duy và sáng tạo*.','Hạn chế *giao tiếp trực tiếp*.','Ảnh hưởng xấu đến *sức khỏe* (mắt, cột sống, giấc ngủ).','Nguy cơ mất an toàn *thông tin cá nhân*.','Gây *ô nhiễm môi trường* (rác thải điện tử).']],
+ ['Bài 2. Nhà sáng chế: Nêu một số sáng chế tiêu biểu và nhà sáng chế.',['Động cơ hơi nước (cấp bằng sáng chế năm *1784*): *Giêm Oát* (James Watt).','Điện thoại (cấp bằng sáng chế năm *1876*): *A-lếch-xan-đơ Gra-ham Beo* (Alexander Graham Bell).','Bóng đèn sợi đốt (cấp bằng sáng chế năm *1879*): *Tô-mát Ê-đi-xơn* (Thomas Edison).','Chiếc ô tô đầu tiên (cấp bằng sáng chế năm *1886*): *Các Ben* (Karl Benz).']],
+ ['Bài 2. Nhà sáng chế: Sáng chế có vai trò gì?',['*Tạo ra sản phẩm mới, cải tiến sản phẩm hiện có* và *thúc đẩy* sự phát triển của công nghệ.']],
  ['Bài 3. Nêu thứ tự 4 công việc chính của thiết kế sản phẩm.',['Bước 1: *Hình thành ý tưởng* về sản phẩm.','Bước 2: *Vẽ phác thảo* sản phẩm và lựa chọn vật liệu, dụng cụ.','Bước 3: *Làm sản phẩm mẫu*.','Bước 4: *Đánh giá và hoàn thiện* sản phẩm.']],
- ['Bài 4. Nêu các bước làm sản phẩm mẫu đồng hồ đồ chơi đeo tay.',['Bước 1: Làm *mặt số*.','Bước 2: Làm *quai đeo và núm vặn*.','Bước 3: Làm *kim đồng hồ*.','Bước 4: *Lắp ráp và hoàn thiện* đồng hồ.']],
- ['Bài 5. Sử dụng điện thoại thế nào cho an toàn và lịch sự?',['*Không dùng khi đang sạc pin* và khi pin yếu (tránh cháy nổ, hại pin).','Luôn *chào hỏi, xưng danh, nêu mục đích* cuộc gọi với thái độ lịch sự.','Tuyệt đối *không gọi trêu đùa* các số khẩn cấp 111, 112, 113, 114, 115.']]]],
+ ['Bài 4. Nêu các bước trong quá trình làm sản phẩm mẫu đồng hồ đồ chơi đeo tay.',['Bước 1: Làm *mặt số*.','Bước 2: Làm *quai đeo và núm vặn*.','Bước 3: Làm *kim đồng hồ*.','Bước 4: *Lắp ráp và hoàn thiện* đồng hồ.']],
+ ['Bài 5. Sử dụng điện thoại an toàn và lịch sự như thế nào?',['Không sử dụng điện thoại *khi đang sạc pin* và *khi pin yếu* (tránh cháy nổ, hại pin).','Luôn *chào hỏi, xưng danh, nêu mục đích* cuộc gọi với thái độ *lịch sự*.','Tuyệt đối không tự ý gọi vào các số điện thoại *khẩn cấp* (111, 112, 113, 114, 115) để *trêu đùa*.']]]],
  ['Câu tự luận',[
- ['Câu 6. Nêu bốn đức tính cần có để trở thành một nhà sáng chế.',['Chọn bốn trong các ý: *ham tìm tòi học hỏi, tò mò khoa học, chịu khó quan sát, kiên trì, nhẫn nại, sáng tạo*, không ngại khó khăn hay thất bại.']],
- ['Câu 7. Nêu ba tiêu chí đánh giá sản phẩm đồng hồ đồ chơi sau khi hoàn thiện.',['*Đúng hình dạng*.','*Chắc chắn*.','*Thẩm mĩ*.']],
- ['Câu 8. Nêu hai mặt trái nếu sử dụng sản phẩm công nghệ không đúng cách và hợp lí.',['Chọn hai trong các ý: *lệ thuộc vào công nghệ; giảm tư duy và sáng tạo; hạn chế giao tiếp trực tiếp; ảnh hưởng sức khỏe; mất an toàn thông tin; gây ô nhiễm môi trường*.']],
- ['Câu 9. Khi ở nhà một mình mà có người lạ gọi đến hỏi thông tin gia đình, em xử lí như thế nào?',['Giữ *bình tĩnh, lễ phép từ chối*.','*Tuyệt đối không cung cấp* thông tin cá nhân, địa chỉ hay việc đang ở nhà một mình.','*Kết thúc cuộc gọi* và *báo ngay* cho bố mẹ hoặc người thân biết.']]]]
+ ['Câu 6. Em hãy nêu bốn đức tính cần có để trở thành một nhà sáng chế.',['Chọn bốn trong các ý: *ham tìm tòi học hỏi, tò mò khoa học, chịu khó quan sát, kiên trì, nhẫn nại, sáng tạo*, không ngại khó khăn hay thất bại.']],
+ ['Câu 7. Em hãy nêu ba tiêu chí đánh giá sản phẩm đồng hồ đồ chơi sau khi thiết kế hoàn thiện.',['*Đúng hình dạng*.','*Chắc chắn*.','*Thẩm mĩ*.']],
+ ['Câu 8. Em hãy nêu hai mặt trái có thể xảy ra nếu con người sử dụng sản phẩm công nghệ không đúng cách và hợp lí.',['Chọn hai trong các ý: *lệ thuộc vào công nghệ; giảm tư duy và sáng tạo; hạn chế giao tiếp trực tiếp; ảnh hưởng sức khỏe; mất an toàn thông tin; gây ô nhiễm môi trường*.']],
+ ['Câu 9. Khi ở nhà một mình mà có cuộc gọi đến từ người lạ hỏi thông tin gia đình, em sẽ xử lí như thế nào?',['Giữ *bình tĩnh, lễ phép từ chối*.','*Tuyệt đối không cung cấp* thông tin cá nhân, địa chỉ hay việc ở nhà một mình cho người lạ.','*Kết thúc cuộc gọi* và *báo ngay* cho bố mẹ hoặc người thân biết.']]]]
  ],hoi:[
- m('Ai được cấp bằng sáng chế động cơ hơi nước năm 1784?',['Giêm Oát','Các Ben','Tô-mát Ê-đi-xơn','A-lếch-xan-đơ Gra-ham Beo'],'Giêm Oát (James Watt), động cơ hơi nước, năm 1784.'),
- m('Tô-mát Ê-đi-xơn được cấp bằng sáng chế bóng đèn sợi đốt vào năm nào?',['Năm 1879','Năm 1784','Năm 1876','Năm 1886'],'Bóng đèn sợi đốt được cấp bằng sáng chế năm 1879.'),
- m('Chiếc ô tô đầu tiên được cấp bằng sáng chế năm 1886 là của ai?',['Các Ben','Giêm Oát','Tô-mát Ê-đi-xơn','A-lếch-xan-đơ Gra-ham Beo'],'Các Ben (Karl Benz), ô tô, năm 1886.'),
+ m('Ai là nhà sáng chế đã được cấp bằng sáng chế động cơ hơi nước năm 1784?',['Giêm Oát','Các Ben','Tô-mát Ê-đi-xơn','A-lếch-xan-đơ Gra-ham Beo'],'Giêm Oát (James Watt), động cơ hơi nước, năm 1784.'),
+ m('Nhà sáng chế Tô-mát Ê-đi-xơn được cấp bằng sáng chế bóng đèn sợi đốt vào năm nào?',['Năm 1879','Năm 1784','Năm 1876','Năm 1886'],'Bóng đèn sợi đốt được cấp bằng sáng chế năm 1879.'),
+ m('Chiếc ô tô đầu tiên được cấp bằng sáng chế năm 1886 là sáng chế của ai?',['Các Ben','Giêm Oát','Tô-mát Ê-đi-xơn','A-lếch-xan-đơ Gra-ham Beo'],'Các Ben (Karl Benz), ô tô, năm 1886.'),
  m('Vai trò của sáng chế đối với sự phát triển công nghệ là gì?',['Tạo ra sản phẩm mới, cải tiến sản phẩm và thúc đẩy công nghệ','Làm cho mọi sản phẩm công nghệ không bao giờ thay đổi','Thay thế hoàn toàn vai trò sáng tạo của con người','Khiến đời sống con người gặp nhiều khó khăn hơn'],'Sáng chế tạo ra cái mới, cải tiến cái đã có và thúc đẩy công nghệ.'),
- m('A-lếch-xan-đơ Gra-ham Beo nổi tiếng với phát minh nào năm 1876?',['Điện thoại','Động cơ hơi nước','Bóng đèn sợi đốt','Ô tô'],'Beo được cấp bằng sáng chế điện thoại năm 1876.'),
- m('Số điện thoại khẩn cấp nào dùng để gọi cấp cứu y tế?',['115','113','114','111'],'115: cấp cứu y tế. 113: công an. 114: cứu hỏa. 111: bảo vệ trẻ em.'),
+ m('Nhà sáng chế A-lếch-xan-đơ Gra-ham Beo nổi tiếng với phát minh nào năm 1876?',['Điện thoại','Động cơ hơi nước','Bóng đèn sợi đốt','Ô tô'],'Beo được cấp bằng sáng chế điện thoại năm 1876.'),
+ m('Số điện thoại khẩn cấp nào sau đây dùng để gọi cấp cứu y tế?',['115','113','114','111'],'115: cấp cứu y tế. 113: công an. 114: cứu hỏa. 111: bảo vệ trẻ em.'),
  m('Sản phẩm công nghệ góp phần mang lại ……, đáp ứng các nhu cầu đa dạng của con người.',['sự tiện nghi','năng suất lao động','đánh giá','thông tin cá nhân'],'Sản phẩm công nghệ mang lại sự tiện nghi.'),
- m('Nhờ sử dụng sản phẩm công nghệ, …… được nâng cao.',['năng suất lao động','sự lệ thuộc','rác thải điện tử','thông tin cá nhân'],'Công nghệ giúp nâng cao năng suất lao động.'),
- m('Bước cuối cùng của quá trình thiết kế sản phẩm là …… và hoàn thiện sản phẩm.',['đánh giá','vẽ phác thảo','làm sản phẩm mẫu','hình thành ý tưởng'],'Bước 4: Đánh giá và hoàn thiện sản phẩm.'),
- m('Khi nghe điện thoại từ người lạ, tuyệt đối không cung cấp …… và địa chỉ gia đình.',['thông tin cá nhân','lời chào','lời cảm ơn','sự tiện nghi'],'Không cho người lạ biết thông tin cá nhân và địa chỉ.'),
- p('Nối công việc với bước làm đồng hồ đồ chơi.',[['Làm mặt số','Bước 1'],['Làm quai đeo và núm vặn','Bước 2'],['Làm kim đồng hồ','Bước 3'],['Lắp ráp và hoàn thiện','Bước 4']],'Mặt số, quai đeo và núm vặn, kim đồng hồ, rồi lắp ráp.'),
- o('Xếp đúng thứ tự các công việc chính của thiết kế sản phẩm.',['Hình thành ý tưởng về sản phẩm','Vẽ phác thảo và lựa chọn vật liệu, dụng cụ','Làm sản phẩm mẫu','Đánh giá và hoàn thiện sản phẩm'],'Ý tưởng → Phác thảo → Sản phẩm mẫu → Đánh giá và hoàn thiện.'),
- n('Những việc làm nào đúng khi sử dụng điện thoại?',2,['Không sử dụng khi đang sạc pin và khi pin yếu','Chào hỏi, xưng danh, nêu mục đích cuộc gọi lịch sự','Vừa sạc pin vừa chơi trò chơi cho khỏi hết pin','Tự ý gọi số khẩn cấp để trêu đùa'],'Không dùng khi đang sạc và luôn nói chuyện lịch sự.'),
+ m('Nhờ sử dụng sản phẩm công nghệ, …… được nâng cao.',['năng suất lao động','sự tiện nghi','đánh giá','thông tin cá nhân'],'Công nghệ giúp nâng cao năng suất lao động.'),
+ m('Bước cuối cùng của quá trình thiết kế sản phẩm là …… và hoàn thiện sản phẩm.',['đánh giá','năng suất lao động','sự tiện nghi','thông tin cá nhân'],'Bước 4: Đánh giá và hoàn thiện sản phẩm.'),
+ m('Khi nghe điện thoại từ người lạ, tuyệt đối không cung cấp …… và địa chỉ gia đình.',['thông tin cá nhân','năng suất lao động','sự tiện nghi','đánh giá'],'Không cho người lạ biết thông tin cá nhân và địa chỉ.'),
+ p('Hãy nối công việc làm đồng hồ đồ chơi (đeo tay) với bước làm tương ứng trong quá trình làm sản phẩm mẫu.',[['Làm mặt số','Bước 1'],['Làm quai đeo và núm vặn','Bước 2'],['Làm kim đồng hồ','Bước 3'],['Lắp ráp và hoàn thiện đồng hồ','Bước 4']],'Mặt số, quai đeo và núm vặn, kim đồng hồ, rồi lắp ráp.'),
+ o('Xếp đúng thứ tự các công việc chính của thiết kế sản phẩm.',['Hình thành ý tưởng về sản phẩm','Vẽ phác thảo sản phẩm và lựa chọn vật liệu, dụng cụ','Làm sản phẩm mẫu','Đánh giá và hoàn thiện sản phẩm'],'Ý tưởng → Phác thảo → Sản phẩm mẫu → Đánh giá và hoàn thiện.'),
+ n('Đánh dấu những việc làm đúng khi sử dụng điện thoại.',2,['Không sử dụng điện thoại khi đang sạc pin và khi pin yếu.','Chào hỏi, xưng danh, nêu mục đích cuộc gọi với thái độ lịch sự.','Vừa sạc pin vừa chơi trò chơi trên điện thoại cho khỏi hết pin.','Tự ý gọi vào các số điện thoại khẩn cấp để trêu đùa cho vui.'],'Không dùng khi đang sạc và luôn nói chuyện lịch sự.'),
  n('Ba tiêu chí đánh giá đồng hồ đồ chơi là gì?',3,['Đúng hình dạng','Chắc chắn','Thẩm mĩ','Đắt tiền','Chạy đúng giờ thật'],'Đúng hình dạng, chắc chắn và thẩm mĩ.'),
  s('Đây là tác động tích cực hay mặt trái của công nghệ?',['Tích cực','Mặt trái'],[['Kết nối con người',0],['Hại mắt, mất ngủ',1],['Nâng cao năng suất lao động',0],['Rác thải điện tử',1],['Hạn chế giao tiếp trực tiếp',1]],'Dùng đúng cách thì công nghệ có ích, dùng không hợp lí sẽ có mặt trái.'),
  p('Nối nhà sáng chế với sáng chế.',[['Giêm Oát','Động cơ hơi nước'],['Gra-ham Beo','Điện thoại'],['Ê-đi-xơn','Bóng đèn sợi đốt'],['Các Ben','Ô tô']],'Giêm Oát: động cơ hơi nước. Beo: điện thoại. Ê-đi-xơn: bóng đèn. Các Ben: ô tô.'),
@@ -460,42 +468,42 @@ cong:{ten:'Công nghệ',hoc:[
  ]},
 tin:{ten:'Tin học',hoc:[
  ['Kiến thức trọng tâm',[
- ['Bài 1. Em có thể làm gì với máy tính?',['*Học tập*: tra từ, dịch, làm bài tập, trình chiếu.','*Giải trí, tìm kiếm, trao đổi thông tin*: thư điện tử, nhắn tin, gọi video, mạng xã hội.','*Hợp tác nhóm*: Zoom, Google Meet, Microsoft Teams.','*Tạo sản phẩm số*: văn bản, album ảnh, chương trình Scratch.','Trong trò chơi Mê cung, em điều khiển nhân vật bằng các *phím mũi tên*.']],
- ['Bài 2. Tìm kiếm thông tin trên website như thế nào?',['*Trang chủ* hiển thị đầu tiên. Thông tin thường được sắp xếp theo chủ đề.','Hình *ngôi nhà*: về trang chủ. Hình *kính lúp*: tìm kiếm.','Hai cách tìm: *duyệt theo chủ đề* hoặc *nhập từ khoá* vào ô tìm kiếm.','Chia sẻ tệp qua thư điện tử, mạng xã hội hoặc USB.','Cắm USB đúng chiều và *ngắt kết nối an toàn (Eject)* trước khi rút.']],
- ['Bài 3. Vì sao cần tìm kiếm thông tin khi giải quyết vấn đề?',['Có đủ thông tin mới *đưa ra quyết định đúng* và giải quyết vấn đề hiệu quả.','Khi làm việc nhóm: thảo luận, *phân công theo điểm mạnh*, có trách nhiệm và giúp đỡ lẫn nhau.']],
- ['Bài 4. Cây thư mục hợp lí là như thế nào?',['Đặt tên *rõ ràng, thống nhất*.','Phân loại theo *loại tệp, thời gian, nội dung, người sở hữu*.','Công cụ tìm tệp, thư mục nằm trong cửa sổ *File Explorer* (This PC).','Mở thư mục chứa kết quả bằng *Open file location*.']],
- ['Bài 5. Bản quyền nội dung thông tin là gì?',['Là *quyền cho phép hoặc không cho phép* người khác sử dụng nội dung (văn bản, hình ảnh, âm thanh, đa phương tiện).','Chỉ sử dụng khi được phép và *ghi rõ nguồn*.','Ghi *Sưu tầm* nếu không rõ tác giả, *Phỏng theo* nếu diễn đạt lại từ tác phẩm.','Tôn trọng tính riêng tư: không xem trộm thư, nhật kí, không sao chép tệp khi chưa được phép.']],
- ['Bài 6. Định dạng kí tự và bố trí hình ảnh trong Word ra sao?',['Chọn văn bản, rồi dùng nhóm lệnh *Font* (dải lệnh *Home*) để đổi phông, cỡ, kiểu và màu chữ.','*B*: in đậm. *I*: in nghiêng. *U*: gạch chân.','Nháy vào ảnh, chọn *Layout Options*. Ví dụ *Square*: chữ dàn xung quanh ảnh.']],
- ['Bài 7. Các thao tác soạn thảo văn bản cần nhớ là gì?',['Xoá: *Backspace, Delete*. Sao chép: *Ctrl + C*. Dán: *Ctrl + V*.','Chèn ảnh kèm nguồn, định dạng từng thành phần (tiêu đề, tác giả, lời bài hát).','Kiểm tra chính tả và chia sẻ tệp để nhận góp ý.']],
- ['Bài 8A. Phần mềm đồ hoạ Paint có những gì?',['Dùng để *vẽ hình, tô màu, chỉnh sửa hình* và tạo tranh, biểu tượng, thiệp.','Giao diện gồm *Hộp công cụ, Hộp màu và Trang vẽ*.','*Color 1*: nét vẽ, viền, tô màu. *Color 2*: tẩy, nền.','*Oval*: hình tròn, bầu dục. *Line*: đường thẳng. *Fill*: tô màu (nét vẽ phải khép kín).','*Select*: chọn hình. *Rotate*: xoay, lật hình. *Text (A)*: viết chữ.']]]],
+ ['Bài 1. Em có thể làm gì với máy tính?',['Máy tính hỗ trợ *học tập* (tra từ, dịch, làm bài tập, trình chiếu).','*Giải trí, tìm kiếm, trao đổi thông tin* (thư điện tử, nhắn tin, gọi video, mạng xã hội).','*Hợp tác nhóm* (Zoom, Google Meet, Microsoft Teams).','*Tạo sản phẩm số* (văn bản, album ảnh, chương trình Scratch).','Sử dụng máy tính thành thạo giúp *làm được nhiều việc hơn*; thực hành điều khiển nhân vật trong trò chơi Mê cung bằng các *phím mũi tên*.']],
+ ['Bài 2. Tìm kiếm thông tin trên website như thế nào?',['Khi truy cập website, *trang chủ* hiển thị đầu tiên; thông tin thường được sắp xếp theo các *chủ đề* (thường ở đầu trang) và có nút về trang chủ (*hình ngôi nhà*) cùng nút tìm kiếm (*hình kính lúp*).','Hai cách tìm thông tin trên website: *duyệt theo chủ đề* hoặc *nhập từ khoá* vào ô tìm kiếm.','Chia sẻ tệp lưu trên máy tính qua mạng (*thư điện tử, mạng xã hội*) hoặc thiết bị lưu trữ di động (*USB*).','Khi dùng USB cần cắm *đúng chiều* và *ngắt kết nối an toàn* (Eject) trước khi rút.']],
+ ['Bài 3. Tìm kiếm thông tin trong giải quyết vấn đề có ý nghĩa gì?',['Thu thập, tìm kiếm thông tin là *rất quan trọng* để *đưa ra quyết định đúng* và *giải quyết vấn đề hiệu quả*.','Khi làm việc nhóm cần *thảo luận, phân công theo điểm mạnh, có trách nhiệm* và *hợp tác giúp đỡ* lẫn nhau.']],
+ ['Bài 4. Cây thư mục hợp lí là như thế nào?',['Cấu trúc cây thư mục hợp lí giúp *tìm kiếm nhanh* và *tiết kiệm thời gian*.','Cần đặt tên *rõ ràng, thống nhất* và phân loại theo tiêu chí (*loại tệp, thời gian, nội dung, người sở hữu*).','Công cụ tìm kiếm tệp/thư mục nằm trong cửa sổ *File Explorer* (This PC); có thể mở thư mục chứa kết quả bằng *Open file location*.']],
+ ['Bài 5. Bản quyền nội dung thông tin là gì?',['Bản quyền nội dung thông tin là *quyền cho phép hoặc không cho phép* người khác sử dụng nội dung (văn bản, hình ảnh, âm thanh, đa phương tiện...).','Chỉ sử dụng *khi được phép* và *ghi rõ nguồn* (tên tác giả, *Sưu tầm* nếu không rõ tác giả, *Phỏng theo* nếu diễn đạt lại từ tác phẩm).','Tôn trọng *tính riêng tư, bảo mật thông tin cá nhân*; không đồng tình với việc *xem trộm thư/nhật kí* hoặc *sao chép tệp khi chưa được phép*.']],
+ ['Bài 6. Định dạng kí tự và bố trí hình ảnh trong văn bản như thế nào?',['Trong Microsoft Word, chọn văn bản rồi dùng nhóm lệnh *Font* (dải lệnh *Home*) để đổi *phông chữ, cỡ chữ, kiểu chữ* (B, I, U) và *màu chữ* (A).','*B*: in đậm. *I*: in nghiêng. *U*: gạch chân.','Nháy vào ảnh rồi chọn *Layout Options* (ví dụ *Square* – dàn chữ xung quanh) để *thay đổi cách bố trí* và *kéo di chuyển ảnh* hợp lí.']],
+ ['Bài 7. Thực hành soạn thảo văn bản gồm những thao tác nào?',['Vận dụng thành thạo chọn, *xoá* (Backspace/Delete), *sao chép* (Ctrl + C), *dán* (Ctrl + V), *di chuyển* đoạn văn bản, *chèn ảnh kèm nguồn* và *định dạng theo từng thành phần* (tiêu đề, tác giả, lời bài hát).','*Kiểm tra chính tả* và *chia sẻ tệp* để nhận góp ý chỉnh sửa.']],
+ ['Bài 8A. Phần mềm đồ hoạ (như Microsoft Paint) dùng để làm gì và gồm những gì?',['Phần mềm đồ hoạ (như Microsoft Paint) dùng để *vẽ hình, tô màu, chỉnh sửa hình* và *tạo sản phẩm số đơn giản* (tranh vẽ, biểu tượng, thiệp).','Giao diện chính gồm *Hộp công cụ, Hộp màu* (*Color 1* cho nét vẽ/viền/tô màu, *Color 2* cho tẩy/nền, *Edit colors*) và *Trang vẽ*.','Các công cụ hay dùng: *Oval, Line, Fill* (tô màu, lưu ý khép kín nét vẽ để không tràn màu), *Select* (kèm Transparent selection), *Copy/Paste*, *thay đổi kích thước*, *Rotate* (ví dụ Flip horizontal), *Text* (A).']]]],
  ['Câu tự luận',[
  ['Câu 1. Tại sao cần sắp xếp các thư mục và tệp trong máy tính một cách hợp lí?',['*Dễ dàng tìm kiếm* tệp và thư mục.','*Tiết kiệm thời gian* khi làm việc trên máy tính.']],
- ['Câu 2. Minh sao chép nguyên bài văn hay của bạn và ghi tên mình. Đúng hay sai? Vì sao? Em nên khuyên Minh điều gì?',['*Sai*, vì Minh sao chép nội dung của người khác và nhận là của mình (*vi phạm bản quyền*).','Khuyên Minh không nên sao chép, cần tự làm bài bằng khả năng của mình và *ghi rõ nguồn* khi được phép dùng nội dung của người khác.']],
- ['Câu 3. An tự ý mở tin nhắn riêng tư của Bình và sao chép tệp bài làm của Bình. Đúng hay sai? Vì sao?',['Việc làm của An là *sai*.','An đã *vi phạm tính riêng tư* (tự ý mở tin nhắn) và *vi phạm bản quyền* (sao chép tệp khi chưa được phép).']],
- ['Câu 4. Nêu hai cách tìm kiếm thông tin trên một website. Khi dùng thông tin trên Internet, em làm gì để tôn trọng bản quyền?',['Cách 1: *Duyệt theo các chủ đề* của website.','Cách 2: *Dùng nút tìm kiếm*, nhập từ khoá.','Xin phép (nếu cần) và *ghi rõ nguồn*: tên tác giả, địa chỉ website hoặc ghi “sưu tầm”.']],
- ['Câu 5. Nêu các bước định dạng tiêu đề “Mùa xuân”: phông Arial, in đậm, màu đỏ, cỡ chữ 20 trong Word.',['Bước 1: *Chọn (bôi đen)* dòng tiêu đề “Mùa xuân”.','Bước 2: Trong nhóm lệnh *Font* của dải lệnh *Home*, chọn phông Arial, cỡ chữ 20, nháy nút *B* và chọn màu đỏ ở nút *Font Color (A)*.']],
- ['Câu 6. Nêu các bước cơ bản để tạo một tấm thiệp chúc mừng sinh nhật bằng Paint.',['Bước 1: *Xác định chủ đề* và các thành phần của tấm thiệp.','Bước 2: *Tạo khung thiệp* bằng công cụ Rectangle, chọn màu và nét vẽ (Size).','Bước 3: *Vẽ và tô màu hình trang trí* (bóng bay, trái tim, hoa) bằng Oval, Line, Heart, Fill, Select.','Bước 4: Dùng công cụ *Text (A)* nhập lời chúc, định dạng phông, cỡ, màu chữ.','Bước 5: *Lưu tệp* vào thư mục cá nhân.']]]]
+ ['Câu 2. Minh thấy bài văn của bạn rất hay nên sao chép nguyên bài và ghi tên mình. Theo em, việc làm của Minh đúng hay sai? Vì sao? Em nên khuyên Minh điều gì?',['Việc làm của Minh là *sai* vì đã sao chép nội dung của người khác và nhận là của mình (*vi phạm bản quyền* nội dung thông tin).','Khuyên Minh không nên sao chép, cần *tôn trọng bản quyền, tự làm bài* bằng khả năng của mình và *ghi rõ nguồn* khi được phép sử dụng nội dung của người khác.']],
+ ['Câu 3. Bạn An thấy bạn Bình đang đăng nhập tài khoản trên máy tính. Khi Bình ra ngoài, An tự ý mở tin nhắn riêng tư và sao chép tệp bài làm của Bình vào máy tính mình. Theo em, việc làm của An đúng hay sai? Vì sao?',['Việc làm của An là *sai*.','Vì An đã *vi phạm tính riêng tư* (tự ý mở tin nhắn riêng tư của bạn) và *vi phạm bản quyền* / đạo đức trong môi trường số (sao chép tệp bài làm của bạn khi chưa được phép).']],
+ ['Câu 4. Em hãy nêu hai cách để tìm kiếm thông tin trên một website cho trước. Khi sử dụng thông tin tìm được trên Internet cho bài trình chiếu, em cần làm gì để thể hiện sự tôn trọng bản quyền?',['Cách 1: *Duyệt theo các chủ đề* của website.','Cách 2: Sử dụng công cụ (nút) *tìm kiếm* của website (*nhập từ khoá*).','Khi sử dụng thông tin tìm được trên Internet, em cần xin phép (nếu cần) và *ghi rõ nguồn* thông tin (tên tác giả, địa chỉ website hoặc ghi “sưu tầm”).']],
+ ['Câu 5. Để định dạng tiêu đề văn bản (ví dụ: “Mùa xuân”) có phông chữ Arial, kiểu chữ in đậm, màu chữ đỏ, cỡ chữ 20 trong phần mềm Microsoft Word, em cần thực hiện những bước nào?',['Bước 1: *Chọn (bôi đen)* dòng tiêu đề “Mùa xuân”.','Bước 2: Trong nhóm lệnh *Font* của dải lệnh *Home*, chọn phông chữ *Arial*, chọn *cỡ chữ 20*, nháy nút lệnh *B* (kiểu chữ in đậm) và chọn *màu chữ đỏ* ở nút lệnh Font Color (A).']],
+ ['Câu 6. Em hãy nêu các bước cơ bản để tạo một tấm thiệp chúc mừng sinh nhật bằng phần mềm đồ hoạ Paint (gồm các thành phần: khung thiệp, hình trang trí và lời chúc).',['Bước 1: *Xác định chủ đề* và các thành phần có trong tấm thiệp.','Bước 2: *Tạo khung thiệp* bằng công cụ vẽ hình chữ nhật (Rectangle), chọn màu và nét vẽ (Size).','Bước 3: *Vẽ và tô màu hình trang trí* (như bóng bay, trái tim, hoa...) bằng các công cụ Oval, Line, Heart, Fill, Select.','Bước 4: Dùng công cụ *Text (A)* để *nhập lời chúc* và định dạng phông, cỡ, màu chữ.','Bước 5: *Lưu tệp* sản phẩm vào thư mục cá nhân.']]]]
  ],hoi:[
- m('Nhận định nào đúng nhất về khả năng của máy tính?',['Máy tính giúp học tập, giải trí, tìm kiếm và trao đổi thông tin','Máy tính chỉ dùng để soạn thảo văn bản','Máy tính chỉ phát huy tác dụng khi có kết nối Internet','Máy tính chủ yếu dùng để chơi trò chơi và truy cập mạng xã hội'],'Máy tính hỗ trợ nhiều việc: học tập, giải trí, tìm kiếm, trao đổi thông tin.'),
- m('Hoạt động nào thể hiện máy tính giúp em trong việc học tập?',['Tra từ điển, dịch từ tiếng Anh bằng Google Translate','Gọi điện thoại hỏi thăm bạn bè ở xa','Nghe nhạc và xem phim hoạt hình giải trí','Ngắt kết nối USB khỏi máy tính'],'Tra từ và dịch là hoạt động học tập.'),
- m('An, Minh, Khoa ở xa nhau, muốn thảo luận trực tuyến để chuẩn bị bài trình chiếu. Các bạn nên dùng phần mềm nào?',['Google Meet hoặc Zoom','RapidTyping','Paint','Trò chơi Mê cung'],'Google Meet và Zoom giúp họp nhóm trực tuyến.'),
+ m('Nhận định nào sau đây đúng nhất về khả năng của máy tính?',['Máy tính giúp học tập, giải trí, tìm kiếm và trao đổi thông tin','Máy tính chỉ dùng để soạn thảo văn bản','Máy tính chỉ phát huy tác dụng khi có kết nối Internet','Máy tính chủ yếu dùng để chơi trò chơi và truy cập mạng xã hội'],'Máy tính hỗ trợ nhiều việc: học tập, giải trí, tìm kiếm, trao đổi thông tin.'),
+ m('Hoạt động nào sau đây thể hiện máy tính giúp em trong việc học tập?',['Tra từ điển, dịch từ tiếng Anh bằng Google Translate','Gọi điện thoại hỏi thăm bạn bè ở xa','Nghe nhạc và xem phim hoạt hình giải trí','Ngắt kết nối USB khỏi máy tính'],'Tra từ và dịch là hoạt động học tập.'),
+ m('Nhóm bạn An, Minh, Khoa ở xa nhau nhưng muốn cùng trao đổi, thảo luận trực tuyến để chuẩn bị bài trình chiếu của nhóm. Các bạn nên sử dụng phần mềm nào sau đây?',['Phần mềm Google Meet hoặc Zoom','Phần mềm luyện gõ bàn phím RapidTyping','Phần mềm vẽ hình Paint','Phần mềm trò chơi Mê cung'],'Google Meet và Zoom giúp họp nhóm trực tuyến.'),
  m('Trong website, nút tìm kiếm thường có biểu tượng hình gì?',['Hình kính lúp','Hình thư mục','Hình quả địa cầu','Hình bánh răng cài đặt'],'Kính lúp là tìm kiếm, ngôi nhà là về trang chủ.'),
- m('Trên website, nút hình ngôi nhà dùng để làm gì?',['Quay về trang chủ của website','Đóng trình duyệt web','Tìm kiếm thông tin bằng từ khoá','Lưu hình ảnh về máy tính'],'Nút hình ngôi nhà đưa em về trang chủ.'),
- n('Những cách nào giúp em chia sẻ tệp trên máy tính cho bạn?',3,['Gửi qua thư điện tử','Gửi qua mạng xã hội','Sao chép vào USB','Đổi tên tệp','Xoá tệp'],'Có thể gửi qua mạng hoặc chép vào thiết bị lưu trữ di động.'),
- m('Trước khi rút USB ra khỏi máy tính, em cần làm gì?',['Chọn biểu tượng USB ở góc dưới bên phải màn hình, chọn Eject','Tắt nguồn màn hình máy tính','Xoá hết tệp trong USB rồi rút ra','Rút mạnh USB ra ngay lập tức'],'Eject giúp ngắt kết nối an toàn, tránh hỏng USB và tệp.'),
- m('Thông tin có ý nghĩa thế nào trong quá trình giải quyết vấn đề?',['Giúp phân tích tình huống và đưa ra quyết định phù hợp','Không cần thiết khi giải quyết vấn đề','Chỉ phục vụ nhu cầu học tập và giải trí','Không ảnh hưởng đến kết quả giải quyết vấn đề'],'Đủ thông tin thì quyết định mới đúng.'),
- m('Khi cùng các bạn làm một nhiệm vụ trong nhóm, em cần có thái độ nào?',['Cùng hợp tác, phân công theo điểm mạnh và giúp đỡ nhau','Tự làm theo ý mình','Không nghe ý kiến bạn','Chờ bạn giỏi làm thay mình'],'Làm việc nhóm cần hợp tác, có trách nhiệm và giúp đỡ nhau.'),
- m('Để có cây thư mục hợp lí, em phân loại các tệp theo tiêu chí nào?',['Thời gian, nội dung, loại tệp hoặc người sở hữu','Chỉ đặt tên ngẫu nhiên bằng các con số','Lưu tất cả các tệp vào chung một thư mục duy nhất','Chỉ lưu các tệp ở màn hình nền Desktop'],'Phân loại rõ ràng giúp tìm nhanh và tiết kiệm thời gian.'),
- m('Công cụ tìm kiếm thư mục và tệp nằm trong cửa sổ nào?',['File Explorer (This PC)','Microsoft Paint','Microsoft Word','Scratch'],'Em mở File Explorer (This PC) để tìm tệp và thư mục.'),
- m('Phát biểu nào SAI về bản quyền nội dung thông tin?',['Nội dung thông tin bắt buộc phải gồm đủ cả văn bản, hình ảnh và âm thanh','Tác giả có quyền cho phép người khác sử dụng nội dung của mình','Tác giả có quyền không cho phép người khác sử dụng nội dung của mình','Nội dung có thể là văn bản, hình ảnh, âm thanh hay đa phương tiện'],'Nội dung thông tin chỉ cần thể hiện ở một dạng, không bắt buộc đủ cả ba.'),
- m('Khi dùng một bài thơ không rõ tên tác giả, em ghi nguồn thế nào?',['Ghi nguồn là “Sưu tầm”','Ghi tên của mình là tác giả','Không cần ghi nguồn','Ghi nguồn là “Phỏng theo”'],'Không rõ tác giả ghi “Sưu tầm”. Diễn đạt lại từ tác phẩm mới ghi “Phỏng theo”.'),
- m('Trong Word, các nút lệnh B, I, U thuộc nhóm lệnh nào?',['Font (dải lệnh Home)','Clipboard','Paragraph','Editing'],'B, I, U nằm trong nhóm lệnh Font của dải lệnh Home.'),
- m('Để có kiểu chữ in nghiêng trong Word, em chọn nút lệnh nào?',['Nút lệnh I','Nút lệnh B','Nút lệnh U','Nút lệnh A (màu chữ)'],'B: in đậm. I: in nghiêng. U: gạch chân.'),
- m('Muốn văn bản dàn xung quanh hình ảnh (Square), em nháy vào ảnh rồi chọn gì?',['Layout Options','Font Color','Copy','Save'],'Layout Options thay đổi cách bố trí hình ảnh.'),
+ m('Trên website, nút có biểu tượng hình ngôi nhà dùng để làm gì?',['Quay về trang chủ của website','Đóng trình duyệt web','Tìm kiếm thông tin bằng từ khoá','Lưu hình ảnh về máy tính'],'Nút hình ngôi nhà đưa em về trang chủ.'),
+ m('Em hãy chọn cách có thể giúp chia sẻ tệp thông tin lưu trên máy tính cho bạn:',['Cả A, B và C đều đúng','Gửi tệp qua thư điện tử','Gửi tệp qua mạng xã hội','Sao chép tệp vào thiết bị lưu trữ di động (USB)'],'Có thể gửi qua mạng hoặc chép vào thiết bị lưu trữ di động.'),
+ m('Trước khi rút USB ra khỏi máy tính để tránh làm hỏng USB và tệp, em cần thực hiện thao tác nào?',['Chọn biểu tượng USB ở góc dưới bên phải màn hình, chọn Eject','Tắt nguồn màn hình máy tính','Xoá hết tệp trong USB rồi rút ra','Rút mạnh USB ra khỏi cổng kết nối ngay lập tức'],'Eject giúp ngắt kết nối an toàn, tránh hỏng USB và tệp.'),
+ m('Thông tin có ý nghĩa như thế nào trong quá trình giải quyết vấn đề?',['Giúp phân tích tình huống và đưa ra quyết định phù hợp','Không cần thiết khi giải quyết vấn đề','Chỉ phục vụ nhu cầu học tập và giải trí','Không ảnh hưởng đến kết quả giải quyết vấn đề'],'Đủ thông tin thì quyết định mới đúng.'),
+ m('Khi cùng các bạn giải quyết một nhiệm vụ trong nhóm, em cần có thái độ nào?',['Cùng hợp tác, phân công theo điểm mạnh và giúp đỡ nhau','Tự làm theo ý mình','Không nghe ý kiến bạn','Chờ bạn giỏi làm thay mình'],'Làm việc nhóm cần hợp tác, có trách nhiệm và giúp đỡ nhau.'),
+ m('Để có cấu trúc cây thư mục hợp lí trên máy tính, em cần phân loại các tệp theo tiêu chí nào?',['Thời gian, nội dung, loại tệp hoặc người sở hữu','Chỉ đặt tên ngẫu nhiên bằng các con số','Lưu tất cả các tệp vào chung một thư mục duy nhất','Chỉ lưu các tệp ở màn hình nền Desktop'],'Phân loại rõ ràng giúp tìm nhanh và tiết kiệm thời gian.'),
+ m('Công cụ tìm kiếm thư mục và tệp trên máy tính được cung cấp trong cửa sổ phần mềm nào?',['File Explorer (cửa sổ This PC)','Microsoft Paint','Microsoft Word','Scratch'],'Em mở File Explorer (This PC) để tìm tệp và thư mục.'),
+ m('Phát biểu nào sau đây là SAI về bản quyền nội dung thông tin?',['Nội dung thông tin bắt buộc phải gồm đầy đủ cả ba dạng: văn bản, hình ảnh và âm thanh','Tác giả có quyền cho phép người khác sử dụng nội dung thông tin của mình','Tác giả có quyền không cho phép người khác sử dụng nội dung thông tin của mình','Nội dung thông tin thể hiện dưới dạng văn bản, hình ảnh, âm thanh hay đa phương tiện'],'Nội dung thông tin chỉ cần thể hiện ở một dạng, không bắt buộc đủ cả ba.'),
+ m('Khi sử dụng một bài thơ không rõ tên tác giả trong bài trình chiếu, em nên ghi nguồn thông tin như thế nào?',['Ghi nguồn là “Sưu tầm”','Ghi tên của mình là tác giả','Không cần ghi nguồn','Ghi nguồn là “Phỏng theo”'],'Không rõ tác giả ghi “Sưu tầm”. Diễn đạt lại từ tác phẩm mới ghi “Phỏng theo”.'),
+ m('Trong phần mềm soạn thảo văn bản Word, các nút lệnh B (đậm), I (nghiêng), U (gạch chân) thuộc nhóm lệnh nào?',['Nhóm lệnh Font (dải lệnh Home)','Nhóm lệnh Clipboard','Nhóm lệnh Paragraph','Nhóm lệnh Editing'],'B, I, U nằm trong nhóm lệnh Font của dải lệnh Home.'),
+ m('Để định dạng đoạn văn bản có kiểu chữ in nghiêng trong Word, em nháy chuột chọn nút lệnh nào?',['Nút lệnh I','Nút lệnh B','Nút lệnh U','Nút lệnh A (màu chữ)'],'B: in đậm. I: in nghiêng. U: gạch chân.'),
+ m('Khi muốn thay đổi cách bố trí hình ảnh trong văn bản Word (ví dụ: văn bản dàn xung quanh hình ảnh - Square), em nháy chuột vào hình ảnh rồi chọn nút lệnh nào?',['Layout Options (bên cạnh hình ảnh)','Font Color','Copy','Save'],'Layout Options thay đổi cách bố trí hình ảnh.'),
  m('Phần mềm đồ hoạ Paint cho phép em làm gì?',['Vẽ hình, tô màu và chỉnh sửa hình','Xem ảnh và xem video','Soạn thảo văn bản và tạo bài trình chiếu','Chơi trò chơi điện tử'],'Paint dùng để vẽ, tô màu và chỉnh sửa hình.'),
- m('Công cụ Select trong Paint dùng để làm gì?',['Chọn một phần hình ảnh trên trang vẽ','Vẽ hình vuông','Tô màu cho hình vẽ','Viết chữ lên trang vẽ'],'Select là chọn một phần hình ảnh.'),
- m('Phát biểu nào ĐÚNG về công cụ trong Paint?',['Nếu hình vẽ bị hở nét, khi tô bằng Fill màu sẽ tràn ra ngoài','Công cụ Rotate dùng để xoá hình vẽ','Công cụ Oval dùng để vẽ đường thẳng','Hộp màu chỉ có duy nhất một màu đen'],'Nét vẽ cần khép kín để màu không tràn ra ngoài.'),
- m('Để viết chữ “CHÚC MỪNG SINH NHẬT” lên thiệp trong Paint, em dùng công cụ nào?',['Text (hình chữ A)','Fill (hình thùng sơn)','Line (đường thẳng)','Rotate (quay hình)'],'Text dùng để viết chữ lên trang vẽ.'),
+ m('Công cụ Select trong phần mềm Paint dùng để làm gì?',['Chọn một phần hình ảnh trên trang vẽ','Vẽ hình vuông','Tô màu cho hình vẽ','Viết chữ lên trang vẽ'],'Select là chọn một phần hình ảnh.'),
+ m('Phát biểu nào sau đây ĐÚNG khi nói về công cụ trong phần mềm Paint?',['Nếu hình vẽ bị hở nét, khi tô màu bằng công cụ Fill thì màu sẽ tràn ra ngoài vùng vẽ','Công cụ Rotate dùng để xoá hình vẽ','Công cụ Oval dùng để vẽ đường thẳng','Hộp màu chỉ có duy nhất một màu đen'],'Nét vẽ cần khép kín để màu không tràn ra ngoài.'),
+ m('Để viết dòng chữ “CHÚC MỪNG SINH NHẬT” lên tấm thiệp trong phần mềm Paint, em sử dụng công cụ nào?',['Công cụ Text (hình chữ A)','Công cụ Fill (hình thùng sơn)','Công cụ Line (đường thẳng)','Công cụ Rotate (quay hình)'],'Text dùng để viết chữ lên trang vẽ.'),
  p('Nối công cụ Paint với việc nó làm.',[['Fill','Tô màu'],['Line','Vẽ đường thẳng'],['Text','Viết chữ'],['Rotate','Xoay, lật hình']],'Fill: tô màu. Line: đường thẳng. Text: chữ. Rotate: xoay, lật hình.'),
  p('Nối phím với thao tác.',[['Ctrl + C','Sao chép'],['Ctrl + V','Dán'],['Backspace','Xoá']],'Ctrl + C: sao chép. Ctrl + V: dán. Backspace: xoá.'),
  o('Xếp các bước làm thiệp sinh nhật bằng Paint.',['Xác định chủ đề và các thành phần','Tạo khung thiệp','Vẽ và tô màu hình trang trí','Nhập lời chúc bằng công cụ Text','Lưu tệp vào thư mục cá nhân'],'Chủ đề → Khung thiệp → Trang trí → Lời chúc → Lưu tệp.')
@@ -511,6 +519,13 @@ tin:`<rect x="14" y="10" width="132" height="92" rx="8" fill="#1a5a9e"/><rect x=
 };
 
 /* Gợi ý bằng hình: mỗi dòng một câu tự luận, dấu | ngăn các thẻ, mỗi thẻ là hình=chú thích */
+/* Chuyện vui để nhớ, theo môn và thứ tự câu: [hình, năm, tên thật, chuyện, mẹo nhớ năm] */
+const CHUYEN={cong2:{ten:'Chuyến tàu đi dự tiệc của bạn Beo',canh:[
+ ['🚂','1784','Động cơ hơi nước: Giêm Oát','Ấm nước sôi kêu “*Oát! Oát!*”. Có người *giếm* (giấu) cái ấm lên tàu, cho hơi nước đẩy tàu chạy. Giếm ấm kêu oát oát, đúng là ông *Giêm Oát*!','Số *1* là ống khói, số *7* là cần kéo còi, số *8* là hai bánh xe, số *4* là ghế lái tàu.'],
+ ['☎️🐆','1876','Điện thoại: A-lếch-xan-đơ Gra-ham Beo','Tàu đang chạy thì điện thoại reo. Một con *beo* rất *ham* gọi điện nhấc máy: “*A* lô, *Beo* đây! Mời bạn tới dự tiệc!”','Beo đếm lùi rồi mới nhấc máy: *tám, bảy, sáu*, a lô!'],
+ ['💡🎨','1879','Bóng đèn sợi đốt: Tô-mát Ê-đi-xơn','Tới nơi thì trời tối thui, bóng đèn bật sáng. Beo bưng *tô* chè *mát* lạnh ra mời, rồi rủ: “*Ê, đi sơn* nhà đón tiệc nào!”','Số *6* của 1876 leo lên trần treo bóng đèn, lộn đầu xuống thành số *9*.'],
+ ['🚗','1886','Ô tô đầu tiên: Các Ben','Tiệc tan, ô tô tới đón, bấm còi “*ben ben!*”. Bác tài gọi: “*Các ben* ơi, lên xe về nhà!”','Hai số *8* là bốn bánh xe, số *6* là vô lăng.']],
+ cau:'Oát oát, a lô, ê đi sơn, ben ben!'}};
 const THE={su:`🌏=Ở Đông Nam Á|🐉=Hình chữ S|🧭=Giáp Trung Quốc, Lào, Cam-pu-chia|🌊🚢=Biển Đông và hai vịnh|#34=Đơn vị hành chính|#28 + 6=28 tỉnh, 6 thành phố|🏛️⭐=Thủ đô Hà Nội
 #3/4=Diện tích đất liền|⛰️=Đồi núi, chủ yếu là núi thấp|#1/4=Diện tích đất liền|🌾=Đồng bằng thấp, bằng phẳng
 ☀️💧=Nhiệt đới ẩm gió mùa|🌡️🌧️=Nóng, ẩm, mưa nhiều|☀️🌧️=Bắc: mùa hạ nóng, mưa nhiều|🧥❄️=Bắc: mùa đông lạnh, ít mưa|🥵=Nam: nóng quanh năm|🌧️🌵=Nam: mùa mưa, mùa khô
@@ -555,14 +570,14 @@ cong:`🛋️😊=Sự tiện nghi|🏭📈=Năng suất lao động|❤️=Ch�
 ⌚📏=Đúng hình dạng|💪🔩=Chắc chắn|🎨✨=Thẩm mĩ
 📱⛓️=Lệ thuộc công nghệ|🧠📉=Giảm tư duy, sáng tạo|🙊=Ít giao tiếp|🤒=Ảnh hưởng sức khỏe|🔓=Mất an toàn thông tin|🗑️💻=Ô nhiễm môi trường
 😌🙏=Bình tĩnh, lễ phép từ chối|🤐=Không nói thông tin cá nhân|🏠🤫=Không nói đang ở một mình|📵=Kết thúc cuộc gọi|👨‍👩‍👧=Báo ngay bố mẹ, người thân`,
-tin:`📚🔤=Học tập: tra từ, làm bài|🎮=Giải trí|🔍=Tìm kiếm thông tin|📧💬=Trao đổi: thư, nhắn tin|👥💻=Hợp tác: Zoom, Meet, Teams|🖼️🐱=Tạo sản phẩm số|⬅️➡️=Mê cung: phím mũi tên
+tin:`📚🔤=Học tập: tra từ, làm bài|🎮=Giải trí|🔍=Tìm kiếm thông tin|📧💬=Trao đổi: thư, nhắn tin|👥💻=Hợp tác: Zoom, Meet, Teams|🖼️🐱=Tạo sản phẩm số|🌟=Thành thạo: làm được nhiều hơn|⬅️➡️=Mê cung: phím mũi tên
 🖥️1️⃣=Trang chủ hiện đầu tiên|🏠=Về trang chủ|🔍=Kính lúp: tìm kiếm|📑=Duyệt theo chủ đề|⌨️=Nhập từ khoá|📧💾=Chia sẻ: thư, mạng, USB|⏏️=Ngắt an toàn (Eject)
 🧩=Có đủ thông tin|✅=Quyết định đúng|👥💬=Thảo luận nhóm|💪=Phân công theo điểm mạnh|🤝=Trách nhiệm, giúp nhau
-🏷️✨=Tên rõ ràng, thống nhất|📄🕒=Theo loại tệp, thời gian|📖👤=Theo nội dung, người sở hữu|📁🔍=File Explorer|📂📍=Open file location
-✅🚫=Quyền cho hoặc không cho|📄🖼️🎵=Văn bản, hình, âm thanh|🙋=Dùng khi được phép|✍️=Ghi rõ nguồn|❓=Sưu tầm: không rõ tác giả|✏️=Phỏng theo: diễn đạt lại|🔒📔=Tôn trọng riêng tư
-🖱️⬛=Chọn văn bản|🔤🏠=Nhóm Font, dải lệnh Home|#B=In đậm|#I=In nghiêng|#U=Gạch chân|🖼️🔲=Ảnh: Layout Options, Square
-🧽=Xoá: Backspace, Delete|📋=Sao chép: Ctrl + C|📌=Dán: Ctrl + V|🖼️🏷️=Chèn ảnh kèm nguồn|📰=Định dạng từng phần|🔎📤=Kiểm tra, chia sẻ
-🎨✏️=Vẽ, tô màu, chỉnh hình|💌=Tạo tranh, thiệp|🧰🌈📄=Hộp công cụ, hộp màu, trang vẽ|🖍️=Color 1: nét vẽ, viền|🧽=Color 2: tẩy, nền|⭕📏=Oval, Line|🪣=Fill: tô màu|🔲🔄=Select, Rotate|🔤=Text (A): viết chữ
+⏱️🔍=Tìm nhanh, tiết kiệm thời gian|🏷️✨=Tên rõ ràng, thống nhất|📄🕒=Theo loại tệp, thời gian|📖👤=Theo nội dung, người sở hữu|📁🔍=File Explorer|📂📍=Open file location
+✅🚫=Quyền cho hoặc không cho|📄🖼️🎵=Văn bản, hình, âm thanh|🙋=Dùng khi được phép|✍️=Ghi rõ nguồn|❓=Sưu tầm: không rõ tác giả|✏️=Phỏng theo: diễn đạt lại|🔒📔=Riêng tư, bảo mật thông tin
+🖱️⬛=Chọn văn bản|🔤🏠=Nhóm Font, dải lệnh Home|#B=In đậm|#I=In nghiêng|#U=Gạch chân|🖼️🔲=Ảnh: Layout Options, Square|🖱️🖼️=Kéo di chuyển ảnh
+🧽=Xoá: Backspace, Delete|📋=Sao chép: Ctrl + C|📌=Dán: Ctrl + V|↔️📄=Di chuyển đoạn văn bản|🖼️🏷️=Chèn ảnh kèm nguồn|📰=Định dạng từng phần|🔎📤=Kiểm tra, chia sẻ
+🎨✏️=Vẽ, tô màu, chỉnh hình|💌=Tạo tranh, thiệp|🧰🌈📄=Hộp công cụ, hộp màu, trang vẽ|🖍️=Color 1: nét vẽ, viền|🧽=Color 2: tẩy, nền|🌈=Edit colors|⭕📏=Oval, Line|🪣=Fill: tô màu|🔲🔄=Select, Rotate|📋📌=Copy/Paste|↔️=Thay đổi kích thước|🔤=Text (A): viết chữ
 🔍📂=Dễ tìm tệp, thư mục|⏱️😊=Tiết kiệm thời gian
 ❌=Sai|📝©️=Vi phạm bản quyền|💪📝=Tự làm bài|✍️🏷️=Ghi rõ nguồn
 ❌=Sai|🔒💬=Vi phạm tính riêng tư|📋©️=Vi phạm bản quyền
@@ -623,7 +638,7 @@ const demThuoc=k=>bai(k).filter((_,i)=>S.thuoc[k+i]).length;
 
 /* ===== ĐỌC TO ===== */
 let giong=null;
-const timGiong=()=>{giong=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))||null;document.querySelectorAll('.doc').forEach(b=>b.hidden=!giong)};
+const timGiong=()=>{giong=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))||null;document.querySelectorAll('.doc,.ke').forEach(b=>b.hidden=!giong)};
 if('speechSynthesis' in window){timGiong();speechSynthesis.addEventListener('voiceschanged',timGiong)}
 // Có giọng Việt, hoặc máy (thường là điện thoại) không khai báo danh sách giọng nhưng vẫn đọc được theo ngôn ngữ
 const noiDuoc=()=>'speechSynthesis' in window&&(!!giong||!speechSynthesis.getVoices().length);
@@ -748,6 +763,7 @@ const meoDiem=d=>{
 function tao(q){
   const c={q,done:false};
   c.ord=mix(q.a.map((_,i)=>i));
+  if(/^Cả A, B/.test(q.a[0]))c.ord=[1,2,3,0]; // đáp án nhắc tới A, B, C nên giữ nguyên thứ tự
   if(q.t==='o')while(c.ord.every((v,i)=>v===i))c.ord=mix(c.ord);
   c.v=q.t==='m'?null:q.t==='p'||q.t==='s'?{}:[];
   c.cur=0;return c;
@@ -856,11 +872,15 @@ function hocBai(k){
     if(che==='het')return `<li class="kin">${kin(fmt(y),'ca')}</li>`;
     if(che==='tu')return `<li>${y.includes('*')?esc(y).replace(/\*(.+?)\*/g,(_,t)=>kin(t)):kin(esc(y))}</li>`;
     return `<li>${fmt(y)}</li>`}
+  const hopChuyen=c=>`<dialog class="moc chuyen" aria-labelledby="tenChuyen"><h2 id="tenChuyen">${esc(c.ten)}</h2><p>Chuyện bịa cho vui, còn năm và tên người là thật.</p>
+    <ol>${c.canh.map(([h,n,t,ch,m],j)=>`<li><div class="dau" style="background:${NEN[j]}"><i aria-hidden="true">${h}</i><div><strong>${n}</strong><span>${esc(t)}</span></div></div><p>${fmt(ch)}</p><p class="meo-nam"><u>Nhớ năm:</u> ${fmt(m)}</p></li>`).join('')}</ol>
+    <p class="than-chu">Câu thần chú theo thứ tự: <mark>${esc(c.cau)}</mark></p>
+    <div class="hai"><button class="nut vang ke" ${giong?'':'hidden'}>Nghe kể chuyện</button><button class="nut nhat dong">Đóng</button></div></dialog>`;
   const than={
    doc:a=>`<ul class="bai">${a.map(y=>`<li>${fmt(y)}</li>`).join('')}</ul><button class="nut nhat doc" ${giong?'':'hidden'}>Nghe đọc bài</button>${o('thuoc',S.thuoc[k+i],'Bạn đọc thuộc rồi')}`,
    hinh:a=>`<ul class="luoi">${THE[k][i].map(([h,c],j)=>`<li><button class="the" data-hinh="${j+1}" ${che==='hien'?'':`aria-expanded="false" aria-label="Hình ${j+1}, nhấn để xem chữ"`}>${tranh(h,j)}<span class="chu" ${che==='hien'?'':'hidden'}>${esc(c)}</span></button></li>`).join('')}</ul>
     <div class="phai"><div class="kieu" role="group" aria-label="Che bài">${[['hien','Hiện hết'],['tu','Che từ khóa'],['het','Che hết']].map(([c,t])=>`<button data-che="${c}" aria-pressed="${c===che}">${t}</button>`).join('')}</div>
-    <p class="nhac">Nhấn vào hình hoặc ô che để xem chữ.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}</div>`,
+    ${CHUYEN[k+i]?'<button class="nut vang mo-chuyen">Đọc chuyện vui để nhớ</button>':''}<p class="nhac">Nhấn vào hình hoặc ô che để xem chữ.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}</div>`,
    tra:()=>`<div class="trai">${SR?'<button class="nut hong ghi">Bạn đọc, máy ghi chữ</button>':'<p class="warn">Trình duyệt này chưa nghe được giọng nói. Hãy mở bằng Edge hoặc Chrome, hoặc gõ câu trả lời.</p>'}
     <textarea rows="4" aria-label="Câu trả lời của bạn" placeholder="Bạn đọc tới đâu, chữ hiện ra tới đó. Bạn cũng có thể tự gõ."></textarea>
     <p class="nhac">${SR?'Bấm nút hồng rồi đọc to, rõ. Đọc xong bấm lại nút đó, máy chấm điểm ngay.':'Gõ xong thì bấm Chấm điểm.'}</p><p class="bao" role="status"></p>
@@ -873,14 +893,15 @@ function hocBai(k){
     <div class="noi"><section class="de"><div><p>Câu ${i+1}, ${esc(nhom[i])}</p><h2>${esc(q)}</h2></div><span class="nho" aria-hidden="true">${VE('',THU[i%THU.length])}</span></section>
     <div class="buoc" role="group" aria-label="Cách học">${[['doc','Đọc bài'],['hinh','Xem hình'],['tra','Trả bài']].map(([b,c])=>`<button data-buoc="${b}" aria-pressed="${b===buoc}">${c}<small>${t[b]}</small></button>`).join('')}</div>
     <section class="bang ${buoc}">${than[buoc](a)}</section></div>
-    ${nhom[i]==='Lịch sử'?`<dialog class="moc" aria-label="Dòng thời gian"><ol>${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol><button class="nut nhat dong">Đóng</button></dialog>`:''}`;
+    ${nhom[i]==='Lịch sử'?`<dialog class="moc" aria-label="Dòng thời gian"><ol>${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol><button class="nut nhat dong">Đóng</button></dialog>`:''}${CHUYEN[k+i]?hopChuyen(CHUYEN[k+i]):''}`;
+    const hc=sh.querySelector('.chuyen');if(hc)hc.onclose=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
     vua();sh.querySelector('.so-cau [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
     const ta=sh.querySelector('textarea');if(ta)ta.oninput=()=>{sh.querySelector('.cham').disabled=!ta.value.trim()};
     if(focus)sh.querySelector(focus)?.focus({preventScroll:true});
   }
   function vua(){ // chữ của bài tự nhỏ lại cho vừa khung
     const b=sh.querySelector('.bai');if(!b)return;b.style.fontSize='';if(innerWidth<901)return;
-    for(let c=20;c>14&&b.scrollHeight>b.clientHeight+1;)b.style.fontSize=--c+'px'}
+    for(let c=20;c>13&&b.scrollHeight>b.clientHeight+1;)b.style.fontSize=--c+'px'}
   document.fonts?.ready.then(()=>{if(sh.isConnected)vua()});onresize=()=>{if(sh.isConnected)vua()};
   const nhanBuoc=()=>{const t=trang();sh.querySelectorAll('[data-buoc]').forEach(b=>b.querySelector('small').textContent=t[b.dataset.buoc]);sh.querySelector(`[data-cau="${i}"]`).classList.toggle('xong',!!S.thuoc[k+i])};
   const toi=(j,f)=>{i=j;ve(f);if(innerWidth<901)sh.querySelector('.de').scrollIntoView({block:'start'})};
@@ -903,8 +924,10 @@ function hocBai(k){
     else if(s.che){che=s.che;ve(`[data-che="${che}"]`)}
     else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.hidden;t.hidden=!mo;b.setAttribute('aria-expanded',mo);if(mo)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`Hình ${s.hinh}, nhấn để xem chữ`);b.classList.remove('lat');void b.offsetWidth;b.classList.add('lat')}}
     else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho()}
+    else if(co('mo-chuyen')){const h=sh.querySelector('.chuyen');h.showModal();h.scrollTop=0}
+    else if(co('ke')){const c=CHUYEN[k+i];noi([c.ten,...c.canh.map(x=>`Năm ${x[1]}. ${x[2]}. ${x[3]} Mẹo nhớ năm: ${x[4]}`),'Câu thần chú: '+c.cau].join('. '))}
     else if(co('nut-moc'))sh.querySelector('.moc').showModal();
-    else if(co('dong'))sh.querySelector('.moc').close();
+    else if(co('dong'))b.closest('dialog').close();
     else if(co('doc')){const[q,a]=ds[i];noi(q+' '+a.join(' '))}
     else if(co('xoa'))ve('textarea');
     else if(co('cham')){tatMay();cham()}
@@ -916,10 +939,11 @@ function hocBai(k){
   sh.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('che')){e.preventDefault();moChe(e.target)}};
   ve();
 }
-function luyenTap(k){ // một đáp án: nhấn là ra kết quả; nhiều lựa chọn: bấm Chấm điểm
+const dangLuyen={}; // lượt đang làm của từng môn, để chuyển phần khác rồi quay lại vẫn làm tiếp
+function luyenTap(k,moi){ // ra hết mọi câu của môn; một đáp án: nhấn là ra kết quả; nhiều lựa chọn: bấm Chấm điểm
   const sh=khung(k,'luyen');
-  const w=q=>S.cau[q.id]===-1?0:q.id in S.cau?2:1;
-  const cs=mix(mix(D[k].hoi).sort((a,b)=>w(a)-w(b)).slice(0,10)).map(tao),tong=cs.length;let i=0;
+  if(moi||!dangLuyen[k])dangLuyen[k]=mix(D[k].hoi).map(tao);
+  const cs=dangLuyen[k],tong=cs.length,chua=()=>Math.max(0,cs.findIndex(c=>!c.done));let i=chua();
   function ve(){
     const c=cs[i];
     sh.innerHTML=`<p>Câu ${i+1} trong ${tong} câu</p><div class="bar"><i style="width:${cs.filter(x=>x.done).length/tong*100}%"></i></div><div class="q" id="q"></div>
@@ -935,8 +959,8 @@ function luyenTap(k){ // một đáp án: nhấn là ra kết quả; nhiều l�
   }
   function het(){const d=cs.filter(dung).length,bo=cs.filter(c=>!c.done).length;if(d===tong)mungTo(`${T()} tuyệt vời!`);
     sh.innerHTML=`<h2>Bạn đúng ${d}/${tong} câu</h2><p>${bo?`Còn ${bo} câu bạn chưa làm.`:d===tong?'Giỏi lắm! Bạn thử sang phần Kiểm tra nhé.':'Luyện thêm một lượt nữa để nhớ lâu hơn nhé.'}</p>
-    <div class="next" style="margin-left:0"><button class="btn" id="nua">Luyện 10 câu nữa</button><button class="btn alt" id="xem">Xem lại bài</button><a class="btn alt" href="#${k}/thi">Làm bài kiểm tra</a></div>`;
-    $('#nua').onclick=()=>luyenTap(k);$('#xem').onclick=()=>{i=0;ve()}}
+    <div class="next" style="margin-left:0"><button class="btn" id="xem">${bo?'Làm tiếp câu chưa làm':'Xem lại bài'}</button><button class="btn alt" id="nua">Làm lại từ đầu</button><a class="btn alt" href="#${k}/thi">Làm bài kiểm tra</a></div>`;
+    $('#nua').onclick=()=>luyenTap(k,true);$('#xem').onclick=()=>{i=chua();ve()}}
   ve();
 }
 /* Đề kiểm tra: 5 câu trắc nghiệm (5 điểm) và 3 câu tự luận (5 điểm).
