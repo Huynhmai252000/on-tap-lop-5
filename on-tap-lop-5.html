@@ -164,15 +164,15 @@ body[data-s=cong]{background-color:#b93a63;background-image:linear-gradient(#fff
 [data-s=cong] .tabs{padding:0 0 14px;gap:0}
 [data-s=cong] .tabs a{flex:1;text-align:center;border:0;border-radius:0;padding:13px 26px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
 [data-s=cong] .tabs a[aria-current]{background:#5e1230}
-/* Tin học: cửa sổ File Explorer, tab là cây thư mục bên trái */
+/* Tin học: cửa sổ máy tính, tab là các thư mục nằm ngang */
 body[data-s=tin]{background:#1a5a9e}
 [data-s=tin] .top{background:#e6f1fd;margin:0;padding:12px 20px;border-radius:12px 12px 0 0}
 [data-s=tin] .top svg{width:84px;height:74px}[data-s=tin] .top>div{display:flex;flex:1;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px}[data-s=tin] .top .back{margin:0}
-[data-s=tin] .than-vo{display:grid;grid-template-columns:210px minmax(0,1fr);background:#fff;border-radius:0 0 12px 12px}
-[data-s=tin] .tabs{flex-direction:column;padding:22px 10px;border-right:2px solid var(--line2)}
-[data-s=tin] .tabs a{border:0;border-radius:6px;background:none;display:flex;gap:10px;align-items:center;padding:10px 12px}
+[data-s=tin] .than-vo{background:#fff;border-radius:0 0 12px 12px}
+[data-s=tin] .tabs{background:#e6f1fd;padding:0 20px;gap:6px;border-bottom:3px solid var(--cd)}
+[data-s=tin] .tabs a{flex:1;justify-content:center;border:0;border-radius:8px 8px 0 0;background:#fff;display:flex;gap:10px;align-items:center;padding:12px}
 [data-s=tin] .tabs a::before{content:"";width:24px;height:18px;background:#f3b32c;border-radius:2px;clip-path:polygon(0 0,40% 0,52% 20%,100% 20%,100% 100%,0 100%);flex:none}
-[data-s=tin] .tabs a[aria-current]{background:#cfe5fc;color:#123f70}
+[data-s=tin] .tabs a[aria-current]{background:var(--cd);color:#fff}
 [data-s=tin] .sheet{border:0;padding-top:26px}
 [data-s=tin] .modes button,[data-s=tin] .hinh li,[data-s=tin] .btn{border-radius:4px}
 @media(max-width:900px){.books{grid-template-columns:1fr 1fr}}
@@ -181,7 +181,7 @@ body[data-s=tin]{background:#1a5a9e}
   .books{gap:18px}.book{border-left-width:10px;padding:12px 10px;min-height:0}.book svg{height:96px}.tag b{font-size:17px}
   .tabs{padding-left:8px;gap:4px}.tabs a{padding:9px 11px;font-size:16px}.sheet{border-left-width:8px;padding-top:24px}
   .label .row{flex-wrap:wrap}.top svg{width:84px;height:74px}[data-s=cong] .top svg{width:84px}[data-s=khoa] .tabs{gap:6px}[data-s=khoa] .tabs a{padding:10px 13px}[data-s=cong] .tabs a{padding:12px 16px}
-  [data-s=tin] .than-vo{display:block}[data-s=tin] .tabs{flex-direction:row;border:0;border-bottom:2px solid var(--line2);padding:8px}[data-s=tin] .tabs a{padding:8px;gap:6px;font-size:15px}[data-s=tin] .tabs a::before{display:none}
+  [data-s=tin] .tabs{padding:0 8px;gap:4px}[data-s=tin] .tabs a{padding:10px 4px;font-size:15px}[data-s=tin] .tabs a::before{display:none}
   [data-s=tin] .top{padding:10px 12px;gap:10px}[data-s=tin] .top svg{width:54px;height:48px}[data-s=tin] .top h1{white-space:nowrap}
   .modes{grid-template-columns:1fr}.hinh{grid-template-columns:1fr 1fr}.the{padding:12px 8px}.ra{font-size:16px}.tranh{font-size:32px}.score{padding:12px 18px;gap:16px}
   .cols{gap:8px}.cols .opt{padding:9px;gap:8px;font-size:16px}
