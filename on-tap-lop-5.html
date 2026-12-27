@@ -92,6 +92,12 @@ h1,h2,h3,p,ul,ol{margin:0}
 .opt.bad{border-color:var(--red);background:var(--redbg)}
 .opt.bad small{color:var(--red)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* Câu nối: mỗi cặp một màu */
+.cap0{--n:#c5efcd;--v:#1c7a38}.cap1{--n:#ffe88a;--v:#876000}.cap2{--n:#ffcbe0;--v:#b0205f}.cap3{--n:#c4e2ff;--v:#1a5fa8}.cap4{--n:#e0d1ff;--v:#6737b5}
+.noi-cap .opt[class*=cap]{background:var(--n);border-color:var(--v);color:var(--text)}
+.noi-cap .opt[class*=cap] em{background:var(--v);border-color:var(--v);color:#fff}
+.noi-cap .dang{box-shadow:0 0 0 4px var(--v)}
+.noi-cap small{white-space:normal;text-align:right;line-height:1.25}
 .srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
 .srow>span{flex:1 1 150px}
 .srow .opt{width:auto;padding:7px 14px}
@@ -758,7 +764,7 @@ function dung(c){const q=c.q,v=c.v;
   if(q.t==='p')return q.a.every((_,i)=>v[i]===i);
   return q.a.every((x,i)=>v[i]===x[1]);
 }
-const HD={m:'',n:'Có nhiều đáp án đúng, bạn chọn hết nhé.',o:'Bấm lần lượt từ thứ nhất đến cuối cùng. Bấm lại để bỏ chọn.',p:'Bấm một ô bên trái, rồi bấm ô phù hợp bên phải.',s:'Chọn một nhóm cho mỗi dòng.'};
+const HD={m:'',n:'Có nhiều đáp án đúng, bạn chọn hết nhé.',o:'Bấm lần lượt từ thứ nhất đến cuối cùng. Bấm lại để bỏ chọn.',p:'Bấm một ô bên trái, rồi bấm ô phù hợp bên phải. Hai ô nối với nhau có cùng màu.',s:'Chọn một nhóm cho mỗi dòng.'};
 function nut(k,em,t,cls,sm,dis,pr){return `<button class="opt ${cls}" data-k="${k}" aria-pressed="${!!pr}" ${dis?'disabled':''}>${em===null?'':`<em>${em}</em>`}<span>${esc(t)}</span>${sm?`<small>${sm}</small>`:''}</button>`}
 function veCau(c,so){
   const q=c.q,d=c.done;let h='';
@@ -769,8 +775,9 @@ function veCau(c,so){
     h='<div class="opts">'+(d?q.a.map((_,i)=>i):c.ord).map(i=>{const x=c.v.indexOf(i),has=x>=0;
       return nut(i,d?i+1:has?x+1:'',q.a[i],d?(x===i?'good':'bad'):has?'sel':'',d&&x!==i?(has?'Bạn xếp số '+(x+1):'Chưa xếp'):'',d,has)}).join('')+'</div>';
   }else if(q.t==='p'){
-    h='<div class="cols"><div class="opts">'+q.a.map((x,i)=>nut('L'+i,i+1,x[0],d?(c.v[i]===i?'good':'bad'):c.cur===i?'sel':'','',d,c.cur===i)).join('')+'</div><div class="opts">'+
-      c.ord.map(i=>{const w=Object.keys(c.v).find(z=>c.v[z]===i);return nut('R'+i,d?i+1:w!==undefined?+w+1:'',q.a[i][1],d?(c.v[i]===i?'good':'bad'):w!==undefined?'sel':'','',d,w!==undefined)}).join('')+'</div></div>';
+    // mỗi ô bên trái một màu, ô bên phải nối với nó mang cùng màu; chấm xong thì hiện màu của cặp đúng
+    h='<div class="cols noi-cap"><div class="opts">'+q.a.map((x,i)=>nut('L'+i,i+1,x[0],`cap${i%5} ${!d&&c.cur===i?'dang':''}`,d?(c.v[i]===i?'✓':'✗'):'',d,c.cur===i)).join('')+'</div><div class="opts">'+
+      c.ord.map(i=>{const w=Object.keys(c.v).find(z=>c.v[z]===i),co=w!==undefined;return nut('R'+i,d?i+1:co?+w+1:'',q.a[i][1],d?`cap${i%5}`:co?`cap${w%5}`:'',d?(c.v[i]===i?'✓':co?`✗ Bạn nối ô ${+w+1}`:'✗ Chưa nối'):'',d,co)}).join('')+'</div></div>';
   }else{
     h='<div style="margin-top:10px">'+c.ord.map(i=>`<div class="srow" role="group" aria-label="${esc(q.a[i][0])}"><span>${esc(q.a[i][0])}</span>`+q.k.map((t,j)=>{const sel=c.v[i]===j,ok=q.a[i][1]===j;
       return nut(i+'_'+j,null,t,d?(ok?'good':sel?'bad':''):sel?'sel':'',d?(ok?'✓':sel?'✗':''):'',d,sel)}).join('')+'</div>').join('')+'</div>';
