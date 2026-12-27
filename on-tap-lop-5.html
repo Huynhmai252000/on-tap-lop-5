@@ -73,8 +73,6 @@ h1,h2,h3,p,ul,ol{margin:0}
 .time b{display:block;font-size:18px;color:var(--cd)}
 
 /* Câu hỏi */
-.bar{height:10px;background:var(--cl);border-radius:5px;overflow:hidden;margin:8px 0 28px}
-.bar i{display:block;height:100%;background:var(--cd);transition:width .3s}
 .q{max-width:760px;margin:0 auto}
 .q+.q{border-top:1px solid var(--line2);margin-top:30px;padding-top:28px}
 .q h3{font-size:21px;line-height:1.45;font-weight:600;margin-bottom:6px}
@@ -98,6 +96,14 @@ h1,h2,h3,p,ul,ol{margin:0}
 .noi-cap .opt[class*=cap] em{background:var(--v);border-color:var(--v);color:#fff}
 .noi-cap .dang{box-shadow:0 0 0 4px var(--v)}
 .noi-cap small{white-space:normal;text-align:right;line-height:1.25}
+/* Trắc nghiệm: cột ô số bên trái, làm rồi thì tô vào */
+.lt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:start}
+.o-so{display:grid;grid-template-columns:repeat(3,42px);gap:8px 12px}
+.o-so button{width:42px;height:42px;padding:0;border-radius:50%;border:2px solid #8a90ab;background:#fff;color:var(--text);font-weight:600;font-size:16px}
+.o-so .dung{background:#1c7a38;border-color:#1c7a38;color:#fff}.o-so .sai{background:var(--red);border-color:var(--red);color:#fff}
+.o-so [aria-current]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--cd)}
+.dem{margin-top:14px;font-weight:600;font-size:16px}#cau .q{margin:14px 0 0}#cau .next{margin-left:0}#cau h2{margin-top:0}
+@media(max-width:900px){.lt{grid-template-columns:minmax(0,1fr);gap:20px}.o-so{display:flex;flex-wrap:wrap;gap:9px}.o-so button{width:38px;height:38px}.dem{margin-top:10px}}
 .srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
 .srow>span{flex:1 1 150px}
 .srow .opt{width:auto;padding:7px 14px}
@@ -940,28 +946,35 @@ function hocBai(k){
   ve();
 }
 const dangLuyen={}; // lượt đang làm của từng môn, để chuyển phần khác rồi quay lại vẫn làm tiếp
-function luyenTap(k,moi){ // ra hết mọi câu của môn; một đáp án: nhấn là ra kết quả; nhiều lựa chọn: bấm Chấm điểm
+function luyenTap(k,ds){ // ra hết mọi câu của môn, hoặc chỉ những câu trong ds khi làm lại câu sai
   const sh=khung(k,'luyen');
-  if(moi||!dangLuyen[k])dangLuyen[k]=mix(D[k].hoi).map(tao);
-  const cs=dangLuyen[k],tong=cs.length,chua=()=>Math.max(0,cs.findIndex(c=>!c.done));let i=chua();
+  if(ds||!dangLuyen[k]){dangLuyen[k]=mix(ds||D[k].hoi).map(tao);dangLuyen[k].lai=!!ds&&ds!==D[k].hoi}
+  const cs=dangLuyen[k],tong=cs.length,chua=()=>Math.max(0,cs.findIndex(c=>!c.done)),sai=()=>cs.filter(c=>c.done&&!dung(c));let i=chua();
+  sh.innerHTML='<div class="lt"><aside><nav class="o-so" aria-label="Chọn câu"></nav><p class="dem" role="status"></p></aside><div id="cau"></div></div>';
+  function cot(){ // ô số: chưa làm để trống, làm rồi thì tô màu
+    $('.o-so').innerHTML=cs.map((c,j)=>{const x=c.done?dung(c)?'dung':'sai':'';return `<button data-so="${j}" class="${x}" ${j===i?'aria-current="true"':''} aria-label="Câu ${j+1}, ${x==='dung'?'làm đúng':x?'làm sai':'chưa làm'}">${j+1}</button>`}).join('');
+    const n=cs.filter(c=>c.done).length;$('.dem').textContent=n<tong?`Đã làm ${n}/${tong} câu`:'Đã làm đủ hết các câu'}
+  $('.o-so').onclick=e=>{const b=e.target.closest('[data-so]');if(b){i=+b.dataset.so;ve()}};
   function ve(){
-    const c=cs[i];
-    sh.innerHTML=`<p>Câu ${i+1} trong ${tong} câu</p><div class="bar"><i style="width:${cs.filter(x=>x.done).length/tong*100}%"></i></div><div class="q" id="q"></div>
+    const c=cs[i];cot();
+    $('#cau').innerHTML=`<p>${cs.lai?'Làm lại câu sai: câu':'Câu'} ${i+1} trong ${tong} câu</p><div class="q" id="q"></div>
     <div class="next ba"><button class="btn alt" id="truoc" ${i?'':'disabled'}>Câu trước</button><span id="giua"></span><button class="btn" id="tiep">${i+1<tong?'Câu tiếp theo':'Xem kết quả'}</button></div>`;
-    const giua=()=>{const sai=c.done&&!dung(c);
-      $('#giua').innerHTML=sai?`<button class="btn alt" id="pt" aria-expanded="${!!c.mo}">${c.mo?'Ẩn phân tích':'Xem phân tích đáp án'}</button>`:!c.done&&c.q.t!=='m'?`<button class="btn" id="cham" ${du(c)?'':'disabled'}>Chấm điểm</button>`:'';
+    const giua=()=>{const s=c.done&&!dung(c);
+      $('#giua').innerHTML=s?`<button class="btn alt" id="pt" aria-expanded="${!!c.mo}">${c.mo?'Ẩn phân tích':'Xem phân tích đáp án'}</button>`:!c.done&&c.q.t!=='m'?`<button class="btn" id="cham" ${du(c)?'':'disabled'}>Chấm điểm</button>`:'';
       if($('#pt'))$('#pt').onclick=()=>{c.mo=!c.mo;c.ve();giua();$('#pt').focus({preventScroll:true})};
       if($('#cham'))$('#cham').onclick=cham};
-    const cham=()=>{c.done=true;ghi(c);c.ve();giua();sh.querySelector('.bar i').style.width=cs.filter(x=>x.done).length/tong*100+'%';
+    const cham=()=>{c.done=true;ghi(c);c.ve();giua();cot();
       if(dung(c))mungNho();else meo('buon',CO_VU());$('#tiep').focus({preventScroll:true})};
     gan($('#q'),c,0,()=>{if(c.q.t==='m')cham();else giua()});giua();
     $('#truoc').onclick=()=>{i--;ve()};$('#tiep').onclick=()=>{if(i+1<tong){i++;ve()}else het()};
   }
-  function het(){const d=cs.filter(dung).length,bo=cs.filter(c=>!c.done).length;if(d===tong)mungTo(`${T()} tuyệt vời!`);
-    sh.innerHTML=`<h2>Bạn đúng ${d}/${tong} câu</h2><p>${bo?`Còn ${bo} câu bạn chưa làm.`:d===tong?'Giỏi lắm! Bạn thử sang phần Kiểm tra nhé.':'Luyện thêm một lượt nữa để nhớ lâu hơn nhé.'}</p>
-    <div class="next" style="margin-left:0"><button class="btn" id="xem">${bo?'Làm tiếp câu chưa làm':'Xem lại bài'}</button><button class="btn alt" id="nua">Làm lại từ đầu</button><a class="btn alt" href="#${k}/thi">Làm bài kiểm tra</a></div>`;
-    $('#nua').onclick=()=>luyenTap(k,true);$('#xem').onclick=()=>{i=chua();ve()}}
-  ve();
+  function het(){const s=sai(),bo=cs.map((c,j)=>c.done?0:j+1).filter(Boolean),d=tong-s.length-bo.length;i=-1;cot();if(d===tong)mungTo(`${T()} tuyệt vời!`);
+    $('#cau').innerHTML=`<h2>Bạn đúng ${d}/${tong} câu</h2><p>${bo.length?`Bạn còn sót câu ${bo.join(', ')}.`:s.length?`Có ${s.length} câu sai, bạn làm lại nhé.`:'Giỏi lắm! Bạn thử sang phần Kiểm tra nhé.'}</p>
+    <div class="next" style="margin-left:0">${bo.length?'<button class="btn" id="sot">Làm câu còn sót</button>':''}${s.length?`<button class="btn ${bo.length?'alt':''}" id="lsai">Làm lại ${s.length} câu sai</button>`:''}<a class="btn ${bo.length||s.length?'alt':''}" href="#${k}/thi">Qua bài mới: Kiểm tra</a><button class="btn alt" id="nua">Làm lại từ đầu tất cả</button></div>`;
+    if(bo.length)$('#sot').onclick=()=>{i=chua();ve()};
+    if(s.length)$('#lsai').onclick=()=>luyenTap(k,s.map(c=>c.q));
+    $('#nua').onclick=()=>luyenTap(k,D[k].hoi)}
+  if(cs.every(c=>c.done))het();else ve();
 }
 /* Đề kiểm tra: 5 câu trắc nghiệm (5 điểm) và 3 câu tự luận (5 điểm).
    Ưu tiên câu chưa có trong các đề đã nộp, nên làm lần lượt sẽ đi hết mọi câu của môn. */
