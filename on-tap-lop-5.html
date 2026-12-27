@@ -114,6 +114,11 @@ h1,h2,h3,p,ul,ol{margin:0}
 .warn{color:var(--red);font-weight:500}
 .q ul.y{list-style:none;padding:0;margin:12px 0 0}
 .loi textarea[readonly]{background:var(--cl)}
+/* Nút tắt, mở tiếng và chú mèo */
+#goc{position:fixed;top:14px;right:14px;z-index:8;display:flex;flex-direction:column;gap:8px}
+#goc button{width:50px;height:50px;border-radius:50%;border:3px solid #35217a;background:#fff;color:#35217a;padding:8px;line-height:0}
+#goc button:hover{background:#efedfb}
+@media(max-width:1180px){#goc{position:absolute}body:not([data-s]) #goc{flex-direction:row}body:not([data-s]) .wrap{padding-top:80px}[data-s=tin] #goc{top:40px;right:40px;flex-direction:row}}
 /* Chú mèo */
 #meo{position:fixed;right:14px;bottom:8px;z-index:8;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 #conmeo{pointer-events:auto;background:none;border:0;padding:0;width:104px;flex:none;line-height:0;border-radius:20px}
@@ -180,7 +185,7 @@ body[data-s=cong]{background-color:#b93a63;background-image:linear-gradient(#fff
 /* Tin học: cửa sổ máy tính, tab là các thư mục nằm ngang */
 body[data-s=tin]{background:#1a5a9e}
 [data-s=tin] .top{background:#e6f1fd;margin:0;padding:12px 20px;border-radius:12px 12px 0 0}
-[data-s=tin] .top svg{width:84px;height:74px}[data-s=tin] .top>div{display:flex;flex:1;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px}[data-s=tin] .top .back{margin:0}
+[data-s=tin] .top svg{width:84px;height:74px}
 [data-s=tin] .than-vo{background:#fff;border-radius:0 0 12px 12px}
 [data-s=tin] .tabs{background:#e6f1fd;padding:0 20px;gap:6px;border-bottom:3px solid var(--cd)}
 [data-s=tin] .tabs a{flex:1;justify-content:center;border:0;border-radius:8px 8px 0 0;background:#fff;display:flex;gap:10px;align-items:center;padding:12px}
@@ -190,12 +195,12 @@ body[data-s=tin]{background:#1a5a9e}
 [data-s=tin] .modes button,[data-s=tin] .hinh li,[data-s=tin] .btn{border-radius:4px}
 @media(max-width:900px){.books{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){
-  .wrap{padding:18px 14px 130px}#conmeo{width:74px}#loimeo{margin-bottom:38px;font-size:16px;padding:8px 12px;max-width:210px}#dsai{margin-left:3px;padding:3px 6px;font-size:12px}.label{padding:26px 22px}
+  .wrap{padding:18px 14px 130px}#goc{top:12px;right:12px;gap:6px}#goc button{width:42px;height:42px;padding:6px}body:not([data-s]) .wrap{padding-top:66px}[data-s=tin] #goc{top:22px;right:22px;flex-direction:column}#conmeo{width:74px}#loimeo{margin-bottom:38px;font-size:16px;padding:8px 12px;max-width:210px}#dsai{margin-left:3px;padding:3px 6px;font-size:12px}.label{padding:26px 22px}
   .books{gap:18px}.book{border-left-width:10px;padding:12px 10px;min-height:0}.book svg{height:96px}.tag b{font-size:17px}
   .tabs{padding-left:8px;gap:4px}.tabs a{padding:9px 11px;font-size:16px}.sheet{border-left-width:8px;padding-top:24px}
   .label .row{flex-wrap:wrap}.top svg{width:84px;height:74px}[data-s=cong] .top svg{width:84px}[data-s=khoa] .tabs{gap:6px}[data-s=khoa] .tabs a{padding:10px 13px}[data-s=cong] .tabs a{padding:12px 16px}
   [data-s=tin] .tabs{padding:0 8px;gap:4px}[data-s=tin] .tabs a{padding:10px 4px;font-size:15px}[data-s=tin] .tabs a::before{display:none}
-  [data-s=tin] .top{padding:10px 12px;gap:10px}[data-s=tin] .top svg{width:54px;height:48px}[data-s=tin] .top h1{white-space:nowrap}
+  [data-s=tin] .top{padding:10px 12px;gap:12px}
   .modes{grid-template-columns:1fr}.hinh{grid-template-columns:1fr 1fr}.the{padding:12px 8px}.ra{font-size:16px}.tranh{font-size:32px}.score{padding:12px 18px;gap:16px}
   .cols{gap:8px}.cols .opt{padding:9px;gap:8px;font-size:16px}
 }
@@ -209,6 +214,7 @@ body[data-s=tin]{background:#1a5a9e}
 </head>
 <body>
 <div id="app" class="wrap"></div>
+<div id="goc"><button id="tieng"></button><button id="nutmeo"></button></div>
 <div id="meo" hidden><p id="loimeo" role="status"></p><button id="conmeo" aria-label="Chú mèo"></button></div>
 <dialog id="hoiten"><form method="dialog"><div id="meohoi"></div><h2>Chào bạn! Bạn tên là gì?</h2><p>Viết tên vào đây, chú mèo sẽ gọi tên và vỗ tay cho bạn.</p>
 <input id="tenmoi" maxlength="40" autocomplete="off" aria-label="Tên của bạn" placeholder="Ví dụ: Mai"><div class="acts"><button class="btn" value="ok">Vào học</button><button class="btn alt" value="">Để sau</button></div></form></dialog>
@@ -501,7 +507,7 @@ function chamNoi(ds,loi){
 const tongDiem=kq=>Math.round(kq.reduce((a,x)=>a+x.p,0)/kq.length*20)/2;
 
 /* ===== LƯU TIẾN ĐỘ ===== */
-let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},saiTL:{},tat:false};
+let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},saiTL:{},tat:false,anMeo:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('vo-on-tap-5')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('vo-on-tap-5',JSON.stringify(S))}catch(e){}};
 for(const k in D)D[k].hoi.forEach((q,i)=>q.id=k+i);
@@ -520,14 +526,16 @@ const ghiTL=(id,d)=>{if(d>=8)delete S.saiTL[id];else S.saiTL[id]=1};
 let giong=null;
 const timGiong=()=>{giong=speechSynthesis.getVoices().find(v=>/^vi/i.test(v.lang))||null;document.querySelectorAll('.doc').forEach(b=>b.hidden=!giong)};
 if('speechSynthesis' in window){timGiong();speechSynthesis.addEventListener('voiceschanged',timGiong)}
-function noi(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));u.voice=giong;u.lang='vi-VN';u.rate=.95;u.volume=.6;speechSynthesis.speak(u)}
+// Có giọng Việt, hoặc máy (thường là điện thoại) không khai báo danh sách giọng nhưng vẫn đọc được theo ngôn ngữ
+const noiDuoc=()=>'speechSynthesis' in window&&(!!giong||!speechSynthesis.getVoices().length);
+function noi(t){if(!noiDuoc())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,'').replace(/→/g,', '));if(giong)u.voice=giong;u.lang='vi-VN';u.rate=.95;u.volume=.8;speechSynthesis.speak(u)}
 
 /* ===== KHEN VÀ ĐỘNG VIÊN ===== */
 const MAT=vui=>`<svg class="mat" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#ffd45c" stroke="#875600" stroke-width="3"/>${vui?'<path d="M17 28q5-8 10 0M37 28q5-8 10 0M17 38q15 19 30 0Z" fill="none" stroke="#5a3a00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M16 21l10-3M48 21l-10-3M23 47q9-7 18 0" fill="none" stroke="#5a3a00" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="29" r="3.5" fill="#5a3a00"/><circle cx="42" cy="29" r="3.5" fill="#5a3a00"/>'}</svg>`;
 const ngau=a=>a[Math.random()*a.length|0];
 const tenGoi=()=>{const t=S.ten.trim().split(/\s+/).pop();return t?t[0].toUpperCase()+t.slice(1):''};
 const goi=()=>tenGoi()?' '+tenGoi():'';
-const KHEN=()=>{const t=tenGoi();return ngau(t?[`${t} giỏi quá!`,`${t} thật tuyệt vời!`,`Bạn ${t} giỏi lắm!`,`Đúng rồi! Hoan hô bạn ${t}!`]:['Bạn giỏi quá!','Thật tuyệt vời!','Đúng rồi! Hoan hô bạn!'])};
+const KHEN=()=>{const t=tenGoi();return ngau(t?[`Bạn ${t} giỏi quá!`,`Bạn ${t} thật tuyệt vời!`,`Bạn ${t} giỏi lắm!`,`Đúng rồi! Hoan hô bạn ${t}!`]:['Bạn giỏi quá!','Thật tuyệt vời!','Đúng rồi! Hoan hô bạn!'])};
 const CO_VU=()=>{const t=tenGoi(),a=t?t+' ơi, ':'';const c=ngau([`${t?'Bạn '+t:'Bạn'} coi kĩ lại nhé!`,a+'đọc cẩn thận lại nhé!',a+'làm lại thử xem nào!']);return c[0].toUpperCase()+c.slice(1)};
 /* Chú mèo góc dưới bên phải. kieu: '' bình thường, 'vui', 'buon' */
 const MEO=k=>`<svg viewBox="0 0 120 124" aria-hidden="true"><g stroke="#5b2f12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -538,13 +546,33 @@ const MEO=k=>`<svg viewBox="0 0 120 124" aria-hidden="true"><g stroke="#5b2f12" 
  <path d="M10 50l16 3M10 63l16-3M110 50l-16 3M110 63l-16-3" fill="none" stroke-width="2"/>
  ${k==='vui'?'<path d="M36 47q7-9 14 0M70 47q7-9 14 0" fill="none" stroke-width="4"/><path d="M50 60q10 16 20 0Z" fill="#c2304a"/>':k==='buon'?'<path d="M36 35l11-4M84 35l-11-4" fill="none"/><g fill="#3b1d0a" stroke="none"><circle cx="43" cy="46" r="6"/><circle cx="77" cy="46" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="44" r="2.2"/><circle cx="79" cy="44" r="2.2"/></g><path d="M53 68q7-6 14 0" fill="none"/>':'<g fill="#3b1d0a" stroke="none"><circle cx="43" cy="45" r="6"/><circle cx="77" cy="45" r="6"/></g><g fill="#fff" stroke="none"><circle cx="45" cy="43" r="2.2"/><circle cx="79" cy="43" r="2.2"/></g><path d="M52 63q4 5 8 0 4 5 8 0" fill="none"/>'}
  <path d="M56 54h8l-4 5Z" fill="#ff7f92" stroke-width="2"/><path d="M34 81q26 13 52 0" fill="none" stroke="#35217a" stroke-width="8"/>${k==='vui'?'<g class="tay1"><path d="M30 104q2-10 12-12" fill="none" stroke-width="13"/><path d="M30 104q2-10 12-12" fill="none" stroke="#f8b05c" stroke-width="8"/><circle cx="45" cy="91" r="9" fill="#fff3df"/></g><g class="tay2"><path d="M90 104q-2-10-12-12" fill="none" stroke-width="13"/><path d="M90 104q-2-10-12-12" fill="none" stroke="#f8b05c" stroke-width="8"/><circle cx="75" cy="91" r="9" fill="#fff3df"/></g>':''}</g></svg>`;
+function keuMeo(buon){ // máy không có giọng Việt thì mèo kêu "meo"
+  try{
+    loa=loa||new (window.AudioContext||window.webkitAudioContext)();loa.resume();
+    const t=loa.currentTime+.25,o=loa.createOscillator(),l=loa.createBiquadFilter(),g=loa.createGain(),c=buon?.8:1;
+    o.type='sawtooth';o.frequency.setValueAtTime(480*c,t);o.frequency.linearRampToValueAtTime(760*c,t+.15);o.frequency.linearRampToValueAtTime(420*c,t+.55);
+    l.type='bandpass';l.Q.value=2.5;l.frequency.setValueAtTime(800,t);l.frequency.linearRampToValueAtTime(1900,t+.18);l.frequency.linearRampToValueAtTime(700,t+.55);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.08);g.gain.linearRampToValueAtTime(0,t+.58);
+    o.connect(l).connect(g).connect(loa.destination);o.start(t);o.stop(t+.6);
+  }catch(e){}
+}
+function veTieng(){const b=$('#tieng'),n=S.tat?'Bật tiếng':'Tắt tiếng';b.title=n;b.setAttribute('aria-label',n);
+  b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h6l8-7v22l-8-7H4Z" fill="currentColor"/><path d="${S.tat?'M22 12l7 8M29 12l-7 8':'M22 11q4 5 0 10M26 7q7 9 0 18'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`}
+$('#tieng').onclick=()=>{S.tat=!S.tat;save();veTieng();
+  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Mèo im lặng rồi nha!')}else meo('vui',`${tenGoi()?'Bạn '+tenGoi():'Bạn'} ơi, mèo nói được rồi nè!`)};
+function veNutMeo(){const b=$('#nutmeo'),n=S.anMeo?'Mở chú mèo':'Tắt chú mèo';b.title=n;b.setAttribute('aria-label',n);
+  b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5l6 4q5-2 10 0l6-4v13q0 10-11 10T5 18Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/>${S.anMeo?'<path d="M3 29 29 3" stroke="#fff" stroke-width="7"/><path d="M3 29 29 3" stroke="#cf1f35" stroke-width="3.5" stroke-linecap="round"/>':''}</svg>`}
+$('#nutmeo').onclick=()=>{S.anMeo=!S.anMeo;save();veNutMeo();if(S.anMeo&&'speechSynthesis' in window)speechSynthesis.cancel();
+  meo('vui',`Mèo quay lại rồi nè, ${tenGoi()?'bạn '+tenGoi():'bạn'} ơi!`)};
 let henMeo=0;
 function meo(kieu,loi){
-  clearTimeout(henMeo);const m=$('#meo');m.hidden=false;$('#conmeo').innerHTML=MEO(kieu);
+  clearTimeout(henMeo);const m=$('#meo');m.hidden=S.anMeo;if(S.anMeo)return;$('#conmeo').innerHTML=MEO(kieu);
   $('#loimeo').textContent=loi||'';$('#loimeo').hidden=!loi;m.className='';
   if(!loi)return;
   void m.offsetWidth;m.className=kieu;
-  if(giong&&!S.tat)setTimeout(()=>noi(loi),kieu==='vui'?500:0);
+  if(!S.tat&&!may){ // không nói khi máy đang nghe micro
+    if(noiDuoc())setTimeout(()=>{if(!S.tat&&!may)noi(loi)},kieu==='vui'?500:0);else keuMeo(kieu==='buon');
+  }
   henMeo=setTimeout(()=>meo(''),7000);
 }
 $('#conmeo').onclick=()=>meo('',ngau([`${tenGoi()?'Bạn '+tenGoi():'Bạn'} cố lên nhé!`,'Meo! Mình học cùng bạn nè.','Đọc kĩ câu hỏi trước khi trả lời nhé!']));
@@ -645,9 +673,8 @@ function trangDau(){
    <div class="row"><label for="ten">Họ và tên:</label><input id="ten" maxlength="40" autocomplete="off" placeholder="Bạn viết tên ở đây" value="${esc(S.ten)}"><span>Lớp 5</span></div></header>
    <main class="books">${Object.keys(D).map(k=>{const t=demThuoc(k),l=bai(k).length;return `<a class="book" data-s="${k}" href="#${k}/hoc"><svg viewBox="0 0 160 140" aria-hidden="true">${PIC[k]}</svg>
    <div class="tag"><b>${D[k].ten}</b><span>${t?`Đã thuộc ${t}/${l} câu`:`${l} câu cần học`}${k in S.diem?`<br>Điểm cao nhất: ${vn(S.diem[k])}`:''}</span></div></a>`}).join('')}</main>
-   <p class="foot"><span>Kết quả được lưu trên máy này. <button class="link" id="tieng"></button> <button class="link" id="xoa">Xóa kết quả để học lại từ đầu</button></span></p>`;
+   <p class="foot"><span>Kết quả được lưu trên máy này. <button class="link" id="xoa">Xóa kết quả để học lại từ đầu</button></span></p>`;
   $('#ten').oninput=e=>{S.ten=e.target.value;save()};
-  const nt=()=>$('#tieng').textContent=S.tat?'Bật tiếng':'Tắt tiếng';nt();$('#tieng').onclick=()=>{S.tat=!S.tat;if(S.tat&&'speechSynthesis' in window)speechSynthesis.cancel();save();nt()};
   $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.de={};S.saiTL={};save();trangDau()}};
 }
 function khung(k,tab){
@@ -837,7 +864,7 @@ function di(){
   else hocBai(k);
   meo('');window.scrollTo(0,0);hoiTen();
 }
-addEventListener('hashchange',di);di();
+veTieng();veNutMeo();addEventListener('hashchange',di);di();
 </script>
 </body>
 </html>
