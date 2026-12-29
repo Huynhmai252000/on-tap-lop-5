@@ -317,6 +317,21 @@ body:has(#meo[hidden]) .nho{display:none}
   .buoc button{display:flex;gap:10px;justify-content:center;align-items:baseline}
   .bai{line-height:1.5}.bai li{padding:2px 4px}.phai{gap:6px}.tra .trai .nhac{display:none}
 }
+/* Đọc từng mảnh: dải hình ở trên, hình lớn và một đoạn ngắn ở giữa */
+.dai-hinh{display:flex;gap:8px;overflow-x:auto;padding:5px;margin:-5px -5px 9px}
+.dai-hinh button{position:relative;flex:1 0 46px;max-width:76px;height:50px;padding:0;border:3px solid #dfe3f5;border-radius:12px;background:#fff;color:#1f2547;font-size:16px}
+.dai-hinh .canh{height:100%;flex:none;gap:1px;border-radius:9px;container-type:normal}.dai-hinh .canh i,.dai-hinh .canh.cam i{font-size:19px}.dai-hinh .canh .n3{font-size:15px}.dai-hinh .canh b,.dai-hinh .canh .dai{font-size:14px}.dai-hinh .canh svg{width:36px;height:36px}
+.dai-hinh [aria-current]{border-color:#1f2547;box-shadow:0 0 0 2px #1f2547}.dai-hinh .ca-bai{flex:0 0 78px;max-width:none}
+.dai-hinh .nho-roi{border-color:var(--ok)}.dai-hinh .nho-roi::after{content:"✓";position:absolute;right:-5px;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;line-height:20px}
+.mieng .canh{height:180px;border-radius:20px;container-type:size;animation:lat .35s ease-out}
+.mieng .canh i{font-size:min(130px,60cqh)}.mieng .canh .n2{font-size:min(110px,52cqh,36cqw)}.mieng .canh .n3{font-size:min(80px,40cqh,27cqw)}.mieng .canh b{font-size:min(110px,56cqh)}.mieng .canh .dai{font-size:min(64px,40cqh,15cqw)}.mieng .canh svg{width:min(220px,88cqh);height:min(220px,88cqh)}
+.loi-manh{font-size:25px;line-height:1.65;font-weight:600;color:#1f2547;padding:16px 4px;text-wrap:pretty}
+.lam{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lam .nut{margin:0}@media(max-width:900px){.lam .vang{grid-column:1/-1}.lam [hidden]+.nut{grid-column:1/-1}.mieng .canh{height:140px}}
+@media(min-width:901px){
+  .bang.doc.manh{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.dai-hinh,.mieng,.lam{grid-column:1/-1}.dai-hinh{margin:-5px}
+  .mieng{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:26px;align-items:center;min-height:0}.mieng .canh{height:100%}.loi-manh{font-size:28px;padding:0}
+  .lam{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+}
 .sheet.san>.chuyen{margin:auto;max-width:min(1040px,94vw);padding:14px 22px;font-size:17px;line-height:1.45}
 .chuyen h2{margin:0;font-size:24px}.chuyen p{margin:0}
 .chuyen ol{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
@@ -532,6 +547,25 @@ const CHUYEN={cong2:{ten:'Chuyến tàu đi dự tiệc của bạn Beo',canh:[
  ['💡🎨','1879','Bóng đèn sợi đốt: Tô-mát Ê-đi-xơn','Tới nơi thì trời tối thui, bóng đèn bật sáng. Beo bưng *tô* chè *mát* lạnh ra mời, rồi rủ: “*Ê, đi sơn* nhà đón tiệc nào!”','Số *6* của 1876 leo lên trần treo bóng đèn, lộn đầu xuống thành số *9*.'],
  ['🚗','1886','Ô tô đầu tiên: Các Ben','Tiệc tan, ô tô tới đón, bấm còi “*ben ben!*”. Bác tài gọi: “*Các ben* ơi, lên xe về nhà!”','Hai số *8* là bốn bánh xe, số *6* là vô lăng.']],
  cau:'Oát oát, a lô, ê đi sơn, ben ben!'}};
+/* Chia bài thành mảnh nhỏ: hình=mấy chữ mở đầu của mảnh. Chữ được cắt thẳng từ bài ở trên nên luôn đúng nguyên văn. */
+const MANH={tin:`📚🔤=Máy tính hỗ trợ|🎮💬=*giải trí|👥💻=*hợp tác nhóm|🖼️🐱=và *tạo sản phẩm|🌟=Sử dụng máy tính|⬅️➡️=thực hành
+🖥️🥇=Khi truy cập|📑=thông tin thường|🏠🔍=và có nút|🔎⌨️=Hai cách|📧💾=Chia sẻ tệp|⏏️=Khi dùng USB
+🧩🔍=Thu thập|✅🎯=để *đưa ra|👥💬=Khi làm việc nhóm|🤝=và *hợp tác
+⏱️🔍=Cấu trúc cây|🏷️✨=Cần đặt tên|📄🕒=và phân loại|📁🔎=Công cụ|📂📍=có thể mở
+✅🚫=Bản quyền|✍️👤=Chỉ sử dụng|❓=*Sưu tầm*|✏️=*Phỏng theo*|🔒=Tôn trọng|!📔=không đồng tình
+🖱️🔤=Trong Microsoft|🎨🔠=để đổi|🖼️🔲=Nháy vào ảnh|↔️🖼️=để *thay đổi
+🧽=Vận dụng|📋📌=*sao chép*|↔️📄=*di chuyển*|🖼️🏷️=*chèn ảnh|📰=và *định dạng|🔎📤=*Kiểm tra
+🎨✏️=Phần mềm|💌=và *tạo sản phẩm|🧰🌈=Giao diện|🖍️=(*Color 1*|🧽🌈=*Color 2*|📄=và *Trang vẽ|⭕📏🪣=Các công cụ|🔲=*Select*|📋📌=*Copy/Paste*|🔄🔤=*Rotate*
+🔍📂=Sắp xếp|⏱️😊=*Tiết kiệm
+❌=Việc làm của Minh|📝👤=vì đã|!📋=Khuyên Minh|💪📝=cần *tôn trọng|✍️🏷️=và *ghi rõ
+❌=Việc làm của An|🔒💬=Vì An|📋💾=và *vi phạm
+📑🖥️=Hai cách|🔍⌨️=Sử dụng công cụ|🙋=Khi sử dụng|✍️=và *ghi rõ
+🖱️⬛=Bước 1|🏠🔤=Bước 2|#Arial 20=chọn phông|#B=nháy nút|🔴🔤=và chọn
+💭🎂=Bước 1|🖼️📏=Bước 2|🎈❤️=Bước 3|🔤💬=Bước 4|💾📁=Bước 5`};
+for(const k in MANH)MANH[k]=MANH[k].split('\n').map((d,i)=>{
+  const bai=D[k].hoc.flatMap(g=>g[1])[i][1].join('\n'),ds=d.split('|').map(t=>{const j=t.indexOf('=');return[t.slice(0,j),t.slice(j+1)]});let p=0;
+  const cho=ds.map(([,c],j)=>{const x=bai.indexOf(c,p);if(x<0||(!j&&x))throw Error('Mảnh không khớp bài: '+c);p=x+1;return x});
+  return ds.map(([hinh],j)=>[hinh,bai.slice(cho[j],cho[j+1]).trim()])});
 const THE={su:`🌏=Ở Đông Nam Á|🐉=Hình chữ S|🧭=Giáp Trung Quốc, Lào, Cam-pu-chia|🌊🚢=Biển Đông và hai vịnh|#34=Đơn vị hành chính|#28 + 6=28 tỉnh, 6 thành phố|🏛️⭐=Thủ đô Hà Nội
 #3/4=Diện tích đất liền|⛰️=Đồi núi, chủ yếu là núi thấp|#1/4=Diện tích đất liền|🌾=Đồng bằng thấp, bằng phẳng
 ☀️💧=Nhiệt đới ẩm gió mùa|🌡️🌧️=Nóng, ẩm, mưa nhiều|☀️🌧️=Bắc: mùa hạ nóng, mưa nhiều|🧥❄️=Bắc: mùa đông lạnh, ít mưa|🥵=Nam: nóng quanh năm|🌧️🌵=Nam: mùa mưa, mùa khô
@@ -630,7 +664,7 @@ function chamNoi(ds,loi){
 const tongDiem=kq=>Math.round(kq.reduce((a,x)=>a+x.p,0)/kq.length*20)/2;
 
 /* ===== LƯU TIẾN ĐỘ ===== */
-let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},nho:{},tat:false,anMeo:false};
+let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},nho:{},manh:{},tat:false,anMeo:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('vo-on-tap-5')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('vo-on-tap-5',JSON.stringify(S))}catch(e){}};
 for(const k in D)D[k].hoi.forEach((q,i)=>q.id=k+i);
@@ -832,7 +866,7 @@ function trangDau(){
    <div class="tag"><b>${D[k].ten}</b><span>${t?`Đã thuộc ${t}/${l} câu`:`${l} câu cần học`}${k in S.diem?`<br>Điểm cao nhất: ${vn(S.diem[k])}`:''}</span></div></a>`}).join('')}</main>
    <p class="foot"><span>Kết quả được lưu trên máy này. <button class="link" id="xoa">Xóa kết quả để học lại từ đầu</button></span></p>`;
   $('#ten').oninput=e=>{S.ten=e.target.value;save()};
-  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.nho={};S.de={};save();trangDau()}};
+  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.nho={};S.manh={};S.de={};save();trangDau()}};
 }
 function khung(k,tab){
   document.body.dataset.s=k;
@@ -860,7 +894,7 @@ const dsY=kq=>`<ul class="y">${kq.map((r,j)=>`<li class="${r.p===1?'du':r.p?'nua
     try{r.start()}catch(e){tatMay()}
   }
 /* ===== TỰ LUẬN: mỗi lần một câu, ba bước Đọc bài, Xem hình, Trả bài ===== */
-let buoc='doc',che='het';const cauO={};
+let buoc='doc',che='het';const cauO={},manhO={};let cheManh=false; // manhO: đang ở mảnh nào của từng câu
 const NEN=['#fde3a7','#d8f5c4','#fbd1ea','#fdf5b0','#cdeffc','#e2dcff'];
 const DOI=/🌳|🌱|🌾|⛰|🌿|🌽|🏘|🏠|🐃|🌴|🐢|🐔/u,BIEN=/🌊|⛵|🏝|🚢|🛶|🏖/u;
 const tranh=(h,j)=>{ // hình của thẻ: # là số hoặc chữ lớn, ! là hình bị cấm
@@ -882,8 +916,15 @@ function hocBai(k){
     <ol>${c.canh.map(([h,n,t,ch,m],j)=>`<li><div class="dau" style="background:${NEN[j]}"><i aria-hidden="true">${h}</i><div><strong>${n}</strong><span>${esc(t)}</span></div></div><p>${fmt(ch)}</p><p class="meo-nam"><u>Nhớ năm:</u> ${fmt(m)}</p></li>`).join('')}</ol>
     <p class="than-chu">Câu thần chú theo thứ tự: <mark>${esc(c.cau)}</mark></p>
     <div class="hai"><button class="nut vang ke" ${giong?'':'hidden'}>Nghe kể chuyện</button><button class="nut nhat dong">Đóng</button></div></dialog>`;
+  const mieng=n=>{ // một mảnh: hình lớn và một đoạn ngắn
+    const ds=MANH[k][i],[hinh,chu]=ds[n];
+    return `<div class="mieng">${tranh(hinh,n)}<p class="loi-manh">${cheManh?(chu.includes('*')?esc(chu).replace(/\*(.+?)\*/g,(_,t)=>kin(t)):kin(esc(chu))):fmt(chu)}</p></div>
+    <div class="lam"><button class="nut nhat nghe-manh" ${giong?'':'hidden'}>Nghe</button><button class="nut nhat che-manh" aria-pressed="${cheManh}">${cheManh?'Hiện chữ':'Che chữ, tự nhớ'}</button><button class="nut vang nho-manh">${n+1<ds.length?'Nhớ rồi, sang mảnh sau':'Nhớ rồi, ghép cả bài'}</button></div>`};
+  const dai=n=>{const ds=MANH[k][i],nho=S.manh[k+i]||[]; // dải hình các mảnh
+    return `<nav class="dai-hinh" aria-label="Các mảnh của bài">${ds.map(([h],j)=>`<button data-manh="${j}" class="${nho.includes(j)?'nho-roi':''}" ${j===n?'aria-current="true"':''} aria-label="Mảnh ${j+1}${nho.includes(j)?', đã nhớ':''}">${tranh(h,j)}</button>`).join('')}<button data-manh="${ds.length}" class="ca-bai" ${n===ds.length?'aria-current="true"':''}>Cả bài</button></nav>`};
+  const caBai=a=>`<ul class="bai">${a.map(y=>`<li>${fmt(y)}</li>`).join('')}</ul><button class="nut nhat doc" ${giong?'':'hidden'}>Nghe đọc bài</button>${o('thuoc',S.thuoc[k+i],'Bạn đọc thuộc rồi')}`;
   const than={
-   doc:a=>`<ul class="bai">${a.map(y=>`<li>${fmt(y)}</li>`).join('')}</ul><button class="nut nhat doc" ${giong?'':'hidden'}>Nghe đọc bài</button>${o('thuoc',S.thuoc[k+i],'Bạn đọc thuộc rồi')}`,
+   doc:a=>{if(!MANH[k])return caBai(a);const n=Math.min(manhO[k+i]||0,MANH[k][i].length);return dai(n)+(n<MANH[k][i].length?mieng(n):caBai(a))},
    hinh:a=>`<ul class="luoi">${THE[k][i].map(([h,c],j)=>`<li><button class="the" data-hinh="${j+1}" ${che==='hien'?'':`aria-expanded="false" aria-label="Hình ${j+1}, nhấn để xem chữ"`}>${tranh(h,j)}<span class="chu" ${che==='hien'?'':'hidden'}>${esc(c)}</span></button></li>`).join('')}</ul>
     <div class="phai"><div class="kieu" role="group" aria-label="Che bài">${[['hien','Hiện hết'],['tu','Che từ khóa'],['het','Che hết']].map(([c,t])=>`<button data-che="${c}" aria-pressed="${c===che}">${t}</button>`).join('')}</div>
     ${CHUYEN[k+i]?'<button class="nut vang mo-chuyen">Đọc chuyện vui để nhớ</button>':''}<p class="nhac">Nhấn vào hình hoặc ô che để xem chữ.</p><ul class="bai">${a.map(dongY).join('')}</ul>${o('nho',S.nho[k+i],'Bạn nhìn hình là nhớ')}</div>`,
@@ -898,7 +939,7 @@ function hocBai(k){
     <div class="qua"><button data-di="-1" ${i?'':'disabled'}>Câu trước</button><button data-di="1" ${i<ds.length-1?'':'disabled'}>Câu sau</button></div></div>
     <div class="noi"><section class="de"><div><p>Câu ${i+1}, ${esc(nhom[i])}</p><h2>${esc(q)}</h2></div><span class="nho" aria-hidden="true">${VE('',THU[i%THU.length])}</span></section>
     <div class="buoc" role="group" aria-label="Cách học">${[['doc','Đọc bài'],['hinh','Xem hình'],['tra','Trả bài']].map(([b,c])=>`<button data-buoc="${b}" aria-pressed="${b===buoc}">${c}<small>${t[b]}</small></button>`).join('')}</div>
-    <section class="bang ${buoc}">${than[buoc](a)}</section></div>
+    <section class="bang ${buoc} ${buoc==='doc'&&MANH[k]?'manh':''}">${than[buoc](a)}</section></div>
     ${nhom[i]==='Lịch sử'?`<dialog class="moc" aria-label="Dòng thời gian"><ol>${D[k].moc.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ol><button class="nut nhat dong">Đóng</button></dialog>`:''}${CHUYEN[k+i]?hopChuyen(CHUYEN[k+i]):''}`;
     const hc=sh.querySelector('.chuyen');if(hc)hc.onclose=()=>{if('speechSynthesis' in window)speechSynthesis.cancel()};
     vua();sh.querySelector('.so-cau [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
@@ -927,6 +968,10 @@ function hocBai(k){
     if(s.cau)toi(+s.cau,`[data-cau="${s.cau}"]`);
     else if(s.di)toi(i+ +s.di,`[data-di="${s.di}"]`);
     else if(s.buoc){buoc=s.buoc;ve(`[data-buoc="${buoc}"]`)}
+    else if(s.manh){manhO[k+i]=+s.manh;cheManh=false;ve(`[data-manh="${s.manh}"]`)}
+    else if(co('che-manh')){cheManh=!cheManh;ve('.che-manh')}
+    else if(co('nghe-manh'))noi(MANH[k][i][manhO[k+i]||0][1])
+    else if(co('nho-manh')){const x=k+i,n=manhO[x]||0,l=MANH[k][i].length,roi=S.manh[x]=S.manh[x]||[];if(!roi.includes(n))roi.push(n);save();manhO[x]=n+1;ve(n+1<l?'.nho-manh':'#thuoc');if(n+1===l&&roi.length===l)mungNho()}
     else if(s.che){che=s.che;ve(`[data-che="${che}"]`)}
     else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.hidden;t.hidden=!mo;b.setAttribute('aria-expanded',mo);if(mo)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`Hình ${s.hinh}, nhấn để xem chữ`);b.classList.remove('lat');void b.offsetWidth;b.classList.add('lat')}}
     else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho()}
@@ -941,7 +986,7 @@ function hocBai(k){
       if(co('dang')){tatMay();const luc=i;setTimeout(()=>{const ta=sh.querySelector('textarea');if(!ta||luc!==i||!sh.isConnected)return;if(ta.value.trim())cham();else{const p=sh.querySelector('.bao');if(!p.textContent)p.textContent='Máy chưa nghe thấy gì. Bạn nói to hơn và thử lại nhé.'}},700)}
       else{tatMay();nghe(sh)}}
   };
-  const moChe=c=>{const x=document.createElement(c.classList.contains('ca')?'span':'mark');x.innerHTML=c.innerHTML;c.closest('li').classList.remove('kin');c.replaceWith(x)};
+  const moChe=c=>{const x=document.createElement(c.classList.contains('ca')?'span':'mark');x.innerHTML=c.innerHTML;c.closest('li')?.classList.remove('kin');c.replaceWith(x)};
   sh.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('che')){e.preventDefault();moChe(e.target)}};
   ve();
 }
