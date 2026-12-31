@@ -132,7 +132,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 #meo{position:fixed;right:14px;bottom:8px;z-index:8;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 #conmeo{pointer-events:auto;background:none;border:0;padding:0;width:104px;flex:none;line-height:0;border-radius:20px}
 #conmeo svg{width:100%}
-#loimeo{background:#fff;border:3px solid #35217a;border-radius:18px 18px 4px 18px;padding:10px 16px;margin-bottom:56px;max-width:250px;font-weight:600;line-height:1.4;color:#35217a}
+#loimeo{background:#fff;border:3px solid #35217a;border-radius:18px 18px 4px 18px;padding:10px 16px;margin-bottom:56px;max-width:250px;font-weight:600;line-height:1.4;color:#35217a;text-wrap:balance}
 #meo.vui #conmeo{animation:nhay .45s 3}#meo.buon #conmeo{animation:lac .5s 2}
 #meo.vui .tay1{animation:vo1 .22s 14 alternate}#meo.vui .tay2{animation:vo2 .22s 14 alternate}
 @keyframes vo1{to{transform:translateX(7px)}}@keyframes vo2{to{transform:translateX(-7px)}}@keyframes nhay{50%{transform:translateY(-20px)}}@keyframes lac{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
@@ -339,6 +339,9 @@ body:has(#meo[hidden]) .nho{display:none}
 @keyframes v-ghept{0%,100%{transform:translateX(-12px)}40%,70%{transform:none}}@keyframes v-ghepp{0%,100%{transform:translateX(12px)}40%,70%{transform:none}}@keyframes v-tan{50%,90%{opacity:0}}
 @keyframes v-net{0%{stroke-dashoffset:300}65%,100%{stroke-dashoffset:0}}@keyframes v-khung{0%{stroke-dashoffset:460}65%,100%{stroke-dashoffset:0}}@keyframes v-kien{to{stroke-dashoffset:-14}}@keyframes v-go{0%{clip-path:inset(-5px 100% -5px 0)}55%,100%{clip-path:inset(-5px 0 -5px 0)}}@keyframes v-boi{0%{transform:scaleX(0)}50%,100%{transform:none}}@keyframes v-hien{0%,10%{opacity:0}25%,100%{opacity:1}}
 @media(max-width:900px){.mieng .canh.ve{height:min(250px,54vw)}}
+/* Màn hình rộng: lời nói nằm trên đầu bạn thú, ở lề phải, không che nút bấm */
+#meo{pointer-events:none}#conmeo{pointer-events:auto}
+@media(min-width:901px){body[data-s] #meo{flex-direction:column;align-items:flex-end}body[data-s] #loimeo{margin:0 0 8px;width:128px;max-width:128px;font-size:16px;line-height:1.35;padding:9px 11px;border-radius:18px 18px 4px 18px;text-align:center}}
 .loi-manh{font-size:25px;line-height:1.65;font-weight:600;color:#1f2547;padding:16px 4px;text-wrap:pretty}
 .lam{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lam .nut{margin:0}@media(max-width:900px){.lam .vang{grid-column:1/-1}.lam [hidden]+.nut{grid-column:1/-1}.mieng .canh{height:140px}}
 @media(min-width:901px){
@@ -847,8 +850,28 @@ const ngau=a=>a[Math.random()*a.length|0];
 const tenGoi=()=>{const t=S.ten.trim().split(/\s+/).pop();return t?t[0].toUpperCase()+t.slice(1):''};
 const goi=()=>tenGoi()?' '+tenGoi():'';
 const T=()=>tenGoi()||'Bạn'; // lời mèo nói ngắn gọn: tên + vài chữ
-const KHEN=()=>T()+ngau([' giỏi quá!',' tuyệt vời!',' giỏi ghê!',' đúng rồi!',' số một!',' quá đỉnh!']);
-const CO_VU=()=>ngau([T()+' cố lên!','Xem lại nhé!','Câu sau nhé!']);
+/* Lời khen và động viên theo từng lúc, @ là tên của bạn. Khen đúng việc bạn vừa làm, không so sánh, không chê. */
+const LOI={
+ dung:['Đúng rồi! @ nhớ bài ghê!','Chính xác! Mình vui lây luôn nè!','Đúng rồi đó! @ đọc đề kỹ ghê!','Hay quá! Công sức của @ đó!','Đúng nha! Mình tự hào về @ lắm!','Trúng phóc! Đập tay với mình nào!','Đúng rồi! @ học chăm nên nhớ đó!','Giỏi quá @ ơi! Câu này không dễ đâu!','Chuẩn luôn! Mình thích cách @ suy nghĩ!','Đúng rồi! Nhìn @ học mà mình vui ghê!'],
+ lien:['# câu đúng liền! @ đang vững lắm!','# câu đúng liên tiếp! Mình nể @ ghê!','Lại đúng nữa! # câu liền rồi @ ơi!','# câu liền luôn! Cố gắng của @ đáng quý lắm!'],
+ dungLai:['@ sửa được rồi! Không bỏ cuộc, hay lắm!','Lúc nãy chưa nhớ, giờ @ nhớ rồi nè!','Thấy chưa, @ làm được mà!','Kiên trì vậy là quý lắm đó @!'],
+ manh:['Hay lắm! Thêm một mảnh nữa rồi!','@ nhớ nhanh ghê!','Từng chút một, @ làm tốt lắm!','Mình thấy @ đang tiến bộ đó!','Giỏi quá! Mình học cùng @ nha!','Nhớ rồi hả? Mình vui ghê!','@ tập trung giỏi ghê!','Ngon lành! Đi tiếp với mình nha!'],
+ bai:['Trọn bài rồi! @ kiên trì ghê!','Xong hết các mảnh! Mình tự hào về @!','@ đi hết bài rồi, thương ghê!','Cả bài luôn! @ nghỉ mắt chút nha!'],
+ thuoc:['Thuộc rồi! Bao nhiêu cố gắng của @ đó!','Tuyệt quá! @ kể cho ba mẹ nghe nha!','@ thuộc bài rồi! Mình mừng ghê!','Giỏi quá @ ơi! Mình biết @ làm được mà!','Nhớ được là nhờ @ chăm đó!'],
+ muoi:['10 điểm! Mình tự hào về @ lắm!','10 điểm rồi @ ơi! Ôm một cái nào!','10 điểm! Công sức của @ xứng đáng lắm!','10 điểm! @ khoe ba mẹ liền đi!'],
+ kha:['@ làm tốt lắm! Chỉ còn chút xíu thôi!','Giỏi lắm! Mình thấy @ cố gắng nhiều đó!','Gần trọn vẹn rồi! Mình vui cho @ ghê!','Hay quá! @ nhớ được nhiều lắm rồi!'],
+ nua:['@ nhớ được nhiều rồi đó! Thêm chút nữa nha!','Được nửa đường rồi, mình đi tiếp cùng @!','Có cố gắng là quý rồi! Ôn thêm chút nha!','@ đang tiến bộ mà! Mình tin @!'],
+ thap:['Không sao đâu! Mình đọc lại cùng @ nha!','Bài này khó mà. Mình học từ từ nha @!','@ dám thử là giỏi rồi! Làm lại nha!','Ai cũng có lúc quên. Mình ở đây với @ nè!'],
+ sai:['Không sao đâu @, sai để nhớ lâu hơn!','Suýt đúng rồi! Xem đáp án xanh nha!','Câu này dễ nhầm lắm, mình cũng từng nhầm!','Không sao! Lát mình làm lại cùng @ nha!','@ cứ bình tĩnh, mình tin @ mà!','Quên chút thôi, câu sau mình gỡ nha!'],
+ het:['Đúng hết luôn! @ chăm ghê, mình nể quá!','Không sai câu nào! Mình tự hào về @ lắm!','Đúng trọn vẹn! Cố gắng của @ nở hoa rồi!'],
+ xong:['Xong hết rồi! @ ngồi học bền ghê!','@ làm tới câu cuối luôn, quý lắm đó!','Xong rồi! Mình cùng gỡ mấy câu sai nha!'],
+ suaHet:['@ sửa đúng hết rồi! Không bỏ cuộc, giỏi ghê!','Sửa xong hết! Mình thương sự kiên trì của @!','Hết câu sai rồi! Thấy chưa, @ làm được mà!'],
+ suaDo:['Bớt câu sai rồi đó! Thêm lần nữa nha @!','@ sửa được thêm rồi! Mình đi tiếp nha!'],
+ cham:['Mình ở đây với @ nè!','@ cố gắng nhiều rồi, mình thấy hết đó!','Mệt thì uống nước, nghỉ chút nha @!','Học cùng @ vui ghê!','Mình tin @ lắm đó!','Hôm nay @ chịu học là giỏi rồi!'],
+ chao:['Chào @! Gặp @ mình vui ghê!','@ tới rồi! Mình học cùng nha!','Chào @! Hôm nay của @ sao rồi?']};
+const daNoi={}; // mỗi loại nói hết các câu rồi mới lặp lại
+const loiHay=(l,so)=>{const cu=daNoi[l]=daNoi[l]||[];let con=LOI[l].filter(x=>!cu.includes(x));if(!con.length){const cuoi=cu.pop();cu.length=0;con=LOI[l].filter(x=>x!==cuoi)}
+  const x=ngau(con);cu.push(x);const s=x.replace(/@/g,()=>tenGoi()||'bạn').replace('#',so);return s[0].toUpperCase()+s.slice(1)};
 /* Các bạn thú góc dưới bên phải, thay phiên nhau. m: màu lông, s: màu bụng, n: màu nét, k: khăn, t: màu tay
    sau/truoc: phần vẽ sau và trước đầu, mui: mũi, y: dời mắt, cao/nhanh: giọng nói, nam: dùng giọng nam nếu có */
 const RIA='<path d="M10 50l16 3M10 63l16-3M110 50l-16 3M110 63l-16-3" fill="none" stroke-width="2"/>',MUIHONG='<path d="M56 54h8l-4 5Z" fill="#ff7f92" stroke-width="2"/>',MA='<g fill="#ff9fae" stroke="none"><circle cx="30" cy="60" r="6"/><circle cx="90" cy="60" r="6"/></g>';
@@ -904,7 +927,7 @@ function keuMeo(buon){ // máy không có giọng Việt thì mèo kêu "meo"
 function veTieng(){const b=$('#tieng'),n=S.tat?'Bật tiếng':'Tắt tiếng';b.title=n;b.setAttribute('aria-label',n);
   b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h6l8-7v22l-8-7H4Z" fill="currentColor"/><path d="${S.tat?'M22 12l7 8M29 12l-7 8':'M22 11q4 5 0 10M26 7q7 9 0 18'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`}
 $('#tieng').onclick=()=>{S.tat=!S.tat;save();veTieng();
-  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Im lặng nè!',true)}else meo('vui',`Chào ${T()} nha!`,true)};
+  if(S.tat){if('speechSynthesis' in window)speechSynthesis.cancel();meo('','Im lặng nè!',true)}else meo('vui',loiHay('chao'),true)};
 function veNutMeo(){const b=$('#nutmeo'),n=S.anMeo?'Mở bạn thú':'Tắt bạn thú';b.title=n;b.setAttribute('aria-label',n);
   b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5l6 4q5-2 10 0l6-4v13q0 10-11 10T5 18Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="17" r="2" fill="currentColor"/><circle cx="20" cy="17" r="2" fill="currentColor"/>${S.anMeo?'<path d="M3 29 29 3" stroke="#fff" stroke-width="7"/><path d="M3 29 29 3" stroke="#cf1f35" stroke-width="3.5" stroke-linecap="round"/>':''}</svg>`}
 $('#nutmeo').onclick=()=>{S.anMeo=!S.anMeo;save();veNutMeo();if(S.anMeo&&'speechSynthesis' in window)speechSynthesis.cancel();
@@ -920,14 +943,14 @@ function meo(kieu,loi,giu){ // giu: giữ nguyên con vật đang đứng
   if(!S.tat&&!may){ // không nói khi máy đang nghe micro
     if(noiDuoc())setTimeout(()=>{if(!S.tat&&!may&&!S.anMeo)noi(loi,true)},kieu==='vui'?250:kieu==='buon'?600:0);else if(kieu!=='buon')keuMeo();
   }
-  henMeo=setTimeout(()=>meo(''),7000);
+  henMeo=setTimeout(()=>meo(''),innerWidth<901?4000:7000);
 }
-$('#conmeo').onclick=()=>meo('',ngau([`${T()} cố lên!`,`${T()} giỏi quá!`,`${T()} tuyệt vời!`]));
+$('#conmeo').onclick=()=>meo('',loiHay('cham'));
 let daHoi=false;
 function hoiTen(){
   if(S.ten.trim()||daHoi)return;daHoi=true;
   const d=$('#hoiten');$('#meohoi').innerHTML=VE('');d.returnValue='';
-  d.querySelector('form').onsubmit=e=>{const t=$('#tenmoi').value.trim();if(e.submitter?.value==='ok'&&t){S.ten=t;save();if($('#ten'))$('#ten').value=t;meo('vui',`Chào ${T()} nha!`,true)}};
+  d.querySelector('form').onsubmit=e=>{const t=$('#tenmoi').value.trim();if(e.submitter?.value==='ok'&&t){S.ten=t;save();if($('#ten'))$('#ten').value=t;meo('vui',loiHay('chao'),true)}};
   d.showModal();
 }
 let loa=null;
@@ -952,10 +975,10 @@ function tungHoa(so){
       x.save();x.translate(o.x,o.y);x.rotate(o.q);x.font=o.s+'px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';x.fillText(o.k,0,0);x.restore()}
     if(con&&n-dau<8000&&c.isConnected)requestAnimationFrame(ve);else c.remove()})(truoc);
 }
-const mungNho=()=>{tungHoa(16);voTay(.9);meo('vui',KHEN())};
-const mungTo=loi=>{tungHoa(90);voTay(3.2);meo('vui',loi||`${T()} 10 điểm!`)};
+const mungNho=(l='dung',so)=>{tungHoa(16);voTay(.9);meo('vui',loiHay(l,so))};
+const mungTo=loi=>{tungHoa(90);voTay(3.2);meo('vui',loi||loiHay('muoi'))};
 const meoDiem=d=>{
-  if(d===10)mungTo();else if(d>=8){voTay(1.6);meo('vui',`${T()} giỏi lắm!`)}else if(d>=5){voTay(.6);meo('',`${T()} cố lên!`)}else meo('buon','Làm lại nào!')};
+  if(d===10)mungTo();else if(d>=8){voTay(1.6);meo('vui',loiHay('kha'))}else if(d>=5){voTay(.6);meo('',loiHay('nua'))}else meo('buon',loiHay('thap'))};
 
 /* ===== MỘT CÂU HỎI ===== */
 function tao(q){
@@ -1117,7 +1140,7 @@ function hocBai(k){
     const x=k+i,kq=chamNoi(ds[i][1],sh.querySelector('textarea').value),el=$('#kqTL');
     const luu=d=>{meoDiem(d);S.noi[x]=Math.max(d,S.noi[x]||0);if(d>=8)S.thuoc[x]=1;save();nhanBuoc()};
     function veKQ(){const d=tongDiem(kq);
-      el.innerHTML=`<div class="score"><strong>${vn(d)}</strong><div><h2>${d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=9?'Bạn trả lời rất tốt!':d>=7?'Gần đủ rồi, thêm chút nữa thôi!':d>=5?'Bạn nhớ được một nửa rồi.':'Bạn đọc lại nào, rồi nói lại thử nhé!'}</h2><p>${d<10?'Chúng mình cùng phân tích từng ý ở dưới. Nếu máy nghe sót ý nào bạn đã nói, bấm “Bạn có nói ý này”.':'Cả tràng pháo tay cho bạn!'}</p></div></div>${dsY(kq)}`;
+      el.innerHTML=`<div class="score"><strong>${vn(d)}</strong><div><h2>${d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=9?'Bạn trả lời hay lắm, nghe là biết bạn học kỹ!':d>=7?'Bạn nhớ gần đủ rồi, thêm chút nữa thôi!':d>=5?'Bạn nhớ được hơn nửa bài rồi, giỏi đó!':'Không sao đâu, bạn dám trả bài là giỏi rồi!'}</h2><p>${d<10?'Chúng mình cùng phân tích từng ý ở dưới. Nếu máy nghe sót ý nào bạn đã nói, bấm “Bạn có nói ý này”.':'Bao nhiêu cố gắng của bạn đều xứng đáng. Cả tràng pháo tay cho bạn!'}</p></div></div>${dsY(kq)}`;
       return d}
     luu(veKQ());
     el.onclick=e=>{const b=e.target.closest('[data-y]');if(b){kq[b.dataset.y].p=1;luu(veKQ())}};
@@ -1132,10 +1155,10 @@ function hocBai(k){
     else if(s.manh){manhO[k+i]=+s.manh;cheManh=false;ve(`[data-manh="${s.manh}"]`)}
     else if(co('che-manh')){cheManh=!cheManh;ve('.che-manh')}
     else if(co('nghe-manh'))noi(MANH[k][i][manhO[k+i]||0][1])
-    else if(co('nho-manh')){const x=k+i,n=manhO[x]||0,l=MANH[k][i].length,roi=S.manh[x]=S.manh[x]||[];if(!roi.includes(n))roi.push(n);save();manhO[x]=n+1;ve(n+1<l?'.nho-manh':'#thuoc');if(n+1===l&&roi.length===l)mungNho()}
+    else if(co('nho-manh')){const x=k+i,n=manhO[x]||0,l=MANH[k][i].length,roi=S.manh[x]=S.manh[x]||[];if(!roi.includes(n))roi.push(n);save();manhO[x]=n+1;ve(n+1<l?'.nho-manh':'#thuoc');if(n+1===l&&roi.length===l)mungNho('bai');else meo('vui',loiHay('manh'))}
     else if(s.che){che=s.che;ve(`[data-che="${che}"]`)}
     else if(co('the')){if(che!=='hien'){const t=b.querySelector('.chu'),mo=t.hidden;t.hidden=!mo;b.setAttribute('aria-expanded',mo);if(mo)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`Hình ${s.hinh}, nhấn để xem chữ`);b.classList.remove('lat');void b.offsetWidth;b.classList.add('lat')}}
-    else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho()}
+    else if(co('tich')){const kho=S[b.id],x=k+i;if(kho[x])delete kho[x];else kho[x]=1;save();b.setAttribute('aria-pressed',!!kho[x]);nhanBuoc();if(kho[x])mungNho('thuoc')}
     else if(co('mo-chuyen')){const h=sh.querySelector('.chuyen');h.showModal();h.scrollTop=0}
     else if(co('ke')){const c=CHUYEN[k+i];noi([c.ten,...c.canh.map(x=>`Năm ${x[1]}. ${x[2]}. ${x[3]} Mẹo nhớ năm: ${x[4]}`),'Câu thần chú: '+c.cau].join('. '))}
     else if(co('nut-moc'))sh.querySelector('.moc').showModal();
@@ -1157,6 +1180,7 @@ function luyenTap(k,ds){ // ra hết mọi câu của môn, hoặc chỉ những
   if(ds||!dangLuyen[k]){dangLuyen[k]=mix(ds||D[k].hoi).map(tao);dangLuyen[k].lai=!!ds&&ds!==D[k].hoi}
   const cs=dangLuyen[k],tong=cs.length,chua=()=>Math.max(0,cs.findIndex(c=>!c.done)),sai=()=>cs.filter(c=>c.done&&!dung(c));let i=chua();
   sh.innerHTML='<div class="lt"><aside><nav class="o-so" aria-label="Chọn câu"></nav><p class="dem" role="status"></p></aside><div id="cau"></div></div>';
+  let lien=0; // số câu đúng liền nhau
   function cot(){ // ô số: chưa làm để trống, làm rồi thì tô màu
     $('.o-so').innerHTML=cs.map((c,j)=>{const x=c.done?dung(c)?'dung':'sai':'';return `<button data-so="${j}" class="${x}" ${j===i?'aria-current="true"':''} aria-label="Câu ${j+1}, ${x==='dung'?'làm đúng':x?'làm sai':'chưa làm'}">${j+1}</button>`}).join('');
     const n=cs.filter(c=>c.done).length;$('.dem').textContent=n<tong?`Đã làm ${n}/${tong} câu`:'Đã làm đủ hết các câu'}
@@ -1170,12 +1194,12 @@ function luyenTap(k,ds){ // ra hết mọi câu của môn, hoặc chỉ những
       if($('#pt'))$('#pt').onclick=()=>{c.mo=!c.mo;c.ve();giua();$('#pt').focus({preventScroll:true})};
       if($('#cham'))$('#cham').onclick=cham};
     const cham=()=>{c.done=true;ghi(c);c.ve();giua();cot();
-      if(dung(c))mungNho();else meo('buon',CO_VU());$('#tiep').focus({preventScroll:true})};
+      if(dung(c)){lien++;if(cs.lai)mungNho('dungLai');else if(lien>2)mungNho('lien',lien);else mungNho()}else{lien=0;meo('buon',loiHay('sai'))}$('#tiep').focus({preventScroll:true})};
     gan($('#q'),c,0,()=>{if(c.q.t==='m')cham();else giua()});giua();
     $('#truoc').onclick=()=>{i--;ve()};$('#tiep').onclick=()=>{if(i+1<tong){i++;ve()}else het()};
   }
-  function het(){const s=sai(),bo=cs.map((c,j)=>c.done?0:j+1).filter(Boolean),d=tong-s.length-bo.length;i=-1;cot();if(d===tong)mungTo(`${T()} tuyệt vời!`);
-    $('#cau').innerHTML=`<h2>Bạn đúng ${d}/${tong} câu</h2><p>${bo.length?`Bạn còn sót câu ${bo.join(', ')}.`:s.length?`Có ${s.length} câu sai, bạn làm lại nhé.`:'Giỏi lắm! Bạn thử sang phần Kiểm tra nhé.'}</p>
+  function het(){const s=sai(),bo=cs.map((c,j)=>c.done?0:j+1).filter(Boolean),d=tong-s.length-bo.length;i=-1;cot();if(d===tong)mungTo(loiHay(cs.lai?'suaHet':'het'));else if(!bo.length)meo('vui',loiHay('xong'));
+    $('#cau').innerHTML=`<h2>Bạn đúng ${d}/${tong} câu</h2><p>${bo.length?`Bạn còn sót câu ${bo.join(', ')}.`:s.length?`Bạn làm được nhiều rồi đó! Còn ${s.length} câu chưa nhớ, mình cùng làm lại nhé.`:'Bạn đã cố gắng tới câu cuối cùng, đáng quý lắm! Giờ bạn thử sang phần Kiểm tra nhé.'}</p>
     <div class="next" style="margin-left:0">${bo.length?'<button class="btn" id="sot">Làm câu còn sót</button>':''}${s.length?`<button class="btn ${bo.length?'alt':''}" id="lsai">Làm lại ${s.length} câu sai</button>`:''}<a class="btn ${bo.length||s.length?'alt':''}" href="#${k}/thi">Qua bài mới: Kiểm tra</a><button class="btn alt" id="nua">Làm lại từ đầu tất cả</button></div>`;
     if(bo.length)$('#sot').onclick=()=>{i=chua();ve()};
     if(s.length)$('#lsai').onclick=()=>luyenTap(k,s.map(c=>c.q));
@@ -1228,11 +1252,11 @@ function kiemTra(k,san){ // san: chỉ làm lại những câu sai của đề v
       $('#on').hidden=!sai.length;
       if(san){const x=tong-sai.length;
         $('#kq').innerHTML=`<div class="score"><strong>${x}/${tong}</strong><div><h2>${sai.length?`Bạn sửa đúng ${x}/${tong} câu`:'Bạn sửa đúng hết rồi!'}</h2>${ghiSai}</div></div>`;
-        if(x!==diemCu){diemCu=x;if(!sai.length)mungTo(`${T()} giỏi quá!`);else{if(x)voTay(.6);meo(x?'':'buon',`${T()} cố lên!`)}}
+        if(x!==diemCu){diemCu=x;if(!sai.length)mungTo(loiHay('suaHet'));else{if(x)voTay(.6);meo(x?'':'buon',loiHay(x?'suaDo':'thap'))}}
         return}
       const con2=conLai();
-      $('#kq').innerHTML=`<div class="score"><strong>${vn(d)}</strong><div><h2>${d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=8?'Bạn làm bài tốt lắm!':d>=5?'Bạn làm được rồi, cố thêm chút nữa nhé!':'Chưa sao đâu! Bạn đọc lại bài rồi làm lại thử nhé!'}</h2>
-       <p>Trắc nghiệm ${dungTN}/5 điểm, tự luận ${vn(Math.round(dTL*100)/100)}/5 điểm.${cu!==undefined&&d>cu?` Cao hơn lần tốt nhất trước đây ${vn(d-cu)} điểm.`:''} ${d<10?'':'Cả tràng pháo tay cho bạn!'}</p>${ghiSai}
+      $('#kq').innerHTML=`<div class="score"><strong>${vn(d)}</strong><div><h2>${d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=8?'Bạn làm bài tốt lắm, thấy rõ bạn chăm học!':d>=5?'Bạn làm được rồi, mình cùng ôn thêm chút nhé!':'Không sao đâu, bạn làm hết đề là giỏi rồi. Mình ôn lại nhé!'}</h2>
+       <p>Trắc nghiệm ${dungTN}/5 điểm, tự luận ${vn(Math.round(dTL*100)/100)}/5 điểm.${cu!==undefined&&d>cu?` Cao hơn lần tốt nhất trước đây ${vn(d-cu)} điểm.`:''} ${d<10?'':'Bao nhiêu cố gắng của bạn đều xứng đáng. Cả tràng pháo tay cho bạn!'}</p>${ghiSai}
        <p>${con2?`Bạn đã làm ${tongCau-con2}/${tongCau} câu của môn này.`:'Bạn đã làm hết mọi câu của môn này rồi!'}</p></div></div>`;
       if(d!==diemCu){diemCu=d;meoDiem(d)}
     }
