@@ -29,14 +29,14 @@ button{cursor:pointer}
 h1,h2,h3,p,ul,ol{margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
 
-/* Trang đầu: nhãn vở và bốn quyển vở */
+/* Trang đầu: nhãn vở và sáu quyển vở */
 .label{background:var(--paper);border:3px solid var(--ink);outline:1px solid var(--ink);outline-offset:-10px;border-radius:6px;padding:32px 40px 30px;max-width:720px;margin:0 auto 44px;text-align:center}
 .label h1{font-size:clamp(28px,5vw,44px);line-height:1.2;font-weight:700;color:var(--ink);text-wrap:balance}
 .label .row{display:flex;align-items:baseline;gap:12px;margin-top:18px;text-align:left}
 .label label{white-space:nowrap}
 .label input{flex:1;min-width:0;border:0;border-bottom:2px dotted var(--ink);background:none;font-family:var(--hand);font-size:20px;line-height:2;color:var(--ink);padding:0 6px;border-radius:0}
 .label input::placeholder{color:#8d87ab}
-.books{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .book{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--c);border-radius:4px 14px 14px 4px;border-left:16px solid var(--cd);box-shadow:5px 5px 0 #fff,6px 6px 0 1px var(--cd);padding:16px 14px 18px;min-height:340px;transition:transform .18s}
 .book:hover{transform:translateY(-6px) rotate(-1deg)}
 .book svg{width:100%;height:140px;display:block;margin:4px 0 16px}
@@ -357,6 +357,22 @@ body:has(#meo[hidden]) .nho{display:none}
 .dau strong{display:block;font-size:30px;line-height:1.1}.dau span{font-weight:700;line-height:1.3;display:block}
 .chuyen u{text-decoration:none;font-weight:700;color:var(--cd)}.chuyen .hai{display:flex;gap:10px;margin-top:8px}.chuyen .hai .nut{margin:0;padding:10px;font-size:18px}.than-chu{text-align:center;font-weight:700}
 @media(max-width:700px){.chuyen ol{grid-template-columns:1fr}.sheet.san>.chuyen{padding:16px 14px}}
+/* Đề Toán, Tiếng Việt: trang giấy ô vuông và vở kẻ ngang */
+[data-s=toan]{--c:#f08a4b;--cd:#9a3f0c;--cl:#feeee4}[data-s=tv]{--c:#3bb8b0;--cd:#0f6661;--cl:#e0f5f3}
+body[data-s=toan]{background:#fff6ef linear-gradient(#f7cdb2 1px,transparent 1px);background-image:linear-gradient(#f7cdb2 1px,transparent 1px),linear-gradient(90deg,#f7cdb2 1px,transparent 1px);background-size:26px 26px}
+body[data-s=tv]{background:#effaf9 repeating-linear-gradient(transparent 0 31px,#a9dcd8 31px 32px)}
+[data-s=toan] .tabs a,[data-s=tv] .tabs a{flex:1;text-align:center}
+.xd{white-space:pre-line}.q h3 small,.tu-cham small{white-space:nowrap}.q h3 small,.tu-cham small{font-size:15px;font-weight:500;color:var(--soft)}
+.o-dong{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px;margin-top:14px}
+.o{width:118px;min-height:44px;border:2px solid var(--cd);border-radius:8px;padding:4px 8px;text-align:center;font-weight:600;background:#fff}
+.o.good{background:#bff0cb;border-color:var(--ok)}.o.bad{background:#ffc4cb;border-color:var(--red)}.y-d{color:var(--ok)}.y-s{color:var(--red)}
+.phan-tich{white-space:pre-line}[data-s=tv] .opt span,[data-s=tv] .srow>span{white-space:pre-line}
+.bai-doc{background:var(--cl);border-radius:10px;padding:20px 22px;line-height:1.75}.bai-doc h3{text-align:center;color:var(--cd);font-size:22px;margin-bottom:8px}.bai-doc p{text-indent:1.4em;margin-bottom:6px}
+dialog.bai-doc{background:#fff;overflow:auto}
+.doc-lai{position:sticky;bottom:12px;z-index:3;margin-top:18px;min-height:44px}
+.doi-cot>div{margin-top:26px}
+.tu-cham{list-style:none;padding:0}.tu-cham li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line2);padding:12px 0}.tu-cham li>span:first-child{flex:1 1 260px}.muc{display:flex;gap:6px}.muc .sm{min-height:42px}.muc [aria-pressed=true]{background:var(--cd);color:#fff;border-color:var(--cd)}
+@media(min-width:1000px){.doi-cot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:start}.doi-cot>div{margin:0}.doi-cot>.bai-doc{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;font-size:17px}.doc-lai{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -787,6 +803,175 @@ tin:`📚🔤=Học tập: tra từ, làm bài|🎮=Giải trí|🔍=Tìm kiếm
 💭🎂=1. Xác định chủ đề|🖼️📏=2. Tạo khung (Rectangle)|🎈❤️=3. Vẽ, tô màu hình|🔤💬=4. Text: nhập lời chúc|💾📁=5. Lưu tệp`};
 for(const k in THE)THE[k]=THE[k].split('\n').map(d=>d.split('|').map(t=>{const i=t.indexOf('=');return[t.slice(0,i),t.slice(i+1)]}));
 
+/* ===== ĐỀ TOÁN VÀ TIẾNG VIỆT =====
+ Mỗi đề làm trực tiếp trên trang. m: chọn 1, đáp án đầu tiên là đúng, [câu hỏi, [đáp án], phân tích].
+ Toán: t đặt tính, d đổi đơn vị, v toán có lời văn, n tính thuận tiện; dấu _ là ô trống, kèm danh sách đáp án.
+ Tiếng Việt: bai bài đọc, m sáu câu chọn (4 câu đọc hiểu, 2 câu từ ngữ), mo hai câu mở, ghep câu 9, cau câu 10, viet hai đề văn. */
+const DE={
+toan:{ten:'Toán',phut:'40 phút',de:[
+ {m:[['Số thập phân “hai mươi lăm phẩy không trăm linh bảy” viết là:',['25,007','25,7','25,07','250,07'],'“Không trăm linh bảy” là ba chữ số 007 ở phần thập phân, nên viết 25,007.'],
+  ['Trong số 42,365, chữ số 6 thuộc hàng nào?',['Hàng phần trăm','Hàng chục','Hàng phần mười','Hàng phần nghìn'],'Sau dấu phẩy lần lượt là hàng phần mười (3), phần trăm (6), phần nghìn (5).'],
+  ['Số lớn nhất trong các số 8,09; 8,9; 8,89; 8,1 là:',['8,9','8,09','8,89','8,1'],'Phần nguyên đều là 8. So hàng phần mười: 9 lớn nhất, nên 8,9 lớn nhất.'],
+  ['Làm tròn số 17,462 đến hàng phần mười, ta được:',['17,5','17,4','17,46','17'],'Chữ số hàng phần trăm là 6, lớn hơn 5, nên làm tròn lên: 17,5.'],
+  ['3 ha 500 m² = … ha. Số thích hợp điền vào chỗ chấm là:',['3,05','3,5','3,005','35'],'1 ha = 10 000 m², nên 500 m² = 0,05 ha.'],
+  ['Kết quả của phép tính 38 × 0,01 là:',['0,38','3 800','3,8','0,038'],'Nhân với 0,01 thì chuyển dấu phẩy sang trái hai chữ số.'],
+  ['Hình tam giác có độ dài đáy 12 cm, chiều cao 7,5 cm. Diện tích hình tam giác đó là:',['45 cm²','90 cm²','19,5 cm²','22,5 cm²'],'12 × 7,5 : 2 = 45 (cm²).'],
+  ['Hình tròn có đường kính 10 cm. Chu vi hình tròn đó là:',['31,4 cm','62,8 cm','78,5 cm','15,7 cm'],'10 × 3,14 = 31,4 (cm).']],
+  t:[['47,58 + 26,7 = _','74,28'],['80,5 – 36,27 = _','44,23'],['6,24 × 3,5 = _','21,84'],['40,8 : 1,6 = _','25,5']],
+  d:[['5 km² 8 ha = _ km²','5,08'],['2 tấn 45 kg = _ tấn','2,045'],['3 m 7 cm = _ m','3,07'],['6,3 m² = _ m² _ dm²','6','30']],
+  v:['Một thửa ruộng hình thang có đáy lớn 32 m, đáy bé 24 m và chiều cao 15 m.\na) Tính diện tích thửa ruộng đó.\nb) Người ta trồng rau trên cả thửa ruộng, trung bình cứ 10 m² thu được 28,5 kg rau. Hỏi thửa ruộng thu được tất cả bao nhiêu ki-lô-gam rau?',
+   [['a) Diện tích thửa ruộng: _ m²','420'],['b) Số rau thu được: _ kg','1197']],'a) (32 + 24) × 15 : 2 = 420 (m²).\nb) 420 : 10 = 42 (lần); 28,5 × 42 = 1 197 (kg).'],
+  n:['4,7 × 6,8 + 4,7 × 2,2 + 4,7','47','4,7 × (6,8 + 2,2 + 1) = 4,7 × 10 = 47']},
+ {m:[['Số gồm 3 chục, 4 đơn vị và 5 phần trăm viết là:',['34,05','34,5','34,005','3,45'],'Không có phần mười nào nên viết 0 ở hàng phần mười: 34,05.'],
+  ['Số “6 và 3/100” (sáu và ba phần một trăm) viết dưới dạng số thập phân là:',['6,03','6,3','6,003','0,63'],'3/100 = 0,03, nên số đó là 6,03.'],
+  ['Dãy số nào được xếp theo thứ tự từ bé đến lớn?',['5,07; 5,3; 5,37; 5,7','5,3; 5,07; 5,37; 5,7','5,7; 5,37; 5,3; 5,07','5,07; 5,37; 5,3; 5,7'],'So hàng phần mười trước, bằng nhau thì so hàng phần trăm.'],
+  ['Làm tròn số 9,358 đến hàng phần trăm, ta được:',['9,36','9,35','9,4','9,37'],'Chữ số hàng phần nghìn là 8, lớn hơn 5, nên làm tròn lên: 9,36.'],
+  ['4 m² 7 dm² = … m². Số thích hợp điền vào chỗ chấm là:',['4,07','4,7','4,007','47'],'1 m² = 100 dm², nên 7 dm² = 0,07 m².'],
+  ['Kết quả của phép tính 5,6 : 0,1 là:',['56','0,56','5,6','560'],'Chia cho 0,1 cũng bằng nhân với 10.'],
+  ['Hình thang có hai đáy dài 14 cm và 10 cm, chiều cao 6 cm. Diện tích hình thang đó là:',['72 cm²','144 cm²','84 cm²','30 cm²'],'(14 + 10) × 6 : 2 = 72 (cm²).'],
+  ['Hình tròn có bán kính 4 cm. Diện tích hình tròn đó là:',['50,24 cm²','25,12 cm²','12,56 cm²','100,48 cm²'],'4 × 4 × 3,14 = 50,24 (cm²).']],
+  t:[['128,6 + 45,75 = _','174,35'],['60 – 18,46 = _','41,54'],['7,05 × 4,2 = _','29,61'],['53,55 : 6,3 = _','8,5']],
+  d:[['7 ha 250 m² = _ ha','7,025'],['3 kg 80 g = _ kg','3,08'],['12 km 45 m = _ km','12,045'],['8,05 m² = _ m² _ dm²','8','5']],
+  v:['Một mảnh vườn hình tam giác có độ dài đáy 45 m và chiều cao tương ứng 24 m.\na) Tính diện tích mảnh vườn đó.\nb) Người ta trồng cam trên cả mảnh vườn, trung bình cứ 100 m² thu được 62,5 kg cam. Hỏi mảnh vườn thu được tất cả bao nhiêu ki-lô-gam cam?',
+   [['a) Diện tích mảnh vườn: _ m²','540'],['b) Số cam thu được: _ kg','337,5']],'a) 45 × 24 : 2 = 540 (m²).\nb) 540 : 100 = 5,4 (lần); 62,5 × 5,4 = 337,5 (kg).'],
+  n:['12,5 × 3,9 × 0,8','39','(12,5 × 0,8) × 3,9 = 10 × 3,9 = 39']},
+ {m:[['Số 108,025 đọc là:',['Một trăm linh tám phẩy không trăm hai mươi lăm','Một trăm linh tám phẩy hai mươi lăm','Một trăm tám mươi phẩy không trăm hai mươi lăm','Mười tám phẩy không trăm hai mươi lăm'],'Phần thập phân có ba chữ số 025, đọc là “không trăm hai mươi lăm”.'],
+  ['Chữ số 9 trong số 17,094 có giá trị là:',['9/100','9/10','9/1000','9'],'Chữ số 9 đứng ở hàng phần trăm.'],
+  ['Số thập phân nào bằng 4,7?',['4,700','4,07','4,007','40,7'],'Viết thêm chữ số 0 vào bên phải phần thập phân thì giá trị không đổi.'],
+  ['Làm tròn số 26,54 đến số tự nhiên gần nhất, ta được:',['27','26','26,5','30'],'Chữ số hàng phần mười là 5 nên làm tròn lên: 27.'],
+  ['6 tấn 35 kg = … tấn. Số thích hợp điền vào chỗ chấm là:',['6,035','6,35','6,0035','635'],'1 tấn = 1 000 kg, nên 35 kg = 0,035 tấn.'],
+  ['Kết quả của phép tính 0,84 × 1 000 là:',['840','84','8,4','8 400'],'Nhân với 1 000 thì chuyển dấu phẩy sang phải ba chữ số.'],
+  ['Hình tam giác vuông có hai cạnh góc vuông dài 9 cm và 6 cm. Diện tích hình đó là:',['27 cm²','54 cm²','15 cm²','30 cm²'],'9 × 6 : 2 = 27 (cm²).'],
+  ['Hình tròn có bán kính 3 dm. Chu vi hình tròn đó là:',['18,84 dm','9,42 dm','28,26 dm','37,68 dm'],'3 × 2 × 3,14 = 18,84 (dm).']],
+  t:[['305,4 + 87,96 = _','393,36'],['92,3 – 47,85 = _','44,45'],['15,6 × 2,4 = _','37,44'],['91,08 : 3,6 = _','25,3']],
+  d:[['9 km² 60 ha = _ km²','9,6'],['5 m 4 mm = _ m','5,004'],['1 250 kg = _ tấn','1,25'],['2,75 ha = _ ha _ m²','2','7500']],
+  v:['Một bánh xe hình tròn có đường kính 0,6 m.\na) Tính chu vi của bánh xe đó.\nb) Bánh xe lăn trên mặt đường được 500 vòng thì xe đi được bao nhiêu mét?',
+   [['a) Chu vi bánh xe: _ m','1,884'],['b) Quãng đường xe đi được: _ m','942']],'a) 0,6 × 3,14 = 1,884 (m).\nb) 1,884 × 500 = 942 (m).'],
+  n:['7,8 × 5,4 – 7,8 × 4,4 + 2,2','10','7,8 × (5,4 – 4,4) + 2,2 = 7,8 + 2,2 = 10']},
+ {m:[['Phân số thập phân 385/100 viết dưới dạng số thập phân là:',['3,85','38,5','0,385','3,085'],'Chia cho 100 thì chuyển dấu phẩy sang trái hai chữ số: 385 : 100 = 3,85.'],
+  ['Chữ số ở hàng phần nghìn của số 56,2718 là:',['1','7','2','8'],'Sau dấu phẩy: 2 phần mười, 7 phần trăm, 1 phần nghìn.'],
+  ['Số tự nhiên lớn hơn 12,85 và bé hơn 13,2 là:',['13','12','14','11'],'12,85 < 13 < 13,2.'],
+  ['Làm tròn số 0,9641 đến hàng phần trăm, ta được:',['0,96','0,97','0,964','1'],'Chữ số hàng phần nghìn là 4, bé hơn 5, nên giữ nguyên 0,96.'],
+  ['45 ha = … km². Số thích hợp điền vào chỗ chấm là:',['0,45','4,5','0,045','4 500'],'1 km² = 100 ha, nên 45 ha = 0,45 km².'],
+  ['Kết quả của phép tính 72,5 : 100 là:',['0,725','7,25','7 250','0,0725'],'Chia cho 100 thì chuyển dấu phẩy sang trái hai chữ số.'],
+  ['Hình tam giác có diện tích 36 cm², độ dài đáy 9 cm. Chiều cao tương ứng là:',['8 cm','4 cm','16 cm','27 cm'],'36 × 2 : 9 = 8 (cm).'],
+  ['Hình tròn có đường kính 6 m. Diện tích hình tròn đó là:',['28,26 m²','113,04 m²','18,84 m²','9,42 m²'],'Bán kính là 6 : 2 = 3 (m). Diện tích là 3 × 3 × 3,14 = 28,26 (m²).']],
+  t:[['64,39 + 208,7 = _','273,09'],['150,2 – 76,58 = _','73,62'],['0,85 × 36 = _','30,6'],['14,28 : 0,42 = _','34']],
+  d:[['15 ha 300 m² = _ ha','15,03'],['4 km 9 m = _ km','4,009'],['2 m² 35 cm² = _ m²','2,0035'],['3,06 tấn = _ tấn _ kg','3','60']],
+  v:['Một mảnh đất hình chữ nhật có chiều dài 24,5 m, chiều rộng 16 m. Người ta đào một cái ao hình tròn bán kính 5 m ở giữa, phần đất còn lại để trồng hoa.\na) Tính diện tích cả mảnh đất.\nb) Tính diện tích phần đất trồng hoa.',
+   [['a) Diện tích mảnh đất: _ m²','392'],['b) Diện tích trồng hoa: _ m²','313,5']],'a) 24,5 × 16 = 392 (m²).\nb) Diện tích ao: 5 × 5 × 3,14 = 78,5 (m²). Đất trồng hoa: 392 – 78,5 = 313,5 (m²).'],
+  n:['0,25 × 6,9 × 40 + 31','100','(0,25 × 40) × 6,9 + 31 = 69 + 31 = 100']},
+ {m:[['Số gồm 2 trăm, 6 đơn vị, 4 phần mười và 8 phần nghìn viết là:',['206,408','206,48','26,408','206,084'],'Không có chục và không có phần trăm nên viết 0 ở hai hàng đó.'],
+  ['Trong số 3,1756, chữ số 5 thuộc hàng nào?',['Hàng phần nghìn','Hàng phần trăm','Hàng phần mười','Hàng đơn vị'],'Sau dấu phẩy: 1 phần mười, 7 phần trăm, 5 phần nghìn.'],
+  ['Số bé nhất trong các số 0,71; 0,7; 0,709; 0,79 là:',['0,7','0,71','0,709','0,79'],'0,7 = 0,700, bé hơn 0,709.'],
+  ['Làm tròn số 348,27 đến hàng chục, ta được:',['350','340','348','348,3'],'Chữ số hàng đơn vị là 8, lớn hơn 5, nên làm tròn lên: 350.'],
+  ['2 km² 5 ha = … ha. Số thích hợp điền vào chỗ chấm là:',['205','25','2 005','2,05'],'2 km² = 200 ha, thêm 5 ha là 205 ha.'],
+  ['Phép tính nào có cùng kết quả với 4,8 : 0,01?',['4,8 × 100','4,8 × 0,01','4,8 : 100','4,8 × 10'],'Chia cho 0,01 cũng bằng nhân với 100.'],
+  ['Hình thang có đáy lớn 1,8 dm, đáy bé 1,2 dm, chiều cao 1 dm. Diện tích hình thang đó là:',['1,5 dm²','3 dm²','2,16 dm²','1,08 dm²'],'(1,8 + 1,2) × 1 : 2 = 1,5 (dm²).'],
+  ['Hình tròn có chu vi 12,56 cm. Đường kính hình tròn đó là:',['4 cm','2 cm','8 cm','6,28 cm'],'12,56 : 3,14 = 4 (cm).']],
+  t:[['9,87 + 456,3 = _','466,17'],['73 – 8,64 = _','64,36'],['3,28 × 7,5 = _','24,6'],['98,7 : 4,7 = _','21']],
+  d:[['8 ha 75 m² = _ ha','8,0075'],['6 tạ 5 kg = _ tạ','6,05'],['24 cm 3 mm = _ cm','24,3'],['9,4 km² = _ km² _ ha','9','40']],
+  v:['Một tấm vải dài 24,6 m. Cô thợ may 6 bộ quần áo, mỗi bộ hết 2,75 m vải.\na) May 6 bộ quần áo hết bao nhiêu mét vải?\nb) Phần vải còn lại cô đem may túi, mỗi túi hết 0,45 m vải. Hỏi cô may được bao nhiêu chiếc túi?',
+   [['a) Số vải may quần áo: _ m','16,5'],['b) Số túi may được: _ chiếc','18']],'a) 2,75 × 6 = 16,5 (m).\nb) Còn lại 24,6 – 16,5 = 8,1 (m); 8,1 : 0,45 = 18 (chiếc).'],
+  n:['5,6 × 9,7 + 5,6 × 0,3 + 14','70','5,6 × (9,7 + 0,3) + 14 = 56 + 14 = 70']}]},
+tv:{ten:'Tiếng Việt',phut:'đọc hiểu 35 phút, viết 40 phút',de:[
+ {bai:['Cây cầu của ông Tư',`Con rạch nhỏ chia xóm Bến Dừa làm hai nửa. Bên này có chợ, có trường học. Bên kia chỉ có vườn dừa và mươi nóc nhà. Nối hai bờ là một cây cầu khỉ ghép bằng mấy thân tre. Mùa nắng, lũ trẻ đi qua còn run. Mùa mưa, cầu trơn như bôi mỡ, nhiều bạn phải nghỉ học.
+Ông Tư thợ mộc sống một mình ở cuối xóm. Một buổi chiều, ông thấy bé Lành trượt chân trên cầu, cặp sách rơi xuống rạch. Cô bé đứng trên bờ, ôm chiếc cặp vừa vớt lên còn ướt sũng mà khóc. Tối hôm ấy, nhà ông Tư sáng đèn rất khuya.
+Sáng hôm sau, ông đem hết số gỗ để dành sửa nhà ra bờ rạch. Ông cưa, ông đục, ông đóng từng thanh ván. Thấy lạ, bà con hỏi:
+– Mái nhà ông đang dột, sao ông không sửa trước?
+Ông cười:
+– Nhà dột thì tôi kê thau hứng. Còn tụi nhỏ nghỉ một buổi học, lấy gì mà hứng lại?
+Nghe vậy, không ai bảo ai, người mang thêm ván, người mang thêm đinh, người nấu nồi chè đậu. Bọn trẻ thì nhặt đinh cong, gõ lại cho thẳng. Nửa tháng sau, một cây cầu gỗ chắc chắn, có tay vịn, đã bắc qua con rạch.
+Ngày cầu làm xong, bé Lành là người đầu tiên bước qua. Đến giữa cầu, em quay lại gọi to: “Ông Tư ơi, đi cầu này con không run nữa!”. Ông Tư đứng dưới gốc dừa, mắt đỏ hoe.
+Tuần sau, bà con lại kéo đến nhà ông. Lần này, họ lợp mái nhà.`],
+  m:[['Vì sao mùa mưa nhiều bạn nhỏ phải nghỉ học?',['Vì cây cầu tre rất trơn, khó đi.','Vì trường học bị ngập nước.','Vì các bạn phải ở nhà coi vườn dừa.','Vì trường học ở quá xa chợ.'],'Bài viết: “Mùa mưa, cầu trơn như bôi mỡ, nhiều bạn phải nghỉ học.”'],
+   ['Ông Tư bắt tay làm cầu sau khi thấy chuyện gì?',['Bé Lành trượt chân, cặp sách rơi xuống rạch.','Mái nhà của ông bị dột.','Bà con mang ván và đinh đến cho ông.','Cây cầu tre bị nước cuốn trôi.'],'Chiều thấy bé Lành trượt chân, sáng hôm sau ông đem gỗ ra bờ rạch.'],
+   ['Lúc đầu, ông Tư lấy gỗ ở đâu để làm cầu?',['Gỗ ông để dành sửa nhà.','Gỗ ông mua ở chợ.','Gỗ nhà trường tặng.','Gỗ tháo từ cây cầu cũ.'],'Bài viết: “ông đem hết số gỗ để dành sửa nhà ra bờ rạch”.'],
+   ['Câu nói “Còn tụi nhỏ nghỉ một buổi học, lấy gì mà hứng lại?” cho thấy điều gì?',['Ông Tư coi việc học của bọn trẻ quan trọng hơn mái nhà của mình.','Ông Tư không biết cách sửa mái nhà.','Ông Tư muốn được bà con khen.','Ông Tư muốn bọn trẻ đến giúp mình.'],'Nhà dột còn hứng được, buổi học đã mất thì không lấy lại được.'],
+   ['Nhóm từ nào đồng nghĩa với từ “chắc chắn” trong câu “một cây cầu gỗ chắc chắn, có tay vịn”?',['vững chãi, bền chắc','mỏng manh, yếu ớt','to lớn, cao ráo','đẹp đẽ, xinh xắn'],'Ở đây “chắc chắn” nghĩa là bền, khó hư hỏng.'],
+   ['Từ “chân” trong câu nào được dùng với nghĩa gốc?',['Bé Lành trượt chân trên cầu.','Mặt trời nhô lên ở phía chân trời.','Chiếc bàn này bị gãy một chân.','Rêu bám xanh dưới chân tường.'],'Nghĩa gốc của “chân” là bộ phận cơ thể dùng để đi, đứng.']],
+  mo:[['Theo em, vì sao bà con lại kéo đến lợp mái nhà cho ông Tư?',[['Nêu được: bà con biết ơn và thương ông Tư, vì ông đã lấy gỗ sửa nhà mình để làm cầu cho cả xóm.',1]]],
+   ['Câu chuyện giúp em hiểu ra điều gì? Hãy kể một việc nhỏ em có thể làm để giúp đỡ người xung quanh.',[['Nêu được bài học, ví dụ: khi mình sống vì người khác, mọi người cũng sẽ giúp đỡ nhau.',.5],['Kể được một việc làm cụ thể, phù hợp.',.5]]]],
+  ghep:{t:'s',q:'Mỗi đại từ trong ngoặc vuông dưới đây chỉ ai?',k:['Ông Tư','Bé Lành','Bà con trong xóm'],a:[['“Nhà dột thì [tôi] kê thau hứng.”',0],['“Tuần sau, bà con lại kéo đến nhà ông. Lần này, [họ] lợp mái nhà.”',2]]},
+  cau:['Viết một câu nói về ông Tư, trong đó có dùng cặp kết từ “tuy … nhưng …”.','Tuy mái nhà mình đang dột nhưng ông Tư vẫn lấy gỗ làm cầu cho bọn trẻ.'],
+  viet:['Viết bài văn tả một cảnh đẹp ở quê hương em hoặc nơi em đã từng đến.','Đóng vai bé Lành, viết bài văn kể lại câu chuyện “Cây cầu của ông Tư”. Em có thể thêm những chi tiết sáng tạo.']},
+ {bai:['Đồi chè buổi sớm',`Mẹ gọi tôi dậy khi trời còn tối. Hôm nay là ngày nghỉ, tôi được theo mẹ lên đồi hái chè.
+Sương giăng kín lối đi. Những luống chè uốn quanh sườn đồi, mờ mờ như những nét bút chì ai vừa vẽ còn bỏ dở. Thỉnh thoảng, một giọt sương lạnh rơi xuống cổ khiến tôi rụt vai lại. Mẹ đi trước, chiếc gùi đung đưa sau lưng. Mẹ bảo:
+– Búp chè hái lúc còn đẫm sương mới thơm, con ạ.
+Rồi mặt trời nhô lên khỏi dãy núi. Sương tan dần. Cả quả đồi thay áo, từ màu xám sang màu xanh non mơn mởn. Những búp chè nhỏ xíu, phủ một lớp lông tơ trắng, vươn lên như hàng nghìn ngón tay đón nắng. Các cô các bác gọi nhau, tiếng cười vang cả sườn đồi.
+Tôi bắt chước mẹ ngắt từng búp chè. Mới được một lúc, lưng tôi đã mỏi, tay tôi đã dính đầy nhựa. Nhìn sang, chiếc gùi của mẹ đã đầy quá nửa. Đôi tay mẹ vẫn thoăn thoắt. Tôi chợt thấy những đầu ngón tay ấy thâm đen, chai sần.
+Chiều về, bố rót chén chè nóng. Mọi ngày tôi chê chè đắng. Hôm nay, tôi uống từng ngụm nhỏ. Sau vị đắng là vị ngọt, ngọt mãi trong cổ họng.`],
+  m:[['Hai mẹ con lên đồi chè vào lúc nào?',['Lúc trời còn tối, sương giăng kín lối.','Lúc mặt trời đã lên cao.','Lúc giữa trưa nắng gắt.','Lúc chiều muộn.'],'Bài viết: “Mẹ gọi tôi dậy khi trời còn tối… Sương giăng kín lối đi.”'],
+   ['Vì sao mẹ hái chè từ sớm?',['Vì búp chè hái lúc còn đẫm sương mới thơm.','Vì buổi trưa mẹ bận đi chợ.','Vì hái sớm thì không bị dính nhựa.','Vì buổi sớm có ít người hái.'],'Đó là lời mẹ nói với bạn nhỏ trên đường lên đồi.'],
+   ['Trong bài, những búp chè vươn lên được so sánh với hình ảnh nào?',['Hàng nghìn ngón tay đón nắng','Những nét bút chì vẽ dở','Những giọt sương lạnh','Chiếc gùi đung đưa'],'“Những nét bút chì” là hình ảnh so sánh cho các luống chè, không phải búp chè.'],
+   ['Chi tiết “những đầu ngón tay ấy thâm đen, chai sần” cho em biết điều gì về mẹ?',['Mẹ đã làm lụng vất vả trong nhiều năm.','Mẹ không thích công việc hái chè.','Mẹ hái chè chưa quen tay.','Mẹ vừa bị ngã trên đồi.'],'Tay thâm đen, chai sần là dấu vết của công việc nặng nhọc lâu ngày.'],
+   ['Nhóm từ nào đồng nghĩa với từ “thoăn thoắt” trong câu “Đôi tay mẹ vẫn thoăn thoắt”?',['nhanh nhẹn, lanh lẹ','chậm chạp, lề mề','mềm mại, dịu dàng','run rẩy, yếu ớt'],'“Thoăn thoắt” tả động tác rất nhanh, nhịp nhàng.'],
+   ['Từ “ngọt” trong câu nào được dùng với nghĩa gốc?',['Chén nước mía này rất ngọt.','Mẹ nói ngọt để em bé nín khóc.','Tiếng đàn bầu nghe thật ngọt.','Bác thợ may cắt một đường kéo rất ngọt.'],'Nghĩa gốc của “ngọt” là có vị như vị của đường, mật.']],
+  mo:[['Vì sao hôm nay bạn nhỏ uống từng ngụm chè mà không chê đắng như mọi ngày?',[['Nêu được: bạn nhỏ đã thấy mẹ vất vả mới hái được búp chè, nên biết quý chén chè và thương mẹ hơn.',1]]],
+   ['Em hãy kể một công việc vất vả mà người thân đã làm vì em. Em muốn nói gì với người đó?',[['Kể được một công việc cụ thể của người thân.',.5],['Viết được lời nói chân thành, phù hợp.',.5]]]],
+  ghep:{t:'s',q:'Xếp các từ sau vào nhóm từ loại thích hợp.',k:['Danh từ','Động từ','Tính từ'],a:[['sườn đồi',0],['rót',1],['xanh non',2],['ngắt',1]]},
+  cau:['Viết một câu tả đồi chè hoặc một cảnh đẹp em biết, trong đó có hình ảnh so sánh hoặc nhân hóa.','Buổi sớm, đồi chè khoác tấm áo xanh non và vươn vai đón nắng.'],
+  viet:['Viết bài văn tả một cảnh thiên nhiên vào buổi sáng hoặc lúc hoàng hôn.','Kể lại một câu chuyện em đã đọc hoặc đã nghe về tình cảm gia đình, có thêm những chi tiết sáng tạo.']},
+ {bai:['Ngọn đèn trên đảo',`Trên hòn đảo nhỏ ngoài khơi có một ngọn hải đăng. Người trông đèn là chú Hải. Nhà chú chỉ có hai người: chú và cậu con trai tên Nam, mười một tuổi.
+Mỗi chiều, khi mặt trời xuống sát mặt nước, hai bố con lại leo một trăm hai mươi bậc thang lên đỉnh tháp. Bố kiểm tra máy, còn Nam lau những tấm kính cho thật trong. Có lần Nam hỏi:
+– Bố ơi, đêm nay trăng sáng thế, mình nghỉ một tối được không?
+Bố xoa đầu Nam:
+– Trăng có thể bị mây che, con ạ. Nhưng đèn của mình thì không được tắt.
+Một đêm tháng Mười, bão ập đến. Gió rít từng hồi, điện trên đảo mất, ngọn hải đăng vụt tắt. Bố lao xuống chân tháp sửa máy phát điện. Trên đỉnh tháp, Nam bật chiếc đèn pin lớn, hướng ra khơi, chớp tắt từng nhịp như bố đã dạy. Tay cậu tê cứng mà cậu vẫn không dừng lại.
+Gần một giờ sau, ngọn hải đăng bừng sáng trở lại. Từ phía biển tối đen, ba hồi còi vang lên. Đó là lời cảm ơn của một chiếc tàu cá vừa tìm được đường vào bờ.
+Sáng hôm sau, biển lặng. Những người đánh cá mang tặng Nam một vỏ ốc thật to. Áp vỏ ốc vào tai, cậu nghe như có tiếng sóng, và cả tiếng còi tàu đêm qua.`],
+  m:[['Mỗi chiều, hai bố con leo lên đỉnh tháp để làm gì?',['Kiểm tra máy và lau kính cho ngọn đèn.','Ngắm mặt trời lặn trên biển.','Gọi những chiếc tàu cá vào bờ.','Tập thể dục cho khỏe.'],'Bài viết: “Bố kiểm tra máy, còn Nam lau những tấm kính cho thật trong.”'],
+   ['Câu nói “Nhưng đèn của mình thì không được tắt” cho thấy chú Hải là người như thế nào?',['Có trách nhiệm với công việc.','Không thích những đêm trăng.','Nghiêm khắc với con trai.','Lo đèn sẽ bị hỏng.'],'Chú hiểu rằng tàu thuyền luôn cần ngọn đèn để tìm đường.'],
+   ['Khi ngọn hải đăng vụt tắt, Nam đã làm gì?',['Bật đèn pin, chớp tắt từng nhịp hướng ra khơi.','Chạy xuống chân tháp sửa máy phát điện.','Gọi những người đánh cá đến giúp.','Ngồi chờ bố sửa xong máy.'],'Sửa máy phát điện là việc của bố. Nam ở trên đỉnh tháp báo hiệu bằng đèn pin.'],
+   ['Ba hồi còi vang lên trong đêm có ý nghĩa gì?',['Lời cảm ơn của chiếc tàu cá đã tìm được đường vào bờ.','Tín hiệu báo bão sắp đến.','Tiếng gọi bố của Nam.','Lời chào của tàu trước khi ra khơi.'],'Bài viết: “Đó là lời cảm ơn của một chiếc tàu cá vừa tìm được đường vào bờ.”'],
+   ['Nhóm từ nào đồng nghĩa với từ “tặng” trong câu “Những người đánh cá mang tặng Nam một vỏ ốc thật to”?',['biếu, cho','mượn, vay','nhận, lấy','bán, đổi'],'“Tặng” là trao cho người khác mà không lấy tiền.'],
+   ['Từ “mặt” trong câu nào được dùng với nghĩa gốc?',['Nam rửa mặt trước khi đi ngủ.','Mặt nước lấp lánh ánh trăng.','Mặt bàn được lau sạch bóng.','Mặt đồng hồ đã bị mờ.'],'Nghĩa gốc của “mặt” là phần phía trước của đầu người.']],
+  mo:[['Vì sao tay đã tê cứng mà Nam vẫn không dừng lại?',[['Nêu được: Nam biết ngoài khơi có thể có tàu đang cần ánh đèn để vào bờ an toàn, nên cậu cố gắng đến cùng.',1]]],
+   ['Em học được điều gì ở Nam? Hãy kể một việc em đã làm hoặc sẽ làm với tinh thần trách nhiệm.',[['Nêu được điều học ở Nam, ví dụ: có trách nhiệm, bền bỉ, biết nghĩ cho người khác.',.5],['Kể được một việc làm cụ thể, phù hợp.',.5]]]],
+  ghep:{t:'p',q:'Nối mỗi cặp kết từ với mối quan hệ mà nó thể hiện.',a:[['vì … nên …','nguyên nhân – kết quả'],['nếu … thì …','điều kiện, giả thiết – kết quả'],['tuy … nhưng …','tương phản'],['không những … mà còn …','tăng tiến']]},
+  cau:['Viết một câu nói về Nam, trong đó có dùng cặp kết từ “vì … nên …”.','Vì Nam kiên trì chớp đèn giữa đêm bão nên chiếc tàu cá đã tìm được đường vào bờ.'],
+  viet:['Viết bài văn tả một cảnh biển, sông, hồ hoặc suối mà em thích.','Đóng vai Nam, viết bài văn kể lại câu chuyện “Ngọn đèn trên đảo”. Em có thể thêm những chi tiết sáng tạo.']},
+ {bai:['Tủ sách cuối ngõ',`Cuối ngõ nhà Vy có một chiếc tủ lạnh cũ bị bỏ quên. Nó nằm đó qua mấy mùa mưa, sơn bong từng mảng.
+Một sáng chủ nhật, Vy rủ các bạn trong ngõ ra ngắm nghía chiếc tủ. Cô bé nói:
+– Nó không làm lạnh được nữa, nhưng nó giữ được khô. Mình làm tủ sách đi!
+Thế là cả bọn nhờ bố Vy giúp một tay. Bạn cọ vết gỉ, bạn sơn cánh cửa màu xanh da trời, bạn nắn nót viết dòng chữ: “Lấy một cuốn, để lại một cuốn”. Ngày đầu, trong tủ chỉ có bảy quyển truyện tranh của Vy.
+Tuần sau, Vy mở tủ ra và reo lên. Có sách dạy nấu ăn, có tập thơ, có cả quyển từ điển dày cộp. Kẹp trong quyển từ điển là một mẩu giấy nhỏ: “Bà không đọc được chữ nhỏ nữa rồi. Các cháu đọc giúp bà nhé!”.
+Vy nhận ra nét chữ run run của bà Tám ở đầu ngõ. Chiều hôm ấy, mấy đứa trẻ ôm sách sang nhà bà. Chúng ngồi quanh chiếc ghế mây, thay nhau đọc cho bà nghe. Bà nhắm mắt lại, mỉm cười.
+Từ đó, chiếc tủ cũ không bao giờ trống. Người trong ngõ trước kia chỉ gật đầu chào nhau, nay đứng lại bên tủ sách, hỏi nhau đang đọc gì.`],
+  m:[['Tủ sách cuối ngõ được làm từ vật gì?',['Một chiếc tủ lạnh cũ bị bỏ quên.','Một chiếc tủ gỗ mới mua.','Những thùng giấy cũ.','Chiếc ghế mây của bà Tám.'],'Bài viết: “Cuối ngõ nhà Vy có một chiếc tủ lạnh cũ bị bỏ quên.”'],
+   ['Dòng chữ “Lấy một cuốn, để lại một cuốn” muốn nhắc mọi người điều gì?',['Ai lấy sách thì góp lại một cuốn khác cho người sau.','Mỗi người chỉ được đọc một cuốn sách.','Sách trong tủ phải trả tiền mới được lấy.','Chỉ trẻ em mới được lấy sách.'],'Nhờ vậy tủ sách lúc nào cũng có sách cho mọi người.'],
+   ['Ai đã để lại mẩu giấy trong quyển từ điển?',['Bà Tám ở đầu ngõ.','Bố của Vy.','Một bạn cùng lớp với Vy.','Cô giáo của Vy.'],'Vy nhận ra nét chữ run run của bà Tám.'],
+   ['Từ khi có tủ sách, người trong ngõ thay đổi như thế nào?',['Họ trò chuyện và gần gũi nhau hơn.','Họ ít ra khỏi nhà hơn.','Họ không còn chào nhau nữa.','Họ chuyển sang nơi khác ở.'],'Trước kia họ chỉ gật đầu chào, nay đứng lại hỏi nhau đang đọc gì.'],
+   ['Nhóm từ nào gần nghĩa nhất với từ “nắn nót” trong câu “bạn nắn nót viết dòng chữ”?',['cẩn thận, tỉ mỉ','vội vàng, hấp tấp','to tiếng, ồn ào','lười biếng, chậm trễ'],'“Nắn nót” là làm từng chút cẩn thận cho đẹp.'],
+   ['Từ “đầu” trong câu nào được dùng với nghĩa gốc?',['Vy đội chiếc mũ vải lên đầu.','Nhà bà Tám ở đầu ngõ.','Đầu tuần, lớp em chào cờ.','Bạn Minh đứng đầu hàng.'],'Nghĩa gốc của “đầu” là phần trên cùng của cơ thể người.']],
+  mo:[['Theo em, vì sao bà Tám nhắm mắt lại, mỉm cười khi nghe các bạn nhỏ đọc sách?',[['Nêu được: bà vui và ấm lòng vì lại được nghe những trang sách mình yêu thích, và có các cháu quan tâm đến bà.',1]]],
+   ['Nếu góp một cuốn sách vào tủ sách ấy, em sẽ góp cuốn nào? Vì sao?',[['Nêu được tên hoặc loại sách em muốn góp.',.5],['Nêu được lí do hợp lí.',.5]]]],
+  ghep:{t:'p',q:'Nối mỗi trường hợp dùng dấu gạch ngang với tác dụng của nó.',a:[['Vy nói:\n– Mình làm tủ sách đi!','đánh dấu lời nói trực tiếp của nhân vật'],['Chuyến tàu Hà Nội – Vinh sắp khởi hành.','nối các từ ngữ trong một liên danh'],['Bà Tám – người sống ở đầu ngõ – rất thích đọc sách.','đánh dấu bộ phận chú thích, giải thích'],['Trong tủ có:\n– Truyện tranh\n– Tập thơ\n– Từ điển','đánh dấu các ý trong một đoạn liệt kê']]},
+  cau:['Viết một câu nói về tủ sách cuối ngõ, trong đó có dùng cặp kết từ “không những … mà còn …”.','Tủ sách không những giúp mọi người có sách đọc mà còn giúp bà con trong ngõ gần gũi nhau hơn.'],
+  viet:['Viết bài văn tả con đường, ngõ xóm hoặc khu phố nơi em ở.','Đóng vai Vy, viết bài văn kể lại câu chuyện “Tủ sách cuối ngõ”. Em có thể thêm những chi tiết sáng tạo.']},
+ {bai:['Cây xoài của nội',`Trước sân nhà nội có một cây xoài già. Ba kể, nội trồng cây xoài ấy vào ngày ba chào đời.
+Mùa hè, tán xoài xòe rộng như chiếc ô khổng lồ, che mát cả khoảng sân. Nội mắc võng dưới gốc cây, vừa đưa võng vừa kể chuyện cho anh em tôi nghe. Gió thổi, lá xoài xào xạc như cũng muốn góp chuyện.
+Năm nay, một cơn dông lớn quật gãy cành xoài to nhất. Vết gãy dài, nhựa ứa ra từng giọt. Bác hàng xóm nói:
+– Cây già rồi, chắc không qua nổi. Hay là đốn đi, trồng cây khác?
+Nội lắc đầu. Nội lấy đất sét trộn với rơm, đắp kín vết gãy, rồi quấn lại bằng tấm áo cũ. Ngày nào nội cũng tưới nước, bắt sâu. Nội thì thầm với cây xoài như nói với một người bạn.
+Tết đến, tôi về thăm nội. Vừa bước vào cổng, tôi sững lại. Ngay cạnh vết gãy ấy, một chùm hoa xoài vàng nhạt đang rung rinh trong nắng.
+Nội cười, những nếp nhăn xô vào nhau:
+– Mình có bỏ nó đâu mà nó bỏ mình, hả con?`],
+  m:[['Nội trồng cây xoài vào dịp nào?',['Ngày ba của bạn nhỏ chào đời.','Ngày bạn nhỏ chào đời.','Dịp Tết năm nay.','Sau một cơn dông lớn.'],'Bài viết: “nội trồng cây xoài ấy vào ngày ba chào đời”.'],
+   ['Khi cây xoài gãy cành, bác hàng xóm khuyên nội điều gì?',['Đốn cây đi, trồng cây khác.','Đắp đất sét vào vết gãy.','Tưới nước cho cây mỗi ngày.','Chặt hết các cành còn lại.'],'Bác nói: “Hay là đốn đi, trồng cây khác?”'],
+   ['Nội đã làm gì để cứu cây xoài?',['Đắp kín vết gãy, quấn áo cũ, tưới nước và bắt sâu.','Nhờ bác hàng xóm chăm sóc giúp.','Chuyển cây sang chỗ khác.','Dựng mái che cho cây.'],'Nội lấy đất sét trộn rơm đắp vết gãy, quấn lại rồi chăm cây mỗi ngày.'],
+   ['Câu nói cuối bài của nội có ý nghĩa gì?',['Khi được yêu thương, chăm sóc, cây xoài đã hồi sinh.','Cây xoài sẽ không bao giờ bị gãy nữa.','Nội buồn vì con cháu ít về thăm.','Nội muốn trồng thêm nhiều cây xoài.'],'Nội không bỏ cây, và cây đáp lại bằng chùm hoa mới.'],
+   ['Nhóm từ nào đồng nghĩa với từ “khổng lồ” trong câu “tán xoài xòe rộng như chiếc ô khổng lồ”?',['to lớn, đồ sộ','nhỏ nhắn, xinh xắn','mỏng manh, yếu ớt','tươi tốt, xanh um'],'“Khổng lồ” là to lớn hơn mức bình thường rất nhiều.'],
+   ['Từ “lá” trong câu nào được dùng với nghĩa gốc?',['Gió thổi, lá xoài xào xạc.','Lá cờ tung bay trên đỉnh cột.','Không khí trong lành rất tốt cho lá phổi.','Ba nhận được một lá thư.'],'Nghĩa gốc của “lá” là bộ phận của cây, thường mọc ở cành.']],
+  mo:[['Những chi tiết nào cho thấy nội yêu quý cây xoài như một người bạn?',[['Nêu được ít nhất hai chi tiết, ví dụ: nội đắp và quấn vết gãy bằng tấm áo cũ; ngày nào cũng tưới nước, bắt sâu; thì thầm với cây như nói với một người bạn.',1]]],
+   ['Em đã từng chăm sóc một cái cây hoặc một con vật nào chưa? Hãy kể việc em đã làm hoặc muốn làm, và cảm xúc của em.',[['Kể được việc chăm sóc cụ thể.',.5],['Nêu được cảm xúc của mình.',.5]]]],
+  ghep:{t:'s',q:'Mỗi câu sau dùng biện pháp so sánh hay nhân hóa?',k:['So sánh','Nhân hóa'],a:[['Tán xoài xòe rộng như chiếc ô khổng lồ.',0],['Lá xoài thì thầm kể chuyện với gió.',1],['Vết gãy dài như một vệt than trên thân cây.',0],['Chùm hoa xoài mỉm cười chào tôi.',1]]},
+  cau:['Viết một câu nói về cây xoài, trong đó có dùng cặp kết từ “nhờ … mà …”.','Nhờ nội chăm sóc mỗi ngày mà cây xoài già lại nở hoa.'],
+  viet:['Viết bài văn tả một khu vườn, cánh đồng hoặc công viên mà em yêu thích.','Kể lại một câu chuyện em đã đọc hoặc đã nghe về lòng nhân hậu, có thêm những chi tiết sáng tạo.']}]}};
+const PICDE={
+ toan:'<rect x="22" y="18" width="76" height="104" rx="10" fill="#fff" stroke="#9a3f0c" stroke-width="4"/><rect x="33" y="29" width="54" height="22" rx="4" fill="#feeee4" stroke="#9a3f0c" stroke-width="3"/><text x="82" y="46" text-anchor="end" font-size="17" font-weight="700" fill="#9a3f0c">12,5</text><g fill="#f08a4b">'+[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${34+c*19}" y="${60+r*19}" width="14" height="14" rx="3"/>`).join('')).join('')+'</g><path d="M104 120h46L104 62Z" fill="#ffe08a" stroke="#9a3f0c" stroke-width="4" stroke-linejoin="round"/><path d="M104 108h12v12" fill="none" stroke="#9a3f0c" stroke-width="3"/><circle cx="130" cy="38" r="18" fill="#bfe3ff" stroke="#9a3f0c" stroke-width="4"/><path d="M130 38h18" stroke="#9a3f0c" stroke-width="3"/>',
+ tv:'<path d="M80 40Q50 22 16 32v78q34-9 64 9 30-18 64-9V32Q110 22 80 40Z" fill="#fff" stroke="#0f6661" stroke-width="4" stroke-linejoin="round"/><path d="M80 40v79" stroke="#0f6661" stroke-width="4"/><path d="M28 82q20-4 40 4M28 96q20-4 40 4M92 58q20-8 40-4M92 72q20-8 40-4" fill="none" stroke="#9ad8d3" stroke-width="4" stroke-linecap="round"/><text x="46" y="71" text-anchor="middle" font-size="30" font-weight="700" fill="#0f6661">Ă</text><path d="M96 104l34-40 10 8-34 40-13 4Z" fill="#ffd83d" stroke="#0f6661" stroke-width="3" stroke-linejoin="round"/>'};
+
 /* ===== CHẤM CÂU NÓI =====
  So các từ khóa của từng ý trong đáp án với lời bạn nói. Số và tên nước ngoài được đưa về một cách viết. */
 const CS=['','mot','hai','ba','bon','nam','sau','bay','tam','chin'];
@@ -825,7 +1010,7 @@ function chamNoi(ds,loi){
 const tongDiem=kq=>Math.round(kq.reduce((a,x)=>a+x.p,0)/kq.length*20)/2;
 
 /* ===== LƯU TIẾN ĐỘ ===== */
-let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},nho:{},manh:{},tat:false,anMeo:false};
+let S={ten:'',thuoc:{},cau:{},diem:{},noi:{},de:{},nho:{},manh:{},lam:{},dt:{},tat:false,anMeo:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('vo-on-tap-5')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('vo-on-tap-5',JSON.stringify(S))}catch(e){}};
 for(const k in D)D[k].hoi.forEach((q,i)=>q.id=k+i);
@@ -1044,10 +1229,11 @@ function trangDau(){
   app.innerHTML=`<header class="label"><h1>Vở ôn tập cuối học kì I</h1>
    <div class="row"><label for="ten">Họ và tên:</label><input id="ten" maxlength="40" autocomplete="off" placeholder="Bạn viết tên ở đây" value="${esc(S.ten)}"><span>Lớp 5</span></div></header>
    <main class="books">${Object.keys(D).map(k=>{const t=demThuoc(k),l=bai(k).length;return `<a class="book" data-s="${k}" href="#${k}/hoc"><svg viewBox="0 0 160 140" aria-hidden="true">${PIC[k]}</svg>
-   <div class="tag"><b>${D[k].ten}</b><span>${t?`Đã thuộc ${t}/${l} câu`:`${l} câu cần học`}${k in S.diem?`<br>Điểm cao nhất: ${vn(S.diem[k])}`:''}</span></div></a>`}).join('')}</main>
+   <div class="tag"><b>${D[k].ten}</b><span>${t?`Đã thuộc ${t}/${l} câu`:`${l} câu cần học`}${k in S.diem?`<br>Điểm cao nhất: ${vn(S.diem[k])}`:''}</span></div></a>`}).join('')}${Object.keys(DE).map(k=>{const x=DE[k].de.map((_,i)=>S.dt[k+i]).filter(v=>v!==undefined);return `<a class="book" data-s="${k}" href="#${k}/1"><svg viewBox="0 0 160 140" aria-hidden="true">${PICDE[k]}</svg>
+   <div class="tag"><b>${DE[k].ten}</b><span>${x.length?`Đã làm ${x.length}/${DE[k].de.length} đề<br>Điểm cao nhất: ${vn(Math.max(...x))}`:`${DE[k].de.length} đề kiểm tra`}</span></div></a>`}).join('')}</main>
    <p class="foot"><span>Kết quả được lưu trên máy này. <button class="link" id="xoa">Xóa kết quả để học lại từ đầu</button></span></p>`;
   $('#ten').oninput=e=>{S.ten=e.target.value;save()};
-  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của cả bốn môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.nho={};S.manh={};S.de={};save();trangDau()}};
+  $('#xoa').onclick=()=>{if(confirm('Xóa hết điểm và các câu đã thuộc của tất cả các môn?')){S.thuoc={};S.cau={};S.diem={};S.noi={};S.nho={};S.manh={};S.de={};S.lam={};S.dt={};save();trangDau()}};
 }
 function khung(k,tab){
   document.body.dataset.s=k;
@@ -1267,11 +1453,115 @@ function kiemTra(k,san){ // san: chỉ làm lại những câu sai của đề v
     tinh();
     window.scrollTo(0,0)};
 }
+/* ===== LÀM ĐỀ TOÁN, TIẾNG VIỆT =====
+ Bài đang làm và bài đã nộp được lưu theo từng đề. Máy chấm câu chọn và câu điền số; câu viết thì đối chiếu gợi ý rồi tự chấm. */
+const RUB=[['Bố cục đủ mở bài, thân bài, kết bài.',2],['Nội dung đúng đề, các ý sắp xếp theo trình tự hợp lí.',4],['Câu đúng ngữ pháp, dùng từ đúng, đúng chính tả.',2],['Có hình ảnh, cảm xúc chân thật hoặc chi tiết sáng tạo.',1],['Trình bày rõ ràng, chia đoạn hợp lí.',1]];
+const DOCTO=[['Đọc rõ ràng, đúng tiếng, đúng tốc độ.',1],['Ngắt nghỉ hợp lí, giọng đọc có biểu cảm.',1],['Trả lời đúng một câu hỏi về đoạn vừa đọc.',1]];
+function cauDe(k,n){ // đổi một đề thành danh sách câu; l: loại câu, d: điểm
+  const x=DE[k].de[n],m=(a,i)=>({l:'chon',d:.5,q:{t:'m',q:a[0],a:a[1],e:a[2],id:k+n+'m'+i}});
+  if(k==='toan')return [...x.m.map(m),
+   {l:'so',d:2,q:'Đặt tính rồi tính.',hd:'Bạn đặt tính ra giấy nháp, rồi ghi kết quả vào ô.',ds:x.t},
+   {l:'so',d:1,q:'Viết số thích hợp vào chỗ chấm.',ds:x.d},
+   {l:'so',d:2,q:x.v[0],ds:x.v[1],nhap:'Bài giải của bạn (máy chỉ chấm kết quả ở các ô bên dưới)',giai:x.v[2]},
+   {l:'so',d:1,q:'Tính bằng cách thuận tiện nhất: '+x.n[0],ds:[['Kết quả: _',x.n[1]]],nhap:'Các bước tính của bạn (máy chỉ chấm kết quả)',giai:x.n[2]}];
+  return [...x.m.slice(0,4).map(m),...x.mo.map(a=>({l:'viet',d:1,q:a[0],y:a[1],dong:3})),...x.m.slice(4).map((a,i)=>m(a,i+4)),
+   {l:'chon',d:1,q:{...x.ghep,id:k+n+'g'}},
+   {l:'viet',d:1,q:x.cau[0],mau:x.cau[1],y:[['Câu đủ ý, đúng nội dung được hỏi.',.5],['Dùng đúng yêu cầu của đề.',.5]],dong:2},
+   {l:'viet',d:3,to:1,ten:'Đọc thành tiếng (3 điểm)',q:`Đọc to một đoạn khoảng 100 tiếng trong bài “${x.bai[0]}” cho ba mẹ hoặc thầy cô nghe, rồi trả lời một câu hỏi về đoạn vừa đọc.`,y:DOCTO},
+   {l:'viet',d:10,van:1,ten:'Viết bài văn (10 điểm)',de:x.viet,q:'Bạn chọn một trong hai đề sau rồi viết bài.',y:RUB,dong:16}];
+}
+const soVN=(nhap,dung)=>{ // 1 197, 1197 và 1.197 đều là một nghìn một trăm chín mươi bảy; 74,28 và 74.28 là một
+  let t=nhap.replace(/\s/g,'');const d=+dung.replace(',','.');
+  if(!/^\d+([.,]\d+)*$/.test(t))return false;
+  if(/^\d{1,3}(\.\d{3})+$/.test(t)&&d>=1000&&+t.replace(/\./g,'')===d)return true;
+  return +t.replace(',','.')===d};
+const diemChon=c=>dung(c)?1:c.q.t==='s'?c.q.a.filter((x,i)=>c.v[i]===x[1]).length/c.q.a.length:c.q.t==='p'?c.q.a.filter((_,i)=>c.v[i]===i).length/c.q.a.length:0;
+function lamDe(k,n){
+  const M=DE[k],ds=cauDe(k,n),key=k+n,tv=k==='tv';
+  document.body.dataset.s=k;
+  let L=S.lam[key];
+  if(!L){L=S.lam[key]={o:{},v:{},x:{},tu:{},nop:false}}
+  app.innerHTML=`<header class="top"><svg viewBox="0 0 160 140" aria-hidden="true">${PICDE[k]}</svg><div><a class="back" href="#">Học môn khác</a><h1>${M.ten}</h1></div></header>
+  <div class="than-vo"><nav class="tabs" aria-label="Chọn đề">${M.de.map((_,i)=>`<a href="#${k}/${i+1}" ${i===n?'aria-current="page"':''}>Đề ${i+1}</a>`).join('')}</nav><main class="sheet" id="sh"></main></div>`;
+  const sh=$('#sh'),bai=tv?`<h3>${esc(M.de[n].bai[0])}</h3>${M.de[n].bai[1].split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}`:'';
+  const dong=(t,i,j)=>{let z=0;return esc(t).replace(/_/g,()=>`<input class="o" data-i="${i}" data-o="${j}_${z++}" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Ô trống ${z}, câu ${i+1}: ${esc(t.replace(/_/g,'…'))}">`)};
+  const than=(c,i)=>{
+    if(c.l==='chon')return `<section class="q" data-c="${i}"></section>`;
+    const dau=`<h3 class="xd">${c.ten?c.ten+'. ':`Câu ${i+1}. `}${esc(c.q)}${c.ten?'':` <small>(${vn(c.d)} điểm)</small>`}</h3>`;
+    if(c.l==='so')return `<section class="q" data-c="${i}">${dau}${c.hd?`<p class="hint">${c.hd}</p>`:''}${c.nhap?`<label class="loi">${c.nhap}<textarea rows="4" data-i="${i}" data-o="n"></textarea></label>`:''}<div class="o-dong">${c.ds.map((r,j)=>`<p data-d="${j}">${dong(r[0],i,j)}</p>`).join('')}</div><div class="kq-cau"></div></section>`;
+    return `<section class="q" data-c="${i}">${dau}${c.de?`<div class="opts">${c.de.map((t,j)=>`<button class="opt" data-chonde="${j}"><em>${j+1}</em><span>${esc(t)}</span></button>`).join('')}</div>`:''}${c.dong?`<label class="loi">${c.van?'Bài viết của bạn':'Câu trả lời của bạn'}<textarea rows="${c.dong}" data-i="${i}" data-o="n"></textarea></label>`:''}<div class="kq-cau"></div></section>`};
+  const S1=ds.map(than);
+  sh.innerHTML=`<div id="kq"><h2>Đề kiểm tra cuối học kì I, số ${n+1}</h2><p>Thời gian gợi ý: ${M.phut}. Bài làm được lưu trên máy này, bạn có thể nghỉ rồi làm tiếp.</p></div>`+
+   (tv?`<h2>Phần 1. Đọc hiểu, luyện từ và câu (7 điểm)</h2><div class="doi-cot"><article class="bai-doc" tabindex="0" aria-label="Bài đọc">${bai}</article><div>${S1.slice(0,10).join('')}</div></div>
+     <button class="sm doc-lai">Xem lại bài đọc</button><dialog class="moc bai-doc">${bai}<button class="btn">Đóng</button></dialog>
+     <h2>Phần 2. Đọc thành tiếng</h2>${S1[10]}<h2>Phần 3. Viết</h2>${S1[11]}`
+    :`<h2>Phần 1. Trắc nghiệm (4 điểm)</h2>${S1.slice(0,8).join('')}<h2>Phần 2. Tự luận (6 điểm)</h2>${S1.slice(8).join('')}`)+
+   `<div class="next"><button class="btn" id="nop">Nộp bài</button><span id="thieu" role="status"></span></div>`;
+  const E=i=>sh.querySelector(`[data-c="${i}"]`);
+  // câu chọn: giữ thứ tự đáp án và lựa chọn đã lưu
+  ds.forEach((c,i)=>{if(c.l!=='chon')return;c.c=tao(c.q);
+    if(L.o[i])c.c.ord=L.o[i];else L.o[i]=c.c.ord;
+    if(L.v[i]!==undefined&&L.v[i]!==null)c.c.v=L.v[i];
+    if(L.nop)c.c.done=true;c.c.nutPt=!!c.q.e;
+    gan(E(i),c.c,i+1,()=>{L.v[i]=c.c.v;cap()})});
+  sh.querySelectorAll('[data-o]').forEach(el=>{el.value=L.x[el.dataset.i+'_'+el.dataset.o]||'';
+    el.oninput=()=>{L.x[el.dataset.i+'_'+el.dataset.o]=el.value;cap()}});
+  const van=ds.findIndex(c=>c.van),veDe=()=>van>=0&&E(van).querySelectorAll('[data-chonde]').forEach((b,j)=>{b.classList.toggle('sel',L.chon===j);b.setAttribute('aria-pressed',L.chon===j);b.disabled=L.nop});
+  veDe();
+  const o=(i,j)=>[...E(i).querySelectorAll(`[data-o^="${j}_"]`)];
+  const con=()=>ds.map((c,i)=>c.l==='chon'?(du(c.c)?0:i+1):c.l==='so'?(c.ds.every((_,j)=>o(i,j).every(x=>x.value.trim()))?0:i+1):c.to?0:(L.x[i+'_n']||'').trim()?0:c.van?'bài văn':i+1).filter(Boolean);
+  const tong=ds.filter(c=>!c.to).length;let hoi=false;
+  function cap(){save();if(L.nop)return;hoi=false;$('#nop').textContent='Nộp bài';$('#thieu').className='';$('#thieu').textContent=`Đã làm ${tong-con().length}/${tong} câu`}
+  const diemSo=i=>{const c=ds[i];return c.ds.reduce((s,r,j)=>{const I=o(i,j);return s+(I.every((x,z)=>soVN(x.value,r[z+1]))?1:0)},0)/c.ds.length};
+  const MUC=[['Đạt',1],['Một phần',.5],['Chưa',0]];
+  function veTu(i){const c=ds[i];
+    E(i).querySelector('.kq-cau').innerHTML=`${c.mau?`<p class="phan-tich"><b>Câu mẫu:</b> ${esc(c.mau)}</p>`:''}<p class="dat">${c.to||c.van?'Nhờ ba mẹ hoặc thầy cô chấm cùng bạn nhé.':'Bạn so bài mình với gợi ý rồi chấm nhé.'}</p>
+     <ul class="tu-cham">${c.y.map((y,j)=>`<li role="group" aria-label="${esc(y[0])}"><span>${esc(y[0])} <small>(${vn(y[1])} điểm)</small></span><span class="muc">${MUC.map(([t,p])=>`<button class="sm" data-tu="${i}_${j}_${p}" aria-pressed="${L.tu[i+'_'+j]===p}">${t}</button>`).join('')}</span></li>`).join('')}</ul>`}
+  let daMung=!!L.nop;
+  function ketQua(moi){
+    const may=ds.reduce((s,c,i)=>s+(c.l==='chon'?c.d*diemChon(c.c):c.l==='so'?c.d*diemSo(i):0),0),mayToi=ds.reduce((s,c)=>s+(c.l==='viet'?0:c.d),0);
+    const tu=(dk)=>ds.reduce((s,c,i)=>c.l==='viet'&&dk(c)?s+c.y.reduce((a,y,j)=>a+(L.tu[i+'_'+j]||0)*y[1],0):s,0);
+    const chuaTu=ds.reduce((s,c,i)=>s+(c.l==='viet'?c.y.filter((_,j)=>L.tu[i+'_'+j]===undefined).length:0),0);
+    const r=x=>Math.round(x*100)/100,doc=may+tu(c=>!c.van),viet=tu(c=>c.van),xong=!chuaTu,d=tv?Math.floor((doc+viet)/2*4+1e-6)/4:r(may);
+    const sai=ds.map((c,i)=>c.l==='viet'?0:(c.l==='chon'?diemChon(c.c):diemSo(i))<1?i+1:0).filter(Boolean);
+    if(xong){const cu=S.dt[key];S.dt[key]=Math.max(d,cu||0)}save();
+    $('#kq').innerHTML=`<div class="score"><strong>${xong?vn(d):`${vn(r(may))}/${mayToi}`}</strong><div><h2>${!xong?'Phần máy chấm':d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=8?'Bạn làm bài tốt lắm, thấy rõ bạn chăm học!':d>=5?'Bạn làm được rồi, mình cùng ôn thêm chút nhé!':'Không sao đâu, bạn làm hết đề là giỏi rồi. Mình ôn lại nhé!'}</h2>
+     <p>${tv?(xong?`Đọc ${vn(r(doc))}/10 điểm, viết ${vn(r(viet))}/10 điểm. Điểm môn là trung bình hai phần.`:`Máy không chấm được câu viết. Còn ${chuaTu} ý ở các câu viết và phần đọc thành tiếng, bạn kéo xuống chấm tiếp để có điểm cả bài.`):'Máy đã chấm cả bài trên thang 10 điểm.'}</p>
+     ${sai.length?`<p class="cau-sai"><b>Câu cần xem lại:</b>${sai.map(x=>`<button data-toi="${x-1}" aria-label="Xem câu ${x}">${x}</button>`).join('')}</p>`:''}</div></div>`;
+    if(moi==='nop'&&!xong){voTay(.9);meo('vui',loiHay(sai.length?'cham':'het'))}
+    else if(xong&&!daMung){daMung=true;meoDiem(d)}
+  }
+  function nopXong(moi){
+    sh.querySelectorAll('textarea').forEach(x=>x.readOnly=true);veDe();
+    ds.forEach((c,i)=>{
+      if(c.l==='chon'){c.c.done=true;c.c.ve()}
+      else if(c.l==='viet')veTu(i);
+      else{c.ds.forEach((r,j)=>{let het=true;o(i,j).forEach((x,z)=>{const y=soVN(x.value,r[z+1]);het=het&&y;x.readOnly=true;x.classList.add(y?'good':'bad')});
+          const p=E(i).querySelector(`[data-d="${j}"]`);p.insertAdjacentHTML('beforeend',het?' <b class="y-d">✓ Đúng</b>':` <b class="y-s">✗ Đáp án: ${esc(r.slice(1).join(' và '))}</b>`)});
+        if(c.giai)E(i).querySelector('.kq-cau').innerHTML=`<p class="phan-tich">${esc(c.giai)}</p>`}});
+    const nx=sh.querySelector('.next');$('#kq').after(nx);nx.classList.add('tren');
+    nx.innerHTML=`${n+1<M.de.length?`<a class="btn" href="#${k}/${n+2}">Sang đề ${n+2}</a>`:''}<button class="btn alt" id="lai">Làm lại đề này</button>`;
+    $('#lai').onclick=()=>{if(confirm('Xóa bài vừa làm để làm lại đề này từ đầu?')){delete S.lam[key];save();lamDe(k,n);window.scrollTo(0,0)}};
+    ketQua(moi);
+  }
+  sh.onclick=e=>{let b;
+    if(b=e.target.closest('[data-chonde]')){if(!L.nop){L.chon=+b.dataset.chonde;veDe();cap()}}
+    else if(b=e.target.closest('[data-tu]')){const[i,j,p]=b.dataset.tu.split('_');L.tu[i+'_'+j]=+p;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));ketQua()}
+    else if(b=e.target.closest('[data-toi]'))E(b.dataset.toi).scrollIntoView({block:'start',behavior:'smooth'});
+    else if(e.target.closest('.doc-lai'))sh.querySelector('dialog').showModal();
+    else if(e.target.closest('dialog .btn'))sh.querySelector('dialog').close()};
+  if(L.nop)nopXong();
+  else{cap();
+    $('#nop').onclick=()=>{const x=con();
+      if(x.length&&!hoi){hoi=true;$('#thieu').className='warn';$('#thieu').textContent=`Bạn chưa làm xong: ${x.map(y=>typeof y==='number'?'câu '+y:y).join(', ')}.`;$('#nop').textContent='Vẫn nộp bài';return}
+      L.nop=true;save();nopXong('nop');window.scrollTo(0,0)}}
+}
 function di(){
   tatMay();document.querySelector('.hoa')?.remove();
   if('speechSynthesis' in window)speechSynthesis.cancel();
   const[k,t]=location.hash.slice(1).split('/');
-  if(!Object.hasOwn(D,k))trangDau();
+  if(Object.hasOwn(DE,k))lamDe(k,DE[k].de[t-1]?t-1:0);
+  else if(!Object.hasOwn(D,k))trangDau();
   else if(t==='luyen')luyenTap(k);
   else if(t==='thi')kiemTra(k);
   else hocBai(k);
