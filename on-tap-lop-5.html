@@ -361,6 +361,7 @@ body:has(#meo[hidden]) .nho{display:none}
 [data-s=toan]{--c:#f08a4b;--cd:#9a3f0c;--cl:#feeee4}[data-s=tv]{--c:#3bb8b0;--cd:#0f6661;--cl:#e0f5f3}
 body[data-s=toan]{background:#fff6ef linear-gradient(#f7cdb2 1px,transparent 1px);background-image:linear-gradient(#f7cdb2 1px,transparent 1px),linear-gradient(90deg,#f7cdb2 1px,transparent 1px);background-size:26px 26px}
 body[data-s=tv]{background:#effaf9 repeating-linear-gradient(transparent 0 31px,#a9dcd8 31px 32px)}
+.next.ba .btn{display:flex;align-items:center;justify-content:center;text-align:center}@media(max-width:560px){.next.ba.tren{grid-template-columns:1fr}}
 .thu-tu{color:var(--cd);font-weight:600}.doi-de{display:flex;justify-content:space-between;gap:16px;max-width:760px;margin:34px auto 0;border-top:1px solid var(--line2);padding-top:10px}.doi-de a{color:var(--cd);font-weight:500;padding:10px 0}.doi-de a:last-child{margin-left:auto}
 .cau-de{margin-top:30px}.hinh-de{display:block;width:min(100%,360px);margin:14px auto}.bang-ma{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto}.bang-ma td{border:2px solid var(--c);padding:8px 12px;text-align:center;background:var(--cl)}.bang-ma b{display:block;font-size:24px;color:var(--cd)}
 .xd{white-space:pre-line}.q h3 small,.tu-cham small{white-space:nowrap}.q h3 small,.tu-cham small{font-size:15px;font-weight:500;color:var(--soft)}
@@ -1353,16 +1354,18 @@ function luyenTap(k,ds){ // ra hết mọi câu của môn, hoặc chỉ những
 }
 /* Đề kiểm tra: 5 câu trắc nghiệm (5 điểm) và 3 câu tự luận (5 điểm).
    Ưu tiên câu chưa có trong các đề đã nộp, nên làm lần lượt sẽ đi hết mọi câu của môn. */
-function kiemTra(k,san){ // san: chỉ làm lại những câu sai của đề vừa nộp
+function kiemTra(k,san){ // san: chỉ làm lại những câu sai của đề vừa nộp; san.ca: làm lại nguyên đề đó
+  const ca=san?.ca?san:null;if(ca)san=null;
   const sh=khung(k,'thi'),B=bai(k),H=D[k].hoi,tongCau=B.length+H.length;
   let da=S.de[k]||{};
   const conLai=()=>B.filter((_,i)=>!da['t'+i]).length+H.filter(q=>!da[q.id]).length;
-  let vong='';if(!san&&!conLai()){da={};vong='Bạn đã làm hết mọi câu của môn này! Từ đề này, các câu được xáo lại từ đầu.'}
+  let vong='';if(!san&&!ca&&!conLai()){da={};vong='Bạn đã làm hết mọi câu của môn này! Từ đề này, các câu được xáo lại từ đầu.'}
   const boc=(ds,la,n)=>mix(mix(ds).sort((a,b)=>!!da[la(a)]-!!da[la(b)]).slice(0,n));
-  const ds=(san?mix(san.h):boc(H,q=>q.id,5)).map(tao),tl=san?mix(san.t):boc(B.map((_,i)=>i),i=>'t'+i,3);
+  const lay=san||ca,ds=(lay?mix(lay.h):boc(H,q=>q.id,5)).map(tao),tl=lay?mix(lay.t):boc(B.map((_,i)=>i),i=>'t'+i,3);
+  const goc=san?.goc||{h:ds.map(c=>c.q),t:tl,ca:true};
   const nT=ds.length,nL=tl.length,tong=nT+nL;
   const soDe=Math.max(Math.ceil(B.filter((_,i)=>!da['t'+i]).length/3),Math.ceil(H.filter(q=>!da[q.id]).length/5));
-  sh.innerHTML=`<div id="kq"><h2>${san?'Làm lại câu sai':'Đề kiểm tra 10 điểm'}</h2><p>${san?`Có ${tong} câu sai từ đề vừa rồi.`:`${vong} Gồm 5 câu trắc nghiệm và 3 câu tự luận. Còn ${soDe} đề nữa, tính cả đề này, là bạn làm hết ${tongCau} câu của môn.`}</p>
+  sh.innerHTML=`<div id="kq"><h2>${san?'Làm lại câu sai':'Đề kiểm tra 10 điểm'}</h2><p>${san?`Có ${tong} câu sai từ đề vừa rồi.`:`${ca?'Bạn làm lại nguyên đề vừa rồi.':vong} Gồm 5 câu trắc nghiệm và 3 câu tự luận. ${ca?'Nộp xong, bạn còn':'Còn'} ${soDe} đề nữa${ca?'':', tính cả đề này,'} là bạn làm hết ${tongCau} câu của môn.`}</p>
    <div class="acts" style="margin-bottom:28px"><button class="sm" id="doi">Đổi đề mới</button></div></div>
    ${nT?`<h2>${san?'Trắc nghiệm':'Phần 1. Trắc nghiệm (5 điểm)'}</h2>`:''}${ds.map(()=>'<section class="q tn"></section>').join('')}
    ${nL?`<h2>${san?'Tự luận':'Phần 2. Tự luận (5 điểm)'}</h2><p class="hint">Bạn bấm nút để nói, hoặc gõ câu trả lời. Nộp bài xong mới thấy đáp án.</p>`:''}
@@ -1394,7 +1397,7 @@ function kiemTra(k,san){ // san: chỉ làm lại những câu sai của đề v
       if(!san)S.diem[k]=Math.max(d,cu||0);save();
       sai=[...ds.map((c,i)=>dung(c)?0:i+1),...kq.map((a,j)=>tongDiem(a)>=8?0:j+1+nT)].filter(Boolean);
       const ghiSai=sai.length?`<p class="cau-sai"><b>Câu sai:</b>${sai.map(n=>`<button data-toi="${n}" aria-label="Xem câu ${n}">${n}</button>`).join('')}</p>`:'';
-      $('#on').hidden=!sai.length;
+      $('#on').disabled=!sai.length;$('#on').textContent=sai.length?`Làm lại ${sai.length} câu sai`:'Không còn câu sai';
       if(san){const x=tong-sai.length;
         $('#kq').innerHTML=`<div class="score"><strong>${x}/${tong}</strong><div><h2>${sai.length?`Bạn sửa đúng ${x}/${tong} câu`:'Bạn sửa đúng hết rồi!'}</h2>${ghiSai}</div></div>`;
         if(x!==diemCu){diemCu=x;if(!sai.length)mungTo(loiHay('suaHet'));else{if(x)voTay(.6);meo(x?'':'buon',loiHay(x?'suaDo':'thap'))}}
@@ -1405,8 +1408,9 @@ function kiemTra(k,san){ // san: chỉ làm lại những câu sai của đề v
        <p>${con2?`Bạn đã làm ${tongCau-con2}/${tongCau} câu của môn này.`:'Bạn đã làm hết mọi câu của môn này rồi!'}</p></div></div>`;
       if(d!==diemCu){diemCu=d;meoDiem(d)}
     }
-    $('#kq').after(sh.querySelector('.next'));sh.querySelector('.next').classList.add('tren');sh.querySelector('.next').innerHTML=`<button class="btn" id="on">Làm lại câu sai</button><button class="btn alt" id="lai">Đổi đề mới</button>`;
-    $('#lai').onclick=()=>{kiemTra(k);window.scrollTo(0,0)};$('#on').onclick=()=>{kiemTra(k,{h:ds.filter((_,i)=>sai.includes(i+1)).map(c=>c.q),t:tl.filter((_,j)=>sai.includes(j+1+nT))});window.scrollTo(0,0)};
+    $('#kq').after(sh.querySelector('.next'));sh.querySelector('.next').classList.add('tren');sh.querySelector('.next').classList.add('ba');sh.querySelector('.next').innerHTML=`<button class="btn" id="on">Làm lại câu sai</button><button class="btn alt" id="ca">Làm lại cả bài</button><button class="btn alt" id="lai">Đề tiếp theo</button>`;
+    $('#ca').onclick=()=>{kiemTra(k,goc);window.scrollTo(0,0)};
+    $('#lai').onclick=()=>{kiemTra(k);window.scrollTo(0,0)};$('#on').onclick=()=>{kiemTra(k,{h:ds.filter((_,i)=>sai.includes(i+1)).map(c=>c.q),t:tl.filter((_,j)=>sai.includes(j+1+nT)),goc});window.scrollTo(0,0)};
     $('#kq').onclick=e=>{const b=e.target.closest('[data-toi]');if(b)sh.querySelectorAll('.q')[b.dataset.toi-1].scrollIntoView({block:'start',behavior:'smooth'})};
     O.forEach((el,j)=>el.onclick=e=>{const b=e.target.closest('[data-y]');if(b){kq[j][b.dataset.y].p=1;tinh()}});
     tinh();
@@ -1438,7 +1442,7 @@ const soVN=(nhap,dung)=>{ // 1 197, 1197 và 1.197 đều là một nghìn một
   if(/^\d{1,3}(\.\d{3})+$/.test(t)&&d>=1000&&+t.replace(/\./g,'')===d)return true;
   return +t.replace(',','.')===d};
 const diemChon=c=>dung(c)?1:c.q.t==='o'?c.v.filter((x,i)=>x===i).length/c.q.a.length:c.q.t==='n'?Math.max(0,c.v.filter(i=>i<c.q.c).length-c.v.filter(i=>i>=c.q.c).length)/c.q.c:c.q.t==='s'?c.q.a.filter((x,i)=>c.v[i]===x[1]).length/c.q.a.length:c.q.t==='p'?c.q.a.filter((_,i)=>c.v[i]===i).length/c.q.a.length:0;
-function lamDe(k,n){
+function lamDe(k,n,moi){ // L.chi: những câu đang sửa lại; L.d1: điểm lần đầu của các câu đó, để điểm cao nhất không tính phần sửa
   const M=DE[k],ds=cauDe(k,n),key=k+n,luu=n?key+'b':key,tv=k==='tv',X=M.de[n];
   document.body.dataset.s=k;
   let L=S.lam[luu];
@@ -1472,29 +1476,40 @@ function lamDe(k,n){
   const van=ds.findIndex(c=>c.van),veDe=()=>van>=0&&E(van).querySelectorAll('[data-chonde]').forEach((b,j)=>{b.classList.toggle('sel',L.chon===j);b.setAttribute('aria-pressed',L.chon===j);b.disabled=L.nop});
   veDe();
   const o=(i,j)=>[...E(i).querySelectorAll(`[data-o^="${j}_"]`)];
-  const con=()=>ds.map((c,i)=>c.l==='chon'?(du(c.c)?0:i+1):c.l==='so'?(c.ds.every((_,j)=>o(i,j).every(x=>x.value.trim()))?0:i+1):c.to?0:(L.x[i+'_n']||'').trim()?0:c.van?'bài văn':i+1).filter(Boolean);
-  const tong=ds.filter(c=>!c.to).length;let hoi=false;
+  const trong=i=>!L.chi||L.chi.includes(i);
+  const con=()=>ds.map((c,i)=>!trong(i)?0:c.l==='chon'?(du(c.c)?0:i+1):c.l==='so'?(c.ds.every((_,j)=>o(i,j).every(x=>x.value.trim()))?0:i+1):c.to?0:(L.x[i+'_n']||'').trim()?0:c.van?'bài văn':i+1).filter(Boolean);
+  const tong=ds.filter((c,i)=>!c.to&&trong(i)).length;let hoi=false;
   function cap(){save();if(L.nop)return;hoi=false;$('#nop').textContent='Nộp bài';$('#thieu').className='';$('#thieu').textContent=`Đã làm ${tong-con().length}/${tong} câu`}
   const diemSo=i=>{const c=ds[i];return c.ds.reduce((s,r,j)=>{const I=o(i,j);return s+(I.every((x,z)=>soVN(x.value,r[z+1]))?1:0)},0)/c.ds.length};
   const MUC=[['Đạt',1],['Một phần',.5],['Chưa',0]];
   function veTu(i){const c=ds[i];
     E(i).querySelector('.kq-cau').innerHTML=`${c.mau?`<p class="phan-tich"><b>Câu mẫu:</b> ${esc(c.mau)}</p>`:''}<p class="dat">${c.to||c.van?'Nhờ ba mẹ hoặc thầy cô chấm cùng bạn nhé.':'Bạn so bài mình với gợi ý rồi chấm nhé.'}</p>
      <ul class="tu-cham">${c.y.map((y,j)=>`<li role="group" aria-label="${esc(y[0])}"><span>${esc(y[0])} <small>(${vn(y[1])} điểm)</small></span><span class="muc">${MUC.map(([t,p])=>`<button class="sm" data-tu="${i}_${j}_${p}" aria-pressed="${L.tu[i+'_'+j]===p}">${t}</button>`).join('')}</span></li>`).join('')}</ul>`}
-  let daMung=!!L.nop;
-  function ketQua(moi){
-    const may=ds.reduce((s,c,i)=>s+(c.l==='chon'?c.d*diemChon(c.c):c.l==='so'?c.d*diemSo(i):0),0),mayToi=ds.reduce((s,c)=>s+(c.l==='viet'?0:c.d),0);
-    const tu=(dk)=>ds.reduce((s,c,i)=>c.l==='viet'&&dk(c)?s+c.y.reduce((a,y,j)=>a+(L.tu[i+'_'+j]||0)*y[1],0):s,0);
-    const chuaTu=ds.reduce((s,c,i)=>s+(c.l==='viet'?c.y.filter((_,j)=>L.tu[i+'_'+j]===undefined).length:0),0);
-    const r=x=>Math.round(x*100)/100,doc=may+tu(c=>!c.van),viet=tu(c=>c.van),xong=!chuaTu,d=tv?Math.floor((doc+viet)/2*4+1e-6)/4:r(may);
-    const sai=ds.map((c,i)=>c.l==='viet'?0:(c.l==='chon'?diemChon(c.c):diemSo(i))<1?i+1:0).filter(Boolean);
+  let daMung=L.nop&&!moi;
+  const diemCau=i=>{const c=ds[i];return c.l==='chon'?c.d*diemChon(c.c):c.l==='so'?c.d*diemSo(i):c.y.reduce((a,y,j)=>a+(L.tu[i+'_'+j]||0)*y[1],0)};
+  const chua=i=>ds[i].l==='viet'&&ds[i].y.some((_,j)=>L.tu[i+'_'+j]===undefined); // câu viết chưa tự chấm xong
+  const cauSai=()=>ds.map((_,i)=>i).filter(i=>!chua(i)&&diemCau(i)<ds[i].d-1e-9);
+  function ketQua(){
+    const lan1=i=>L.d1?.[i]??diemCau(i),cong=(dk)=>ds.reduce((s,c,i)=>dk(c)?s+lan1(i):s,0);
+    const may=cong(c=>c.l!=='viet'),mayToi=ds.reduce((s,c)=>s+(c.l==='viet'?0:c.d),0);
+    const chuaTu=ds.reduce((s,c,i)=>s+(c.l==='viet'&&L.d1?.[i]===undefined?c.y.filter((_,j)=>L.tu[i+'_'+j]===undefined).length:0),0);
+    const r=x=>Math.round(x*100)/100,doc=cong(c=>!c.van),viet=cong(c=>c.van),xong=!chuaTu,d=tv?Math.floor((doc+viet)/2*4+1e-6)/4:r(may);
+    const ds0=cauSai(),sai=ds0.filter(i=>ds[i].l!=='viet').map(i=>i+1);
+    const nSai=ds0.length,bn=$('#lsai');bn.disabled=!nSai;bn.textContent=nSai?`Làm lại ${nSai} câu sai`:'Không còn câu sai';
     if(xong){const cu=S.dt[key];S.dt[key]=Math.max(d,cu||0)}save();
+    if(L.chi){const cham=L.chi.filter(i=>!chua(i)),x=cham.filter(i=>!ds0.includes(i)).length,cho=L.chi.length-cham.length;
+      $('#kq').innerHTML=`<div class="score"><strong>${x}/${L.chi.length}</strong><div><h2>${x===L.chi.length?'Bạn sửa đúng hết rồi!':`Bạn sửa đúng ${x}/${L.chi.length} câu`}</h2><p>${cho?`Còn ${cho} câu viết, bạn kéo xuống tự chấm nhé. `:''}${xong?`Điểm làm lần đầu: ${vn(d)}.`:''}</p>
+       ${sai.length?`<p class="cau-sai"><b>Câu cần xem lại:</b>${sai.map(x=>`<button data-toi="${x-1}" aria-label="Xem câu ${x}">${x}</button>`).join('')}</p>`:''}</div></div>`;
+      if(moi&&!daMung&&!cho){daMung=true;if(x===L.chi.length)mungTo(loiHay('suaHet'));else{if(x)voTay(.6);meo(x?'':'buon',loiHay(x?'suaDo':'thap'))}}
+      return}
     $('#kq').innerHTML=`<div class="score"><strong>${xong?vn(d):`${vn(r(may))}/${mayToi}`}</strong><div><h2>${!xong?'Phần máy chấm':d===10?`Điểm mười! Bạn${esc(goi())} giỏi quá!`:d>=8?'Bạn làm bài tốt lắm, thấy rõ bạn chăm học!':d>=5?'Bạn làm được rồi, mình cùng ôn thêm chút nhé!':'Không sao đâu, bạn làm hết đề là giỏi rồi. Mình ôn lại nhé!'}</h2>
      <p>${tv?(xong?`Đọc ${vn(r(doc))}/10 điểm, viết ${vn(r(viet))}/10 điểm. Điểm môn là trung bình hai phần.`:`Máy không chấm được câu viết. Còn ${chuaTu} ý ở các câu viết và phần đọc thành tiếng, bạn kéo xuống chấm tiếp để có điểm cả bài.`):'Máy đã chấm cả bài trên thang 10 điểm.'}</p>
      ${sai.length?`<p class="cau-sai"><b>Câu cần xem lại:</b>${sai.map(x=>`<button data-toi="${x-1}" aria-label="Xem câu ${x}">${x}</button>`).join('')}</p>`:''}</div></div>`;
-    if(moi==='nop'&&!xong){voTay(.9);meo('vui',loiHay(sai.length?'cham':'het'))}
+    if(moi&&!xong&&!daChao){daChao=true;voTay(.9);meo('vui',loiHay(sai.length?'cham':'het'))}
     else if(xong&&!daMung){daMung=true;meoDiem(d)}
   }
-  function nopXong(moi){
+  let daChao=false;
+  function nopXong(){
     sh.querySelectorAll('textarea').forEach(x=>x.readOnly=true);veDe();
     ds.forEach((c,i)=>{
       if(c.l==='chon'){c.c.done=true;c.c.ve()}
@@ -1503,9 +1518,14 @@ function lamDe(k,n){
           const p=E(i).querySelector(`[data-d="${j}"]`);p.insertAdjacentHTML('beforeend',het?' <b class="y-d">✓ Đúng</b>':` <b class="y-s">✗ Đáp án: ${esc(r.slice(1).map(x=>x.replace('|',' hoặc ')).join(' và '))}</b>`)});
         if(c.giai)E(i).querySelector('.kq-cau').innerHTML=`<p class="phan-tich">${esc(c.giai)}</p>`}});
     const nx=sh.querySelector('.next');$('#kq').after(nx);nx.classList.add('tren');
-    nx.innerHTML=`${n+1<M.de.length?`<a class="btn" href="#${k}/${n+2}">Sang đề ${n+2}</a>`:''}<button class="btn alt" id="lai">Làm lại đề này</button>`;
-    $('#lai').onclick=()=>{if(confirm('Xóa bài vừa làm để làm lại đề này từ đầu?')){delete S.lam[luu];save();lamDe(k,n);window.scrollTo(0,0)}};
-    ketQua(moi);
+    nx.classList.add('ba');
+    nx.innerHTML=`<button class="btn" id="lsai"></button><button class="btn alt" id="lai">Làm lại cả bài</button><a class="btn alt" href="#${k}/${n+1<M.de.length?n+2:1}">${n+1<M.de.length?'Đề tiếp theo':'Về đề 1'}</a>`;
+    $('#lsai').onclick=()=>{const chi=cauSai();if(!chi.length)return;L.d1=L.d1||{};
+      chi.forEach(i=>{if(L.d1[i]===undefined)L.d1[i]=diemCau(i);delete L.v[i];delete L.o[i];
+        for(const o of[L.tu,ds[i].l==='so'?L.x:{}])for(const z in o)if(z.startsWith(i+'_'))delete o[z]}); // câu viết giữ nguyên chữ để sửa tiếp
+      L.chi=chi;L.nop=false;save();lamDe(k,n);window.scrollTo(0,0)};
+    $('#lai').onclick=()=>{if(confirm('Xóa bài vừa làm để làm lại cả đề này từ đầu?')){delete S.lam[luu];save();lamDe(k,n);window.scrollTo(0,0)}};
+    ketQua();
   }
   sh.onclick=e=>{let b;
     if(b=e.target.closest('[data-chonde]')){if(!L.nop){L.chon=+b.dataset.chonde;veDe();cap()}}
@@ -1515,9 +1535,13 @@ function lamDe(k,n){
     else if(e.target.closest('dialog .btn'))sh.querySelector('dialog').close()};
   if(L.nop)nopXong();
   else{cap();
+    if(L.chi){ // chỉ hiện những câu cần sửa
+      ds.forEach((_,i)=>E(i).hidden=!trong(i));$('#kq').innerHTML=`<h2>Làm lại câu sai</h2><p>Có ${L.chi.length} câu cần làm lại trong đề “${esc(X.ten||X.bai[0])}”.</p>`;
+      [...sh.children].filter(x=>x.tagName==='H2').forEach(h=>{const g=[h];let x=h.nextElementSibling;while(x&&x.tagName!=='H2'&&!x.matches('.next')){g.push(x);x=x.nextElementSibling}
+        if(!g.some(x=>x.matches('[data-c]:not([hidden])')||x.querySelector('[data-c]:not([hidden])')))g.forEach(x=>x.hidden=true)})}
     $('#nop').onclick=()=>{const x=con();
       if(x.length&&!hoi){hoi=true;$('#thieu').className='warn';$('#thieu').textContent=`Bạn chưa làm xong: ${x.map(y=>typeof y==='number'?'câu '+y:y).join(', ')}.`;$('#nop').textContent='Vẫn nộp bài';return}
-      L.nop=true;save();nopXong('nop');window.scrollTo(0,0)}}
+      L.nop=true;save();lamDe(k,n,true);window.scrollTo(0,0)}}
 }
 function di(){
   tatMay();document.querySelector('.hoa')?.remove();
